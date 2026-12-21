@@ -22,6 +22,12 @@ This is a private demo for the Trust. The page asks search engines not to list i
 - **A check for grown-ups.** A simple sum must be answered before a picture is shared or a link leaves the game. Once answered, it isn't asked again for ten minutes.
 - **Hedgehogs on Bonfire Night.** The Bonfire Night message now asks players to check bonfires for hedgehogs.
 - **Install it like an app.** `manifest.webmanifest` lets Android phones install the game as an app. On iPhone, use Share, then Add to Home Screen.
+- **The Trust's birds.** Every bird on the Trust's list of Essex birds that you could see or hear from a garden above Old Leigh is in the game, 78 more in all, each with its own call, picture and description. Three new parts of the journal, each with its own certificate:
+  - *More garden birds* (28): visitors to the feeders, lawn and hedge, from crows, jackdaws and rooks to warblers, wagtails, the green woodpecker, the moorhen and, very rarely, a nightingale.
+  - *Birds over the garden* (25): birds of prey, gulls, terns, geese, swans, cormorants, the cuckoo and the skylark fly over now and then, and a tap names them. Owls and the woodcock come at dusk, and a little owl sometimes sits on the fence.
+  - *Estuary birds* (25): more waders and the little birds of the saltmarsh on the mud at low tide, and ducks and grebes out on the water at any tide. As on the shore, they're named with the magnifying glass.
+  None of the game's birds needed removing: every one is on the Trust's list and visits Essex.
+- **Contact details.** The About page gives the Trust's address, phone number and contact form, and its charity number.
 - **Link preview.** `share.png` is the picture that shows when the link is posted on social media.
 
 ## The logo

@@ -196,7 +196,7 @@ svg{display:block}
 .jsec{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;margin:10px 2px -2px;border-bottom:1.5px solid rgba(39,48,74,.18);padding-bottom:4px}
 .jsec:first-child{margin-top:0}
 .jsec h3{font:700 26px/1 var(--hand);color:var(--pen);margin:0}
-.jsec span{font:400 18px/1 var(--hand);color:var(--pencil);flex:1}
+.jsec span{font:400 18px/1 var(--hand);color:var(--pencil);flex:1;white-space:nowrap}
 .jsec button{font:700 18px/1 var(--hand);color:var(--rpen);border:1.5px solid currentColor;border-radius:16px;padding:5px 10px 6px;transform:rotate(-2deg)}
 .overlay{position:fixed;inset:0;z-index:60;background:rgba(12,16,12,.62);display:flex;align-items:center;justify-content:center;padding:calc(var(--safe-t) + 14px) 14px calc(var(--safe-b) + 14px)}
 .overlay[hidden]{display:none}
@@ -962,6 +962,259 @@ const SPECIES=[
  hint:'Flits through the oak in autumn and winter. Look closely: it’s tiny',
  desc:'Britain’s smallest bird, weighing about as much as a 20p coin. A yellow stripe edged with black runs along the top of its head. It never stops moving, flicking through the branches for tiny insects and spiders.'}
 ];
+// more garden birds, from the Trust's list of Essex birds: they visit the garden like the others, and have their own part of the journal
+const EWT_GARDEN=[
+{id:'carrioncrow',name:'Carrion crow',latin:'Corvus corone',size:2.35,max:2,pair:true,
+ g:{bw:1.16,bh:1,hs:1.02,tail:1.25,tailW:1.05,beak:1.05,beakW:.5,droop:.12,leg:1.7,pitch:-.3},
+ c:{back:'#17171b',under:'#1b1b20',head:'#16161a',wing:'#141418',tail:'#131317',beak:'#111114',leg:'#16161a',eye:'#120f0d'},
+ head:[{p:'rgba(80,90,140,0.25)',x:-.2,y:-.3,rx:.7,ry:.5}],body:[{p:'rgba(70,80,130,0.22)',x:-.2,y:-.4,rx:.8,ry:.4}],wing:[{p:'rgba(80,90,150,0.3)',x:-.2,y:-.1,rx:.6,ry:.3}],noUnder:true,
+ prefs:{ground:1,table:.5,perch:.3,bath:.2},rarity:.2,gait:'walk',forager:true,worms:true,stay:[8,18],speed:290,
+ hint:'Struts across the lawn, looking for scraps and worms',
+ desc:'Black from beak to toes, and bigger than a magpie. Crows are among the cleverest of birds: they solve puzzles, remember faces, and pairs often stay together for life.'},
+{id:'jackdaw',name:'Jackdaw',latin:'Coloeus monedula',size:1.75,flock:[2,3],
+ g:{bw:1.08,bh:1,hs:1.02,tail:1.05,tailW:1,beak:.6,beakW:.42,leg:1.5,pitch:-.32,pupil:true},
+ c:{back:'#26272c',under:'#2d2e34',head:'#1c1c20',wing:'#1f2025',tail:'#1d1e22',beak:'#141416',leg:'#18181b',eye:'#eef1f2'},
+ head:[{p:'#7c8088',x:-.35,y:.25,rx:.65,ry:.75},{p:'#5a5d63',x:.15,y:.55,rx:.4,ry:.35}],
+ body:[],wing:[],noUnder:true,
+ prefs:{table:.8,ground:1,perch:.4,suet:.25},rarity:.26,gait:'walk',forager:true,stay:[8,18],speed:290,
+ hint:'Comes in twos and threes for the bird table and the lawn',
+ desc:'The smallest of our crows, with a grey shawl and pale, silvery eyes. Jackdaws pair for life and often nest in chimneys, and their bright “tchack” call gave them their name.'},
+{id:'rook',name:'Rook',latin:'Corvus frugilegus',size:2.25,flock:[1,3],
+ g:{bw:1.14,bh:1.02,hs:1.06,tail:1.2,tailW:1.05,beak:1.08,beakW:.42,leg:1.75,pitch:-.36},
+ c:{back:'#1a1a22',under:'#1e1e26',head:'#18181f',wing:'#16161e',tail:'#15151b',beak:'#2c2b2f',leg:'#18181b',eye:'#120f0d'},
+ head:[{p:'#c4c0b8',x:.98,y:.22,rx:.36,ry:.42},{p:'rgba(120,80,170,0.3)',x:-.2,y:-.35,rx:.7,ry:.45}],
+ body:[{p:'rgba(110,80,170,0.3)',x:-.1,y:-.45,rx:.85,ry:.45},{p:'#1c1c24',x:.1,y:.85,rx:.5,ry:.3}],wing:[{p:'rgba(110,80,170,0.32)',x:-.2,y:-.1,rx:.6,ry:.3}],noUnder:true,
+ prefs:{ground:1,table:.3},rarity:.1,gait:'walk',forager:true,worms:true,stay:[8,16],speed:290,
+ hint:'Probes the lawn for grubs, often with a friend or two',
+ desc:'Like a crow, but with a bare, greyish-white face around its beak and shaggy “trousers” of feathers on its legs. Rooks nest together in noisy treetop colonies called rookeries.'},
+{id:'redpoll',name:'Lesser redpoll',latin:'Acanthis cabaret',size:.84,flock:[2,4],seasons:['autumn','winter','spring'],
+ g:{bw:.96,bh:.96,hs:1,tail:.85,tailW:1,fork:true,beak:.5,beakW:.32,leg:1.1,pitch:-.42},
+ c:{back:'#8a6e52',under:'#e9e1d4',head:'#8a6e52',wing:'#4a3a2c',tail:'#40332a',beak:'#d8c27a',leg:'#4a3e36',eye:'#110e0c'},
+ head:[{p:'#c8232f',x:.62,y:-.48,rx:.34,ry:.2},{p:'#191716',x:.85,y:.5,rx:.2,ry:.2},{p:'#cbb79c',x:.1,y:.25,rx:.55,ry:.4}],
+ body:[{p:'#e3a3a3',x:.62,y:-.05,rx:.35,ry:.4},{streaks:'#5e4632',n:10,x:-.2,y:-.55,rx:.6,ry:.3,len:.3},{streaks:'#7a6048',n:8,x:.1,y:.5,rx:.6,ry:.3,len:.22}],
+ wing:[{bar:'#e8dcc4',f:.4,w:.09},{streaks:'#2e241c',n:6,x:-.3,y:-.1,rx:.55,ry:.35,len:.3}],
+ variants:[{chance:.45,name:'female',body:[{streaks:'#5e4632',n:10,x:-.2,y:-.55,rx:.6,ry:.3,len:.3},{streaks:'#7a6048',n:12,x:.2,y:.3,rx:.6,ry:.5,len:.22}]}],
+ prefs:{nyjer:1,tube:.55,heads:.7,perch:.5},rarity:.13,flight:'bound',stay:[10,26],
+ hint:'Small winter flocks, on the nyjer feeder and the seedheads',
+ desc:'A tiny, streaky finch with a red cap on its forehead and a little black bib. In winter small flocks drift through, often with siskins, hanging upside down from birch catkins and nyjer feeders.'},
+{id:'reedbunting',name:'Reed bunting',latin:'Emberiza schoeniclus',size:1.08,max:2,seasons:['winter','spring'],
+ g:{bw:1,bh:.98,hs:1.04,tail:1.2,tailW:.95,fork:true,beak:.5,beakW:.36,leg:1.3,pitch:-.36},
+ c:{back:'#8b6a48',under:'#ebe7df',head:'#141415',wing:'#6e4e32',tail:'#33291f',beak:'#2a2624',leg:'#9a7e6a',eye:'#120f0d'},
+ head:[{s:'#f3f1ec',x1:.95,y1:.38,x2:-.2,y2:.48,w:.16},{p:'#f3f1ec',x:-.75,y:.55,rx:.45,ry:.25}],
+ body:[{p:'#141415',x:.82,y:-.3,rx:.28,ry:.32},{p:'#f3f1ec',x:.35,y:-.65,rx:.45,ry:.13},{streaks:'#3a2818',n:9,x:-.2,y:-.55,rx:.6,ry:.28,len:.3},{streaks:'#8a8078',n:6,x:.1,y:.35,rx:.45,ry:.3,len:.2}],
+ wing:[{p:'#b2642e',x:.3,y:-.4,rx:.3,ry:.2},{streaks:'#2a1c10',n:7,x:-.3,y:-.1,rx:.55,ry:.35,len:.3}],tailEdge:'#f1efe8',
+ variants:[{chance:.45,name:'female',c:{head:'#8a6e52',under:'#e6dccb'},head:[{s:'#e6d8bd',x1:.8,y1:-.32,x2:-.8,y2:-.36,w:.13},{s:'#efe6d3',x1:.95,y1:.38,x2:-.2,y2:.48,w:.12},{s:'#2a2018',x1:.95,y1:.6,x2:.2,y2:.7,w:.1}],
+   body:[{streaks:'#3a2818',n:9,x:-.2,y:-.55,rx:.6,ry:.28,len:.3},{streaks:'#6a5040',n:10,x:.3,y:.2,rx:.5,ry:.45,len:.2}]}],
+ prefs:{ground:1,table:.45,tube:.2,perch:.4},rarity:.13,gait:'hop',stay:[10,24],
+ hint:'Feeds under the feeders in late winter and spring',
+ desc:'The male has a black head and bib with a white collar and moustache; the female is streaky brown. Reed buntings nest in reedbeds and wet field edges, and in late winter come into gardens for seed.'},
+{id:'linnet',name:'Linnet',latin:'Linaria cannabina',size:.96,flock:[2,3],seasons:['spring','summer','autumn'],
+ g:{bw:.98,bh:.96,hs:1,tail:.95,tailW:1,fork:true,beak:.48,beakW:.34,leg:1.15,pitch:-.4},
+ c:{back:'#9a6a45',under:'#efe7da',head:'#8d8f92',wing:'#5a3e2a',tail:'#2e2622',beak:'#8a8c8e',leg:'#6a5048',eye:'#110e0c'},
+ head:[{p:'#cf2f3d',x:.55,y:-.55,rx:.32,ry:.18},{p:'#c4b7a4',x:.6,y:.75,rx:.4,ry:.3}],
+ body:[{p:'#d9505a',x:.6,y:-.05,rx:.34,ry:.42},{p:'#e9d6c0',x:.3,y:.45,rx:.5,ry:.35}],
+ wing:[{p:'#f1ede4',x:-.55,y:.05,rx:.35,ry:.06},{streaks:'#3e2a1c',n:5,x:-.2,y:-.15,rx:.5,ry:.3,len:.25}],tailEdge:'#ece8de',
+ variants:[{chance:.45,name:'female',c:{head:'#8e7a62',back:'#8a6e54'},head:[{s:'#5e4a38',x1:.6,y1:-.3,x2:-.7,y2:-.4,w:.1}],body:[{streaks:'#7a5e48',n:12,x:.35,y:.2,rx:.5,ry:.5,len:.2}]}],
+ prefs:{heads:1,ground:.6,perch:.4,bath:.2},rarity:.07,flight:'bound',stay:[10,22],
+ hint:'Rare in gardens. Try leaving seedheads standing',
+ desc:'A slim finch of farmland, heath and sea walls. In spring the male has a crimson forehead and breast and a soft grey head. Linnets nest low in gorse and thorny hedges, and twitter as they bound through the air.'},
+{id:'parakeet',name:'Ring-necked parakeet',latin:'Psittacula krameri',size:1.75,max:2,pair:true,
+ g:{bw:1.04,bh:1.02,hs:1.08,tail:2.15,tailW:.5,beak:.55,beakW:.85,droop:.5,leg:1.05,pitch:-.55},
+ c:{back:'#5fb33f',under:'#86cf5a',head:'#6cc04a',wing:'#4f9e33',tail:'#5aa6a2',beak:'#d62e2e',leg:'#8a8a8a',eye:'#f2e3a6',eyeRing:'#e46a3a'},
+ head:[{s:'#141414',x1:.75,y1:.7,x2:-.6,y2:.5,w:.12},{s:'#e88aa8',x1:-.6,y1:.48,x2:-.9,y2:-.2,w:.1}],
+ body:[],wing:[{p:'#3f8a2a',x:-.7,y:.05,rx:.45,ry:.2}],
+ variants:[{chance:.45,name:'female',head:[]}],
+ prefs:{peanut:1,tube:.6,table:.45,perch:.5},rarity:.14,stay:[8,20],speed:330,
+ hint:'Screeches in, most often for the peanuts',
+ desc:'Bright green, very long-tailed and very noisy, with a hooked red beak. Parakeets come from Africa and Asia; escaped birds began breeding wild near London in the late 1960s and have spread into south Essex.'},
+{id:'stockdove',name:'Stock dove',latin:'Columba oenas',size:1.9,max:2,
+ g:{bw:1.22,bh:1,hs:.64,tail:1.1,tailW:1.15,beak:.46,beakW:.3,leg:1.15,pitch:-.2,eye:1.1},
+ c:{back:'#7f8aa0',under:'#a7a2b2',head:'#8692a6',wing:'#7e899e',tail:'#6c7588',beak:'#e0a86a',leg:'#c8606a',eye:'#2a1e1c'},
+ head:[],
+ body:[{p:'rgba(80,180,130,0.6)',x:.72,y:-.38,rx:.18,ry:.16},{p:'#b39aa6',x:.6,y:.05,rx:.45,ry:.5}],
+ wing:[{s:'#26282e',x1:.1,y1:-.05,x2:-.2,y2:-.02,w:.08},{s:'#26282e',x1:.15,y1:.1,x2:-.1,y2:.12,w:.08},{p:'#3b3f47',x:-1,y:.02,rx:.45,ry:.25}],tailBand:'#33363d',
+ prefs:{ground:1,table:.3,perch:.15,bath:.2},rarity:.11,gait:'walk',stay:[14,30],flap:6,speed:290,
+ hint:'Walks under the feeders. Look for a pigeon with no white on it',
+ desc:'Smaller and bluer than a woodpigeon, with no white on its neck or wings and dark, gentle eyes. Stock doves nest in holes in old trees, and their soft, deep “ooo-uh” call is easy to miss.'},
+{id:'feralpigeon',name:'Feral pigeon',latin:'Columba livia',size:1.85,flock:[2,4],
+ g:{bw:1.2,bh:1,hs:.66,tail:1.1,tailW:1.15,beak:.48,beakW:.3,leg:1.1,pitch:-.2,eye:1.1,pupil:true},
+ c:{back:'#8f96a2',under:'#9aa0ac',head:'#6d7484',wing:'#a1a8b3',tail:'#8a919d',beak:'#3a3a3e',leg:'#d0606a',eye:'#e8902a'},
+ head:[{p:'#f0ede6',x:1.02,y:-.08,rx:.14,ry:.1}],
+ body:[{p:'rgba(110,190,140,0.65)',x:.7,y:-.45,rx:.28,ry:.22},{p:'rgba(170,90,170,0.55)',x:.72,y:-.2,rx:.25,ry:.2},{p:'#6f7686',x:.82,y:-.3,rx:.22,ry:.36}],
+ wing:[{bar:'#1f2126',f:.42,w:.1},{bar:'#1f2126',f:.62,w:.1},{p:'#3b3f47',x:-1,y:.02,rx:.45,ry:.25}],tailBand:'#2e3036',
+ variants:[{chance:.25,name:'chequered',wing:[{spots:'#3a3d44',n:16,x:-.1,y:-.05,rx:.6,ry:.35,size:.09},{p:'#3b3f47',x:-1,y:.02,rx:.45,ry:.25}]},{chance:.12,name:'brown',c:{back:'#9a7e6a',wing:'#b49a86',head:'#7a6456',tail:'#8a7262',under:'#a48e7e'}}],
+ prefs:{ground:1,table:.6,bath:.3,perch:.1},rarity:.2,gait:'walk',stay:[12,28],flap:6,speed:290,
+ hint:'Turns up in a little gang for spilled seed',
+ desc:'The pigeon of town squares, descended from wild rock doves that nest on sea cliffs. They come in all sorts of colours, from grey with two black wing bars to brown, white or chequered. People have used pigeons to carry messages for thousands of years.'},
+{id:'mistlethrush',name:'Mistle thrush',latin:'Turdus viscivorus',size:1.62,max:1,worms:true,
+ g:{bw:1.12,bh:1.02,hs:.96,tail:1.25,tailW:1.05,beak:.62,beakW:.32,leg:1.75,pitch:-.42},
+ c:{back:'#8c8574',under:'#f1ebdc',head:'#8c8574',wing:'#80786a',tail:'#7c7464',beak:'#4a3e32',leg:'#d0ad94',eye:'#120f0d'},
+ head:[{p:'#ece2cc',x:.35,y:.62,rx:.65,ry:.42}],
+ body:[{p:'#ead8b4',x:.55,y:-.1,rx:.45,ry:.4},{spots:'#2e261e',n:28,x:.25,y:.2,rx:.72,ry:.7,size:.072}],
+ wing:[{p:'#e6dfd0',x:.05,y:-.1,rx:.55,ry:.05}],tailSpot:'#efe9dc',
+ prefs:{ground:1,perch:.5,bath:.3},rarity:.15,gait:'hop',forager:true,stay:[12,28],bathes:true,speed:300,
+ hint:'Bigger and greyer than the song thrush, out on the open lawn',
+ desc:'Bigger, paler and greyer than a song thrush, with bold round spots and white tips to its tail. It sings from treetops even in wind and rain, which earned it the old name “stormcock”, and in winter it guards a berry bush from other birds.'},
+{id:'spottedflycatcher',name:'Spotted flycatcher',latin:'Muscicapa striata',size:.98,max:1,seasons:['summer'],
+ g:{bw:.98,bh:.96,hs:1.04,tail:1.05,tailW:.95,beak:.55,beakW:.38,leg:1,pitch:-.6},
+ c:{back:'#8d877a',under:'#efebe3',head:'#8a8476',wing:'#7c7668',tail:'#77716a',beak:'#2a2826',leg:'#2a2826',eye:'#100e0c'},
+ head:[{streaks:'#4e4a42',n:7,x:.05,y:-.55,rx:.6,ry:.25,len:.25,ang:.2}],
+ body:[{streaks:'#9c968a',n:12,x:.5,y:-.1,rx:.4,ry:.4,len:.2,ang:1.5}],
+ wing:[{p:'#c9c2b2',x:-.2,y:-.05,rx:.5,ry:.04}],
+ prefs:{perch:1,bath:.3},rarity:.08,stay:[10,22],
+ hint:'Summer only. Sits upright on a perch and darts out after flies',
+ desc:'A plain grey-brown bird with a streaky crown and breast. It sits upright, darts out to snap up a passing fly, then returns to the same perch. One of the last migrants to arrive from Africa each May, and much rarer than it used to be.'},
+{id:'treecreeper',name:'Treecreeper',latin:'Certhia familiaris',size:.84,max:1,
+ g:{bw:.98,bh:.9,hs:.95,tail:1.15,tailW:.8,beak:.95,beakW:.18,droop:.55,leg:.9,pitch:-.25},
+ c:{back:'#8a6a4a',under:'#f4f2ee',head:'#8a6a4a',wing:'#7a5c3e',tail:'#7a6048',beak:'#3a2e26',leg:'#c4aa94',eye:'#100e0c'},
+ head:[{s:'#f1ece2',x1:.7,y1:-.32,x2:-.85,y2:-.36,w:.14},{spots:'#e8dcc8',n:6,x:-.2,y:-.6,rx:.5,ry:.2,size:.06}],
+ body:[{spots:'#eadfcb',n:14,x:-.2,y:-.55,rx:.65,ry:.3,size:.06}],
+ wing:[{bar:'#e2c79a',f:.5,w:.1},{bars:'#3e2c1c',n:5,from:.25,to:.8,w:.05}],
+ prefs:{perch:1,suet:.3},rarity:.1,stay:[5,12],
+ hint:'Creeps up the oak like a little mouse',
+ desc:'A little brown bird that creeps up tree trunks like a mouse, prising insects out of the bark with its thin, curved beak. It spirals up one tree, then flutters down to the foot of the next and starts again.'},
+{id:'chiffchaff',name:'Chiffchaff',latin:'Phylloscopus collybita',size:.78,max:1,
+ g:{bw:.92,bh:.95,hs:1,tail:.92,tailW:.9,beak:.42,beakW:.2,leg:1.15,pitch:-.4},
+ c:{back:'#7f7c55',under:'#e4e0c8',head:'#827f58',wing:'#6b6a48',tail:'#666446',beak:'#2c2a26',leg:'#2c2a26',eye:'#0e0e0e',eyeRing:'#ebe7cc'},
+ head:[{s:'#e9e3c2',x1:.75,y1:-.28,x2:-.3,y2:-.32,w:.11},{s:'#4a4830',x1:.85,y1:-.08,x2:-.3,y2:-.1,w:.08}],
+ body:[{p:'#ddd8b4',x:.5,y:.05,rx:.5,ry:.5}],wing:[],
+ prefs:{perch:1,bath:.4,suet:.15},rarity:.17,stay:[5,12],
+ hint:'Flits through the oak catching insects, and dips its tail. A few stay all winter',
+ desc:'A small olive-green warbler that sings its own name: chiff-chaff-chiff-chaff. One of the first migrants back each March, and a few now stay all winter in the south, Essex included.'},
+{id:'willowwarbler',name:'Willow warbler',latin:'Phylloscopus trochilus',size:.8,max:1,seasons:['spring','summer'],
+ g:{bw:.92,bh:.95,hs:1,tail:.95,tailW:.9,beak:.44,beakW:.2,leg:1.2,pitch:-.4},
+ c:{back:'#8a8c50',under:'#f1eecb',head:'#8f9152',wing:'#76783f',tail:'#707240',beak:'#5a5040',leg:'#c4a88a',eye:'#0e0e0e'},
+ head:[{s:'#f2e9a6',x1:.8,y1:-.3,x2:-.55,y2:-.36,w:.13},{s:'#5a5a32',x1:.85,y1:-.08,x2:-.4,y2:-.1,w:.07},{p:'#f0e4a0',x:.5,y:.65,rx:.45,ry:.3}],
+ body:[{p:'#f0e6a6',x:.6,y:-.15,rx:.4,ry:.4}],wing:[],
+ prefs:{perch:1,bath:.3},rarity:.1,stay:[5,12],
+ hint:'Spring and summer. Like a chiffchaff, but yellower, with pale legs',
+ desc:'Almost the twin of the chiffchaff, but a little yellower, with paler legs. The surest way to tell them apart is the song: a sweet, silvery run of notes that trickles down the scale. Willow warblers fly here from Africa, south of the Sahara.'},
+{id:'whitethroat',name:'Whitethroat',latin:'Curruca communis',size:.92,max:1,seasons:['spring','summer'],
+ g:{bw:.95,bh:.98,hs:1.04,tail:1.25,tailW:.9,beak:.48,beakW:.22,leg:1.3,pitch:-.42},
+ c:{back:'#8a6e52',under:'#e8dccd',head:'#8e9294',wing:'#9a6a3a',tail:'#5e4c3c',beak:'#6a5a4a',leg:'#c49a7a',eye:'#3a2e24'},
+ head:[{p:'#fbfaf6',x:.55,y:.72,rx:.5,ry:.32}],
+ body:[{p:'#ead8c6',x:.55,y:.05,rx:.5,ry:.5}],
+ wing:[{p:'#b67a3e',x:-.1,y:0,rx:.6,ry:.3},{streaks:'#4a3220',n:5,x:-.5,y:.05,rx:.4,ry:.2,len:.25}],tailEdge:'#efece4',
+ variants:[{chance:.45,name:'female',c:{head:'#8f7a64'}}],
+ prefs:{perch:1,bath:.25},rarity:.1,stay:[5,12],
+ hint:'Spring and summer, in the hedge. Look for the bright white throat',
+ desc:'A lively warbler with a bright white throat and rusty-brown wings. In spring the male sings a scratchy song in a little jerky flight above the hedge, then dives back in. It spends the winter in Africa, south of the Sahara.'},
+{id:'lesserwhitethroat',name:'Lesser whitethroat',latin:'Curruca curruca',size:.86,max:1,seasons:['spring','summer'],
+ g:{bw:.95,bh:.98,hs:1.02,tail:1.1,tailW:.9,beak:.46,beakW:.22,leg:1.3,pitch:-.42},
+ c:{back:'#8a8478',under:'#f1eeea',head:'#8f9296',wing:'#7d776c',tail:'#5c5a58',beak:'#2c2a28',leg:'#3e3c3c',eye:'#2a2420'},
+ head:[{p:'#3e3f44',x:.2,y:.05,rx:.42,ry:.35},{p:'#fbfaf6',x:.55,y:.72,rx:.5,ry:.32}],
+ body:[{p:'#ece6e0',x:.55,y:.05,rx:.5,ry:.5}],wing:[],tailEdge:'#efece4',
+ prefs:{perch:1,bath:.25},rarity:.07,stay:[5,12],
+ hint:'Spring and summer, deep in the hedge. Listen for a dry rattle',
+ desc:'Neater and greyer than the whitethroat, with a dark mask across its cheeks. It skulks in thick hedges and is usually heard before it is seen: a quick, dry rattle on one note. It spends the winter in north-east Africa.'},
+{id:'gardenwarbler',name:'Garden warbler',latin:'Sylvia borin',size:.92,max:1,seasons:['spring','summer'],
+ g:{bw:.98,bh:1,hs:1.04,tail:.95,tailW:.95,beak:.42,beakW:.28,leg:1.25,pitch:-.38},
+ c:{back:'#857a62',under:'#ece4d4',head:'#867c64',wing:'#796f58',tail:'#736a55',beak:'#4a4238',leg:'#7a7070',eye:'#1a1612',eyeRing:'#e6dfcf'},
+ head:[{p:'#8e8a82',x:-.4,y:.3,rx:.4,ry:.3}],body:[{p:'#e2d6c0',x:.5,y:.05,rx:.5,ry:.5}],wing:[],
+ prefs:{perch:1,bath:.2,table:.1},rarity:.05,stay:[5,12],
+ hint:'Rare, in spring and summer. Look for a bird with no markings at all',
+ desc:'Perhaps the plainest bird in Britain, with no stripes, spots or patches at all. Despite its name it prefers woods and thick scrub to gardens. Its rich, flowing song is easily muddled with a blackcap’s.'},
+{id:'firecrest',name:'Firecrest',latin:'Regulus ignicapilla',size:.62,max:1,seasons:['autumn','winter','spring'],
+ g:{bw:.95,bh:1,hs:1.12,tail:.75,tailW:.9,beak:.34,beakW:.2,leg:1.2,pitch:-.4,eye:1.1},
+ c:{back:'#7ea04a',under:'#ecebe0',head:'#86a64e',wing:'#566634',tail:'#5e6c3a',beak:'#2a2a2a',leg:'#8a7a5a',eye:'#0e0e0e'},
+ head:[{cap:'#1e1e18',y:-.5,yb:-.32},{cap:'#f2802a',y:-.62,yb:-.48},{s:'#f6f6f0',x1:.65,y1:-.28,x2:-.5,y2:-.3,w:.16},{s:'#1e1e18',x1:.95,y1:-.06,x2:-.35,y2:-.08,w:.1},{p:'#d6a43a',x:-.75,y:.55,rx:.3,ry:.25}],
+ body:[{p:'#d2a84a',x:.6,y:-.55,rx:.25,ry:.15}],wing:[{bar:'#f2f0e0',f:.3,w:.1},{p:'#1e1e18',x:-.1,y:.05,rx:.35,ry:.12}],
+ prefs:{perch:1,suet:.35},rarity:.05,flight:'bound',stay:[5,12],
+ hint:'Rare, autumn to spring. Like a goldcrest with a bold white eyebrow',
+ desc:'As tiny as a goldcrest but brighter, with a bold white stripe over the eye, a black one through it and a fiery orange crown. Once a rare visitor, it now nests in woods across southern England, and more turn up in autumn and winter.'},
+{id:'yellowbrowed',name:'Yellow-browed warbler',latin:'Phylloscopus inornatus',size:.66,max:1,seasons:['autumn'],
+ g:{bw:.92,bh:.95,hs:1.02,tail:.8,tailW:.9,beak:.36,beakW:.18,leg:1.15,pitch:-.4},
+ c:{back:'#83944e',under:'#eeeedc',head:'#87984f',wing:'#566334',tail:'#5c6a3a',beak:'#3a3428',leg:'#a08a6a',eye:'#0e0e0e'},
+ head:[{s:'#f0e8a6',x1:.75,y1:-.3,x2:-.85,y2:-.38,w:.16},{s:'#45502a',x1:.85,y1:-.08,x2:-.55,y2:-.1,w:.08}],
+ body:[],wing:[{bar:'#f2eebe',f:.3,w:.1},{bar:'#f2eebe',f:.52,w:.13},{p:'#2e3420',x:-.05,y:.08,rx:.3,ry:.1}],
+ prefs:{perch:1,suet:.2},rarity:.04,stay:[4,10],
+ hint:'Very rare, and only in autumn. Tiny, with a long pale eyebrow',
+ desc:'A tiny warbler with a long, creamy-yellow eyebrow and two pale bars on each wing. It nests in Siberia and should spend the winter in south-east Asia, but every autumn more turn up in Britain instead. Listen for a loud “tsoo-eet”.'},
+{id:'greenwoodpecker',name:'Green woodpecker',latin:'Picus viridis',size:1.95,max:1,
+ g:{bw:1.16,bh:.98,hs:1.02,tail:.95,tailW:1,beak:1.2,beakW:.4,leg:1.2,pitch:-.5,pupil:true},
+ c:{back:'#6b8a3a',under:'#c6cf98',head:'#6f8e3e',wing:'#5f7d32',tail:'#4f6328',beak:'#3a3a3c',leg:'#7a7a6a',eye:'#f2f0e6'},
+ head:[{cap:'#d22a2e',y:-.62,yb:-.1},{p:'#1a1a1a',x:.55,y:-.02,rx:.42,ry:.22},{s:'#1a1a1a',x1:.9,y1:.3,x2:.15,y2:.45,w:.18},{s:'#d22a2e',x1:.75,y1:.34,x2:.3,y2:.42,w:.08}],
+ body:[{p:'#e2d24a',x:-.75,y:-.35,rx:.3,ry:.25}],
+ wing:[{bars:'#e8e4c8',n:6,from:.55,to:.95,w:.04}],tailBars:'#3e4c22',
+ variants:[{chance:.45,name:'female',head:[{cap:'#d22a2e',y:-.62,yb:-.1},{p:'#1a1a1a',x:.55,y:-.02,rx:.42,ry:.22},{s:'#1a1a1a',x1:.9,y1:.3,x2:.15,y2:.45,w:.18}]}],
+ prefs:{ground:1,perch:.2},rarity:.13,gait:'hop',forager:true,stay:[12,26],speed:300,
+ hint:'Hops about on the lawn, licking up ants',
+ desc:'Our biggest woodpecker, green with a red crown and a black mask. It spends more time on the ground than in trees, licking up ants with a tongue so long that it wraps around the inside of its skull. Its loud, laughing call gave it the old name “yaffle”.'},
+{id:'piedwagtail',name:'Pied wagtail',latin:'Motacilla alba',size:1,max:2,
+ g:{bw:.95,bh:.92,hs:.98,tail:1.75,tailW:.62,beak:.5,beakW:.2,leg:1.45,pitch:-.25},
+ c:{back:'#1c1c1e',under:'#f4f3ef',head:'#f4f3ef',wing:'#1e1e20',tail:'#1a1a1c',beak:'#1a1a1a',leg:'#1a1a1a',eye:'#0e0e0e'},
+ head:[{cap:'#1a1a1c',y:-.42,yb:-.15},{p:'#1a1a1c',x:-.75,y:.1,rx:.45,ry:.6},{p:'#1a1a1c',x:.45,y:.88,rx:.5,ry:.35}],
+ body:[{p:'#1a1a1c',x:.72,y:-.25,rx:.3,ry:.45}],
+ wing:[{bar:'#f4f3ef',f:.3,w:.12},{bar:'#f4f3ef',f:.5,w:.1},{p:'#f0efea',x:-.4,y:-.05,rx:.45,ry:.05}],tailEdge:'#f4f3ef',
+ variants:[{chance:.4,name:'female',c:{back:'#56575c',wing:'#2e2e32'}}],
+ prefs:{ground:1,bath:.5},rarity:.26,gait:'walk',forager:true,stay:[8,18],
+ hint:'Runs across the lawn chasing flies, wagging its tail',
+ desc:'Black and white, with a long tail that pumps up and down whenever it stops. It runs across lawns and car parks, darting after flies. On winter nights hundreds may roost together in town-centre trees, where it is a little warmer.'},
+{id:'greywagtail',name:'Grey wagtail',latin:'Motacilla cinerea',size:1,max:1,seasons:['autumn','winter'],
+ g:{bw:.95,bh:.92,hs:.98,tail:2,tailW:.6,beak:.5,beakW:.2,leg:1.3,pitch:-.25},
+ c:{back:'#7d8790',under:'#f2df5a',head:'#7f8a94',wing:'#2a2a2e',tail:'#26262a',beak:'#1a1a1a',leg:'#d6b4a4',eye:'#0e0e0e'},
+ head:[{s:'#f4f2ea',x1:.75,y1:-.28,x2:-.6,y2:-.3,w:.11},{p:'#f2efe4',x:.5,y:.75,rx:.45,ry:.32}],
+ body:[{p:'#f6e88a',x:.55,y:-.2,rx:.4,ry:.35},{p:'#f2d43a',x:-.4,y:.55,rx:.55,ry:.35}],
+ wing:[{p:'#f4f2ea',x:-.5,y:.05,rx:.4,ry:.05}],tailEdge:'#f4f3ef',
+ prefs:{bath:1,ground:.5},rarity:.1,gait:'walk',stay:[6,14],
+ hint:'Autumn and winter, at the birdbath. Look for the lemon-yellow tail',
+ desc:'Despite its name, its belly and the underside of its tail are lemon yellow. It has the longest tail of any British wagtail and lives by fast streams and rivers, but in autumn and winter it often turns up beside garden water.'},
+{id:'moorhen',name:'Moorhen',latin:'Gallinula chloropus',size:1.9,max:1,
+ g:{bw:1.1,bh:1.08,hs:.88,tail:.6,tailW:1.05,tailA:.6,beak:.62,beakW:.5,leg:1.75,pitch:-.3},
+ c:{back:'#3e3a2e',under:'#3a3e4c',head:'#2a2c36',wing:'#3a3628',tail:'#26262a',beak:'#d6252a',leg:'#b5c24a',eye:'#b8262a'},
+ head:[{p:'#d6252a',x:.82,y:-.2,rx:.24,ry:.26}],
+ body:[{s:'#f2f0ea',x1:.4,y1:.02,x2:-.6,y2:-.05,w:.08},{p:'#f4f2ee',x:-.9,y:.3,rx:.25,ry:.3}],
+ wing:[],noUnder:false,beakTip:'#e8d43a',
+ prefs:{ground:1,bath:.3},rarity:.09,gait:'walk',forager:true,worms:true,stay:[10,22],
+ hint:'Strolls up from the pond onto the lawn, flicking its tail',
+ desc:'A dark, chicken-like waterbird with a red-and-yellow beak, a white stripe along its side and green legs with long toes. It flicks its tail to flash the white underneath, and will nest on quite small ponds.'},
+{id:'blackredstart',name:'Black redstart',latin:'Phoenicurus ochruros',size:.98,max:1,seasons:['spring','autumn','winter'],
+ g:{bw:.96,bh:.98,hs:1,tail:1.05,tailW:1,beak:.48,beakW:.22,leg:1.3,pitch:-.45},
+ c:{back:'#3a3b40',under:'#2c2c30',head:'#36373c',wing:'#2c2c30',tail:'#d4552a',beak:'#1a1a1a',leg:'#1a1a1a',eye:'#0e0e0e'},
+ head:[{p:'#18181a',x:.45,y:.55,rx:.6,ry:.5}],
+ body:[{p:'#1c1c1e',x:.6,y:-.1,rx:.45,ry:.5},{p:'#d4552a',x:-.85,y:-.3,rx:.25,ry:.25},{p:'#55565c',x:-.4,y:.55,rx:.4,ry:.3}],
+ wing:[{p:'#dcdcdc',x:-.2,y:.02,rx:.4,ry:.07}],
+ variants:[{chance:.45,name:'female',c:{back:'#5e5a56',under:'#6e6a66',head:'#5e5a56',wing:'#504c48'},head:[],body:[{p:'#d4552a',x:-.85,y:-.3,rx:.25,ry:.25}],wing:[]}],
+ prefs:{perch:1,ground:.5},rarity:.04,stay:[6,14],
+ hint:'Very rare. Shivers its fiery red tail on the fence and the shed',
+ desc:'Sooty grey with a fiery orange-red tail that shivers non-stop. Fewer than a hundred pairs nest in Britain, many in odd places like power stations and building sites. A few more pass along the Essex coast in spring and autumn.'},
+{id:'pheasant',name:'Pheasant',latin:'Phasianus colchicus',size:2.9,max:1,
+ g:{bw:1.3,bh:1.08,hs:.82,tail:2.3,tailW:.55,beak:.42,beakW:.42,droop:.3,leg:1.45,pitch:-.12},
+ c:{back:'#9a4e24',under:'#a8541e',head:'#1e4a3a',wing:'#a87a4a',tail:'#9a7a52',beak:'#e0d4a4',leg:'#8a7e72',eye:'#e0b43a'},
+ head:[{p:'#d42a2a',x:.4,y:.05,rx:.38,ry:.42},{p:'rgba(110,60,150,0.5)',x:-.2,y:.4,rx:.7,ry:.4},{p:'#f2f0ea',x:-.2,y:1.05,rx:.9,ry:.14}],
+ body:[{spots:'#2a1608',n:26,x:.1,y:0,rx:.9,ry:.8,size:.065},{p:'#c8a050',x:-.75,y:-.45,rx:.35,ry:.25}],
+ wing:[{p:'#c0c2a2',x:-.3,y:-.05,rx:.5,ry:.25},{spots:'#5a3a1a',n:10,x:-.1,y:-.1,rx:.5,ry:.3,size:.07}],tailBars:'#3a2412',noUnder:true,
+ variants:[{chance:.45,name:'female',c:{back:'#9a7e5a',under:'#b99c74',head:'#9e8460',wing:'#8a6e4c',tail:'#8a7050'},head:[{spots:'#4a3420',n:8,x:0,y:0,rx:.8,ry:.7,size:.06}],body:[{spots:'#3a2814',n:30,x:0,y:0,rx:.9,ry:.8,size:.07}],wing:[{spots:'#3a2814',n:12,x:-.1,y:-.1,rx:.55,ry:.35,size:.08}]}],
+ prefs:{ground:1},rarity:.07,gait:'walk',forager:true,stay:[12,26],speed:300,
+ hint:'Stalks across the lawn from the field edge',
+ desc:'The male is gleaming copper with a green head, a red face and a very long tail. Pheasants come from Asia and were brought to Britain long ago, perhaps by the Normans. When startled they burst up with a loud “kok-kok” and a whirr of wings.'},
+{id:'nightingale',name:'Nightingale',latin:'Luscinia megarhynchos',size:1.08,max:1,seasons:['spring','summer'],
+ g:{bw:1,bh:1,hs:1,tail:1.15,tailW:1,beak:.5,beakW:.24,leg:1.45,pitch:-.42,eye:1.1},
+ c:{back:'#8a6a4a',under:'#e8dccb',head:'#8a6a4a',wing:'#7e5e40',tail:'#b0582e',beak:'#5a4a3a',leg:'#c4a48a',eye:'#0e0c0a',eyeRing:'#ece2d0'},
+ head:[],body:[{p:'#d6c6ae',x:.6,y:-.05,rx:.4,ry:.45}],wing:[],
+ prefs:{ground:.6,perch:1},rarity:.03,gait:'hop',forager:true,stay:[6,14],
+ hint:'Very rare. Spring and early summer, deep in the hedge. You may hear it singing at night',
+ desc:'A plain brown bird with a rusty tail, and the most famous songster in Britain, full of rich, liquid notes, whistles and pauses. Males sing day and night in May. Essex is one of its last strongholds, and the Trust’s Fingringhoe Wick reserve is among the best places in the country to hear one.'},
+{id:'yellowhammer',name:'Yellowhammer',latin:'Emberiza citrinella',size:1.12,max:2,seasons:['winter','spring'],
+ g:{bw:1,bh:.98,hs:1.04,tail:1.25,tailW:.95,fork:true,beak:.5,beakW:.36,leg:1.3,pitch:-.36},
+ c:{back:'#a07448',under:'#f2d83a',head:'#f4dc3a',wing:'#8a5e36',tail:'#4a3a2a',beak:'#8a8a8e',leg:'#c4a08a',eye:'#120f0d'},
+ head:[{s:'#8a7a3a',x1:.6,y1:.12,x2:-.4,y2:.2,w:.09},{s:'#8a7a3a',x1:.6,y1:-.42,x2:-.6,y2:-.5,w:.07}],
+ body:[{p:'#c06a3a',x:.55,y:-.15,rx:.35,ry:.25},{streaks:'#b0703a',n:8,x:.1,y:.35,rx:.6,ry:.3,len:.22},{p:'#c25e2e',x:-.9,y:-.35,rx:.22,ry:.25},{streaks:'#3a2818',n:9,x:-.2,y:-.55,rx:.6,ry:.28,len:.3}],
+ wing:[{streaks:'#2a1c10',n:7,x:-.3,y:-.1,rx:.55,ry:.35,len:.3}],tailEdge:'#f1efe8',
+ variants:[{chance:.45,name:'female',c:{head:'#d8c25a',under:'#ead680'},head:[{s:'#7a6a3a',x1:.6,y1:.12,x2:-.4,y2:.2,w:.09},{streaks:'#6a5a2a',n:8,x:0,y:-.4,rx:.6,ry:.3,len:.2}]}],
+ prefs:{ground:1,table:.4,perch:.3},rarity:.05,gait:'hop',stay:[10,22],
+ hint:'Rare. Comes from the fields for seed on the lawn in winter',
+ desc:'The male’s head is bright canary yellow, and his song is said to go “a little bit of bread and no cheese”. A farmland bird of hedgerows and field edges, it sometimes comes into gardens for seed in winter.'},
+{id:'marshtit',name:'Marsh tit',latin:'Poecile palustris',size:.88,max:1,tit:true,
+ g:{bw:.94,bh:.98,hs:1.06,tail:.95,tailW:.9,beak:.38,beakW:.3,leg:1.2,pitch:-.45},
+ c:{back:'#8a7a64',under:'#ece6da',head:'#ece6da',wing:'#7c6e5a',tail:'#776a58',beak:'#1b1b1b',leg:'#5a5a5e',eye:'#0e0e0e'},
+ head:[{cap:'#141414',y:-.36,yb:-.08},{p:'#141414',x:.7,y:.75,rx:.18,ry:.16}],
+ body:[{p:'#ddd2bf',x:.1,y:.45,rx:.6,ry:.4}],wing:[],
+ prefs:{tube:.8,suet:.5,peanut:.4,perch:.5},rarity:.05,flight:'bound',stay:[3,8],grab:.6,
+ hint:'Rare. Darts in from the woods to grab a seed and go',
+ desc:'A neat brown tit with a glossy black cap and a tiny black bib. Despite its name it lives in old woods, not marshes. It hides seeds to eat later and remembers where it put them. Listen for its sneezing “pitchoo”.'}
+];
+for(const e of EWT_GARDEN){e.ewt=1;SPECIES.push(e);}
 const HAWK={id:'sparrowhawk',name:'Sparrowhawk',latin:'Accipiter nisus',size:2.4,special:true,speed:900,
  g:{bw:1.2,bh:.9,hs:.85,tail:1.6,tailW:.9,beak:.42,beakW:.45,droop:.35,leg:1.6,pitch:-.45,span:1.5,pupil:true},
  c:{back:'#5f6a78',under:'#ead8c3',head:'#5f6a78',wing:'#59636f',tail:'#58626e',beak:'#2a2a2a',leg:'#e8c23a',eye:'#f2b21c'},
@@ -1160,14 +1413,573 @@ const CRIT={
   desc:'Not a worm at all but a beetle. On warm summer nights the wingless females climb up grass stems and glow a soft yellow-green from the tip of the tail, to call the flying males. The light comes from a chemical reaction and gives off no heat. Glow-worms need long grass and dark nights, and are getting rarer.',hint:'Glows in the wildflower corner on summer nights'}};
 const CRIT_SP=Object.keys(CRIT).map(id=>Object.assign(CRIT[id],{id,special:true,prefs:{}}));
 const HUNT_IDS=CRIT_SP.filter(e=>e.grp==='hunt').map(e=>e.id),DIP_IDS=CRIT_SP.filter(e=>e.grp==='dip').map(e=>e.id);
+
+/* ---------- birds over the garden, and over the estuary beyond it: now and then one flies over, and a tap names it.
+   Each is drawn from a few measurements (length and wingspan in metres) and a palette, seen from a little below */
+const OVER_SP=[
+ {id:'buzzard',name:'Buzzard',latin:'Buteo buteo',
+  F:{L:.54,span:1.2,wing:'finger',chord:.4,tail:'fan',tl:.24,hd:.1,bill:'hook',bl:.05,
+   col:{b:'#6e4e36',w:'#6a4a32',t:'#7e6248',h:'#74543a',bill:'#2c2a28',cere:'#e6c23a',tip:'#2a211b',tipF:.8,trail:{c:'#3e2e22',w:.14},patch:{c:'#8a6a4c',from:.12,to:.5},bars:'#4e3a2a'}},
+  mode:'soar',alt:[.08,.3],v:26,flap:3,glide:.85,n:[1,2],sea:[1,1,1,1],when:'day',w:1.1,place:'soaring over the garden',
+  hint:'Soars in slow circles over the garden on sunny days',
+  desc:'The commonest big bird of prey in Britain, with broad wings and a fanned tail. Persecution once drove it out of eastern England, but it has spread back, and now soars over the whole of Essex, mewing like a cat.'},
+ {id:'redkite',name:'Red kite',latin:'Milvus milvus',
+  F:{L:.63,span:1.8,wing:'finger',chord:.3,tail:'fork',tl:.38,hd:.09,bill:'hook',bl:.04,
+   col:{b:'#a2502c',w:'#9c4a2a',t:'#c45a2a',h:'#c9c3b8',bill:'#2c2a28',cere:'#e6c23a',tip:'#1e1a18',tipF:.74,patch:{c:'#e9e4da',from:.56,to:.72},lead:{c:'#6a3a24',from:.05,to:.55,w:.2}}},
+  mode:'soar',alt:[.06,.24],v:30,flap:2.4,glide:.9,n:[1,1],sea:[1,1,1,1],when:'day',w:.45,place:'drifting over the garden',
+  hint:'Rare. Drifts over the garden, twisting its forked tail',
+  desc:'Russet red, with long angled wings and a forked tail that it twists to steer. Red kites had died out in England by the late 1800s, but birds brought from Spain and Sweden from 1989 bred so well that they now drift over Essex too.'},
+ {id:'kestrel',name:'Kestrel',latin:'Falco tinnunculus',
+  F:{L:.34,span:.76,wing:'point',chord:.36,tail:'long',tl:.42,hd:.11,bill:'hook',bl:.04,
+   col:{b:'#b8693a',w:'#b5662f',t:'#8a96a4',h:'#8a94a2',bill:'#3a4048',cere:'#e6c23a',tip:'#2a2220',tipF:.6,spots:'#3a2216',band:'#1e1e22',eye:'#120f0d',mous:'#2a2a2e'}},
+  mode:'hover',alt:[.12,.36],v:44,flap:4.5,glide:.5,n:[1,1],sea:[1,1,1,1],when:'day',w:.9,place:'hovering over the garden',
+  hint:'Hangs in the air on fast wings, watching the grass',
+  desc:'The falcon that hovers. It hangs in the air on fast-beating wings, tail fanned and head perfectly still, watching the grass for voles. Kestrels can see ultraviolet light, which may show up the trails that voles leave behind.'},
+ {id:'peregrine',name:'Peregrine',latin:'Falco peregrinus',
+  F:{L:.42,span:1,wing:'point',chord:.4,tail:'square',tl:.32,hd:.11,bill:'hook',bl:.04,
+   col:{b:'#5e6774',w:'#56606c',t:'#6a7380',h:'#1e2024',bill:'#3a4048',cere:'#e6c23a',tip:'#2a2e36',tipF:.7,bars:'#3e4450',cheek:'#f2f0ea',mous:'#1e2024'}},
+  mode:'dart',alt:[.05,.25],v:150,flap:4,glide:.6,n:[1,1],sea:[1,1,1,1.2],when:'day',w:.32,place:'racing over the garden',
+  hint:'Rare. Races across the sky, fast as an arrow',
+  desc:'The fastest animal on Earth: diving on its prey it can pass 300 kilometres an hour. Peregrines nest on sea cliffs, and more and more on tall buildings, churches and bridges in towns.'},
+ {id:'hobby',name:'Hobby',latin:'Falco subbuteo',
+  F:{L:.32,span:.8,wing:'swept',chord:.38,tail:'square',tl:.3,hd:.11,bill:'hook',bl:.04,
+   col:{b:'#3e4652',w:'#3a424e',t:'#4a525e',h:'#1e2024',bill:'#3a4048',cere:'#e6c23a',tip:'#262a32',tipF:.7,cheek:'#f2f0ea',mous:'#1e2024',vent:'#c8482e'}},
+  mode:'dart',alt:[.05,.3],v:110,flap:5,glide:.55,n:[1,1],sea:[.6,1,.5,0],when:'day',w:.4,place:'hunting over the garden',
+  hint:'Summer only. A dashing falcon that chases dragonflies and swallows',
+  desc:'A slim, dashing falcon with red “trousers”. Hobbies arrive from Africa in May and hunt dragonflies and swallows in mid-air, catching insects in their feet and eating them as they fly.'},
+ {id:'marshharrier',name:'Marsh harrier',latin:'Circus aeruginosus',far:1,
+  F:{L:.52,span:1.25,wing:'finger',chord:.3,tail:'long',tl:.4,hd:.09,bill:'hook',bl:.04,
+   col:{b:'#6e4a30',w:'#7a5034',t:'#a4acb2',h:'#d8c8a6',bill:'#2c2a28',cere:'#e6c23a',tip:'#1e1c1c',tipF:.78,patch:{c:'#a2aab0',from:.42,to:.78}}},
+  mode:'quarter',alt:[-14,6],v:16,flap:2.6,glide:.75,n:[1,1],sea:[1,.8,1,1],when:'day',w:.7,place:'over the saltmarsh',
+  hint:'Glides low over the saltmarsh, wings held up in a V',
+  desc:'In 1971 only one pair nested in the whole of Britain. Now hundreds do, many in the reedbeds and marshes of the Essex coast. It glides low and slow, wings held up in a shallow V, ready to drop onto a frog or a vole.'},
+ {id:'barnowl',name:'Barn owl',latin:'Tyto alba',
+  F:{L:.34,span:.9,wing:'round',chord:.42,tail:'short',tl:.2,hd:.17,bill:'short',bl:.02,
+   col:{b:'#d8b06a',w:'#d2a75e',t:'#dcb878',h:'#d8b06a',face:'#f6f1e6',bill:'#e8d8c4',eye:'#141210',tip:'#c49450',tipF:.85,spots:'#8a8a8a',bars:'#a88a5a'}},
+  mode:'quarter',alt:[.45,.7],v:18,flap:2.6,glide:.5,n:[1,1],sea:[1,.8,1,1],when:'dusk',w:.55,place:'over the garden at dusk',
+  hint:'At dusk. A ghostly pale owl floating low over the garden',
+  desc:'Ghostly white underneath, with a heart-shaped face that funnels sound to its ears. A barn owl can find a vole under the grass by hearing alone. It hunts low over rough grass and sea walls at dusk.'},
+ {id:'shortearedowl',name:'Short-eared owl',latin:'Asio flammeus',far:1,
+  F:{L:.37,span:1,wing:'round',chord:.34,tail:'short',tl:.22,hd:.16,bill:'short',bl:.02,
+   col:{b:'#b99a66',w:'#b4945e',t:'#c4a66e',h:'#b99a66',face:'#e8dcc0',bill:'#2a2a2a',eye:'#e8c23a',tip:'#2a241c',tipF:.84,patch:{c:'#4a3a28',from:.6,to:.72},spots:'#6a5034',bars:'#6a5034'}},
+  mode:'quarter',alt:[-16,4],v:16,flap:2.4,glide:.55,n:[1,1],sea:[.2,0,.7,1],when:'dusk',w:.45,place:'over the saltmarsh',
+  hint:'Winter, at dusk. Quarters the saltmarsh on long wings',
+  desc:'An owl that hunts by day as well as at dusk, floating low over rough grass and saltmarsh on long wings. Many cross the North Sea to spend the winter on the Essex coast. Look for its fierce yellow eyes.'},
+ {id:'littleowl',name:'Little owl',latin:'Athene noctua',
+  F:{L:.22,span:.55,wing:'round',chord:.42,tail:'short',tl:.2,hd:.2,bill:'short',bl:.02,
+   col:{b:'#7a6450',w:'#76604c',t:'#7a6450',h:'#7a6450',face:'#d8cbb6',bill:'#c8c49a',eye:'#e8c23a',spots:'#ece4d4'}},
+  mode:'perch',alt:[.5,.7],v:60,flap:5,glide:.3,n:[1,1],sea:[1,1,1,1],when:'dusk',w:.45,place:'on a fence post at dusk',
+  hint:'At dusk. Bobs on a fence post, glaring with yellow eyes',
+  desc:'Only about the size of a starling, with fierce yellow eyes and a frowning face. Little owls were brought to Britain from Europe in Victorian times. They bob their heads when curious, and eat beetles and worms as well as mice.'},
+ {id:'blackheadedgull',name:'Black-headed gull',latin:'Chroicocephalus ridibundus',
+  F:{L:.38,span:.98,wing:'point',chord:.32,tail:'square',tl:.26,hd:.11,bill:'dagger',bl:.08,
+   col:{b:'#f5f5f2',w:'#c5ccd3',t:'#f5f5f2',h:'#f5f5f2',bill:'#c8343a',tip:'#1e1e20',tipF:.88,lead:{c:'#f7f7f4',from:.5,to:1,w:.38},hood:'#5a3a2e',hoodS:[1,1,0,0],ear:'#3a3a3e',eye:'#141414'}},
+  mode:'cross',alt:[.08,.5],v:46,flap:3.2,glide:.4,n:[1,4],sea:[1,.8,1,1.2],when:'day',w:1.4,place:'flying over the garden',
+  hint:'Flies over in loose groups. Look for the white edge to its wings',
+  desc:'Its hood is really chocolate brown, not black, and it only wears it in spring and summer; in winter just a dark smudge behind the eye is left. The commonest gull inland, it follows ploughs and loafs on playing fields.'},
+ {id:'commongull',name:'Common gull',latin:'Larus canus',
+  F:{L:.42,span:1.15,wing:'point',chord:.32,tail:'square',tl:.26,hd:.11,bill:'dagger',bl:.07,
+   col:{b:'#f5f5f2',w:'#a8b2bc',t:'#f5f5f2',h:'#f5f5f2',bill:'#d6d24a',tip:'#1c1c1e',tipF:.8,mir:'#f5f5f2',trail:{c:'#f5f5f2',w:.1,from:.05,to:.78},eye:'#141414'}},
+  mode:'cross',alt:[.08,.5],v:44,flap:3,glide:.45,n:[1,3],sea:[.4,.1,.8,1],when:'day',w:.75,place:'flying over the garden',
+  hint:'Autumn and winter. A neat gull with a thin yellow beak',
+  desc:'Not very common at all, despite the name. It looks like a small, gentle-faced herring gull, with a thin yellow-green beak, greenish legs and dark eyes. Most of ours fly in from northern Europe for the winter.'},
+ {id:'lesserblackback',name:'Lesser black-backed gull',latin:'Larus fuscus',
+  F:{L:.56,span:1.35,wing:'point',chord:.3,tail:'square',tl:.24,hd:.1,bill:'dagger',bl:.08,
+   col:{b:'#f5f5f2',w:'#4c535e',t:'#f5f5f2',h:'#f5f5f2',bill:'#f0c62e',gonys:'#d8343a',tip:'#151517',tipF:.82,mir:'#f5f5f2',trail:{c:'#f5f5f2',w:.1,from:.05,to:.8},eye:'#e8d46a'}},
+  mode:'cross',alt:[.05,.4],v:48,flap:2.6,glide:.55,n:[1,2],sea:[1,1,.8,.4],when:'day',w:.7,place:'flying over the garden',
+  hint:'A big gull with a slate-grey back and yellow legs',
+  desc:'A sleek gull with a slate-grey back and bright yellow legs. Many spend the winter in Spain, Portugal and Africa, but more and more now stay in Britain all year, and some nest on the roofs of towns.'},
+ {id:'greatblackback',name:'Great black-backed gull',latin:'Larus marinus',far:1,
+  F:{L:.7,span:1.6,wing:'point',chord:.32,tail:'square',tl:.24,hd:.1,bill:'dagger',bl:.08,
+   col:{b:'#f5f5f2',w:'#24272c',t:'#f5f5f2',h:'#f5f5f2',bill:'#ebc63a',gonys:'#d8343a',tip:'#111113',tipF:.84,mir:'#f5f5f2',trail:{c:'#f5f5f2',w:.12,from:.05,to:.9},eye:'#e8d46a'}},
+  mode:'cross',alt:[-46,-8],v:22,flap:2.2,glide:.6,n:[1,1],sea:[.5,.4,.7,1],when:'day',w:.55,place:'over the estuary',
+  hint:'The biggest gull of all, black-backed, over the estuary',
+  desc:'The biggest gull in the world, with a black back and wings that can stretch more than one and a half metres. It eats almost anything, from fish and crabs to rabbits and other seabirds.'},
+ {id:'medgull',name:'Mediterranean gull',latin:'Ichthyaetus melanocephalus',
+  F:{L:.38,span:.98,wing:'point',chord:.33,tail:'square',tl:.26,hd:.12,bill:'dagger',bl:.08,
+   col:{b:'#f7f7f4',w:'#dde2e6',t:'#f7f7f4',h:'#f7f7f4',bill:'#c81e26',tip:'#f7f7f4',tipF:.9,hood:'#141416',hoodS:[1,1,0,0],ear:'#3a3a3e',eye:'#141414',lid:'#f7f7f4'}},
+  mode:'cross',alt:[.08,.5],v:46,flap:3.2,glide:.4,n:[1,2],sea:[.7,.5,.6,.8],when:'day',w:.4,place:'flying over the garden',
+  hint:'Rare. Like a black-headed gull with pure white wingtips',
+  desc:'Like a black-headed gull, but with a jet-black hood in summer, a thick red beak and pure white wingtips with no black at all. Once a great rarity, it is now regular along the Essex coast, where a few nest among the black-headed gulls.'},
+ {id:'commontern',name:'Common tern',latin:'Sterna hirundo',far:1,
+  F:{L:.33,span:.85,wing:'point',chord:.28,tail:'deep',tl:.42,hd:.1,bill:'dagger',bl:.1,
+   col:{b:'#f7f7f4',w:'#cdd3d8',t:'#f2f2ee',h:'#f7f7f4',cap:'#141416',bill:'#d8343a',billTip:'#1e1e20',tip:'#8a929a',tipF:.82,eye:'#141414'}},
+  mode:'tern',alt:[-40,-6],v:30,flap:3.6,glide:.2,n:[1,3],sea:[.8,1,.4,0],when:'day',w:.9,place:'fishing over the estuary',
+  hint:'Spring and summer. Hovers over the water, then plunges in',
+  desc:'Elegant and fork-tailed, with a black cap and a red beak tipped with black. Terns hover over the water, then plunge in for small fish. They fly from West Africa to nest on shingle, islands and even floating rafts along the Essex coast.'},
+ {id:'sandwichtern',name:'Sandwich tern',latin:'Thalasseus sandvicensis',far:1,
+  F:{L:.4,span:1,wing:'point',chord:.28,tail:'fork',tl:.32,hd:.11,bill:'dagger',bl:.12,
+   col:{b:'#f9f9f6',w:'#dfe4e8',t:'#f7f7f4',h:'#f9f9f6',cap:'#141416',crest:1,bill:'#1e1e20',billTip:'#ecd24a',tip:'#6a727a',tipF:.84,eye:'#141414'}},
+  mode:'tern',alt:[-44,-8],v:34,flap:3.2,glide:.25,n:[1,2],sea:[.8,1,.6,0],when:'day',w:.6,place:'fishing over the estuary',
+  hint:'Spring to autumn, over the estuary. Listen for a grating “kirrick”',
+  desc:'Our biggest tern, with a shaggy black crest and a black beak with a yellow tip, as if dipped in mustard. Its grating “kirrick” is a sound of summer by the sea. It is named after Sandwich in Kent, where the first one was described.'},
+ {id:'cormorant',name:'Cormorant',latin:'Phalacrocorax carbo',far:1,
+  F:{L:.9,span:1.4,wing:'goose',chord:.34,tail:'wedge',tl:.2,neck:.2,hd:.06,bill:'hook',bl:.08,
+   col:{b:'#1e2024',w:'#2a2c2e',t:'#1a1a1c',h:'#1c1e22',n:'#1c1e22',bill:'#8a8070',chin:'#ecebe4',eye:'#2a8a5a',tip:'#151618',tipF:.7,scale:'#4a4436'}},
+  mode:'line',alt:[-30,0],v:28,flap:3,glide:.05,n:[1,5],sea:[1,1,1,1],when:'day',w:1,place:'flying low over the estuary',
+  hint:'Flies low and straight over the estuary, often in a line',
+  desc:'A big, dark fishing bird that swims low and dives deep. Its feathers soak up some water, which helps it dive, so afterwards it perches with its wings held out to dry. Lines of cormorants fly low over the estuary.'},
+ {id:'canadagoose',name:'Canada goose',latin:'Branta canadensis',
+  F:{L:1,span:1.7,wing:'goose',chord:.3,tail:'short',tl:.12,neck:.3,hd:.07,bill:'flat',bl:.06,
+   col:{b:'#8a7560',w:'#6e5e4c',t:'#1e1e20',h:'#1a1a1c',n:'#1a1a1c',bill:'#1a1a1c',chin:'#f4f2ec',breast:'#d8cfc0',tip:'#3a3228',tipF:.6,rump:'#f4f2ec',eye:'#141414'}},
+  mode:'line',alt:[.06,.4],v:40,flap:2.8,glide:.05,n:[3,8],sea:[1,1,1,1],when:'day',w:.8,place:'flying over the garden',
+  hint:'Flies over honking, in a long line or a V',
+  desc:'Brought from North America to decorate the lakes of royal parks and country houses in the 1600s, Canada geese now live wild almost everywhere. Look for the black neck and the white chinstrap, and listen for the honking.'},
+ {id:'greylag',name:'Greylag goose',latin:'Anser anser',
+  F:{L:.82,span:1.6,wing:'goose',chord:.32,tail:'short',tl:.12,neck:.26,hd:.075,bill:'flat',bl:.07,
+   col:{b:'#8e8578',w:'#7a7266',t:'#6a6258',h:'#8e8578',n:'#8a8174',bill:'#ec9440',lead:{c:'#b8bcc0',from:0,to:.55,w:.45},tip:'#5a544c',tipF:.62,rump:'#f2f0ea',eye:'#141414',scale:'#b2a896'}},
+  mode:'line',alt:[.06,.4],v:40,flap:2.8,glide:.05,n:[2,6],sea:[.8,.6,1,1],when:'day',w:.5,place:'flying over the garden',
+  hint:'Flies over in a honking skein. Look for the orange beak',
+  desc:'The wild ancestor of most farmyard geese: big and grey-brown, with an orange beak and pink legs. In flight it shows pale grey patches on its wings, and its honking is just like a farmyard goose’s.'},
+ {id:'egyptiangoose',name:'Egyptian goose',latin:'Alopochen aegyptiaca',
+  F:{L:.68,span:1.4,wing:'goose',chord:.34,tail:'short',tl:.14,neck:.2,hd:.075,bill:'flat',bl:.06,
+   col:{b:'#b09a7c',w:'#1e2a22',t:'#1e1e20',h:'#d8cbb2',n:'#c4b292',bill:'#d88a9a',mask:'#7a4a32',lead:{c:'#f4f2ec',from:0,to:.6,w:.75},patch:{c:'#2a6a4a',from:.2,to:.45},tip:'#141414',tipF:.65,breast:'#c4a888',eye:'#e8c23a'}},
+  mode:'line',alt:[.06,.35],v:38,flap:3,glide:.05,n:[1,2],sea:[1,1,1,1],when:'day',w:.35,place:'flying over the garden',
+  hint:'Flies over in twos. Huge white wing patches',
+  desc:'Not really a goose but a kind of shelduck from Africa, with dark patches around its eyes like sunglasses and big white patches on its wings. Escaped birds have spread across eastern England, and they sometimes nest high up in old trees.'},
+ {id:'muteswan',name:'Mute swan',latin:'Cygnus olor',
+  F:{L:1.5,span:2.25,wing:'goose',chord:.3,tail:'short',tl:.1,neck:.36,hd:.05,bill:'flat',bl:.06,
+   col:{b:'#f7f6f1',w:'#f2f1ec',t:'#f2f1ec',h:'#f7f6f1',n:'#f7f6f1',bill:'#ec7a2a',knob:'#141414',tip:'#e6e4dc',tipF:.8,eye:'#141414'}},
+  mode:'line',alt:[.1,.45],v:42,flap:2.2,glide:0,n:[1,2],sea:[1,1,1,1],when:'day',w:.45,place:'flying over the garden',
+  hint:'Listen for the throbbing hum of its wings',
+  desc:'One of the heaviest flying birds in the world. You often hear mute swans before you see them, because their wings make a loud, throbbing “wom-wom-wom” as they fly. Despite the name, they hiss and snort.'},
+ {id:'sandmartin',name:'Sand martin',latin:'Riparia riparia',
+  F:{L:.12,span:.28,wing:'swept',chord:.3,tail:'fork',tl:.3,hd:.13,bill:'short',bl:.03,
+   col:{b:'#7a6650',w:'#6a5644',t:'#6a5644',h:'#7a6650',bill:'#1e1e1e',tip:'#4a3c30',tipF:.7,eye:'#141414'}},
+  mode:'flock',alt:[.15,.5],v:60,flap:7,glide:.3,n:[4,8],sea:[1,.8,.4,0],when:'day',w:.6,place:'flying over the garden',
+  hint:'Spring and summer. Small brown martins skimming over the garden',
+  desc:'The smallest of our swallows and martins, brown on top with a brown band across a white chest. It digs a nest tunnel up to a metre long into sandy river banks and cliffs, and is often the first of them back from Africa, in March.'},
+ {id:'woodcock',name:'Woodcock',latin:'Scolopax rusticola',
+  F:{L:.35,span:.6,wing:'round',chord:.42,tail:'short',tl:.16,hd:.13,bill:'long',bl:.2,
+   col:{b:'#9a6e46',w:'#8e6440',t:'#7a5636',h:'#a0784e',bill:'#8a7a66',eye:'#141414',bars:'#3a2818',spots:'#c8a878',tip:'#5a3e28',tipF:.8}},
+  mode:'cross',alt:[.35,.65],v:38,flap:4.5,glide:.1,n:[1,1],sea:[.3,0,.4,1],when:'dusk',w:.3,place:'flying over at dusk',
+  hint:'Winter, at dusk. A dumpy bird with a long beak, whirring over',
+  desc:'A plump, long-beaked bird of woods, camouflaged like a pile of dead leaves. Its eyes are set so far back that it can see behind itself. Thousands arrive from Scandinavia and Russia in late autumn, often around the November full moon, the “woodcock moon”.'},
+ {id:'cuckoo',name:'Cuckoo',latin:'Cuculus canorus',
+  F:{L:.33,span:.6,wing:'point',chord:.34,tail:'long',tl:.48,hd:.1,bill:'short',bl:.03,
+   col:{b:'#7e858c',w:'#727a82',t:'#4a5058',h:'#848b92',bill:'#2a2a2a',eye:'#e8b42a',tip:'#4a4e56',tipF:.7,tailSpots:'#f2f0ea'}},
+  mode:'cross',alt:[.15,.45],v:44,flap:4,glide:.15,n:[1,1],sea:[1,.4,0,0],when:'day',w:.55,place:'flying over the garden',
+  hint:'Spring. You will hear it calling long before you see it',
+  desc:'Everyone knows its call, but few see it: a slim grey bird that looks like a small hawk in flight. Cuckoos lay their eggs in other birds’ nests, often a reed warbler’s or a dunnock’s, and leave them to raise the chick. The young later fly to Africa on their own.'},
+ {id:'skylark',name:'Skylark',latin:'Alauda arvensis',
+  F:{L:.18,span:.32,wing:'round',chord:.42,tail:'square',tl:.34,hd:.15,bill:'short',bl:.04,
+   col:{b:'#9a7c58',w:'#8c6e4c',t:'#5a4630',h:'#9a7c58',bill:'#8a7a66',eye:'#141414',spots:'#4a3624',trail:{c:'#e8e0cc',w:.12,from:.1,to:.7},tip:'#5a4430',tipF:.8}},
+  mode:'lark',alt:[.08,.18],v:10,flap:9,glide:0,n:[1,1],sea:[1,.9,.1,.2],when:'day',w:.8,place:'singing high in the sky',
+  hint:'Spring and summer. Listen for a stream of song from high in the sky',
+  desc:'A streaky brown bird of fields and grassland that rises straight up into the sky, pouring out a non-stop stream of song for minutes on end, until it is just a speck. Listen for it over grassland and sea walls in spring.'}
+];
+for(const e of OVER_SP)Object.assign(e,{special:true,over:true,prefs:{}});
+const OV_WING={
+ point:{l:[[0,.42],[.45,.46],[.78,.14],[1,-.55]],t:[[0,-.6],[.45,-.62],[.75,-.5],[1,-.62]]},
+ finger:{l:[[0,.42],[.55,.48],[.88,.36],[1,.12]],t:[[0,-.6],[.5,-.7],[.9,-.56],[1,-.3]],fing:5},
+ round:{l:[[0,.42],[.5,.5],[.88,.3],[1,0]],t:[[0,-.6],[.5,-.7],[.86,-.6],[1,-.32]]},
+ goose:{l:[[0,.42],[.5,.42],[.82,.18],[1,-.25]],t:[[0,-.6],[.5,-.64],[.8,-.54],[1,-.46]]},
+ swept:{l:[[0,.42],[.35,.32],[.75,-.3],[1,-.95]],t:[[0,-.6],[.35,-.66],[.7,-.68],[1,-1.02]]}};
+function ovLerp(a,s){if(s<=a[0][0])return a[0][1];for(let i=1;i<a.length;i++)if(s<=a[i][0]){const p=a[i-1],q=a[i];return p[1]+(q[1]-p[1])*(s-p[0])/(q[0]-p[0]);}return a[a.length-1][1];}
+// a bird over the garden: o={x,y,dir,f (wing beat, -1 down to 1 up),ang}, k pixels to the metre
+function drawFlyer(c,o,F,k){
+  const L=F.L*100,S=F.span*50,col=F.col,WS=OV_WING[F.wing],C=(F.chord||.32)*S,th=(o.f||0)*.95,cs=Math.cos(th),sn=Math.sin(th),fy=.56;
+  const tl=(F.tl||.25)*L,nl=(F.neck||0)*L,hr=(F.hd||.1)*L,bl=(F.bl||.05)*L,bw=(F.bw||.24)*L*.5;
+  const xb0=-L/2+tl*.75,xb1=L/2-bl-nl-hr*(nl?1.2:1.3),bx=(xb0+xb1)/2,rx=Math.max(hr,(xb1-xb0)/2+(nl?hr*.4:hr*.8)),xr=bx+rx*.12,hx=L/2-bl-hr*.9;
+  c.save();c.translate(o.x,o.y);c.scale((o.dir||1)*k/100,k/100);c.rotate(o.ang||0);
+  const P=(sg,s,xc)=>[xr+xc*C-s*S*.06*Math.abs(sn),sg*s*S*fy*cs-s*S*.46*sn];
+  const poly=(sg,s0,s1,w0,w1)=>{const n=8;c.beginPath();for(let i=0;i<=n;i++){const s=s0+(s1-s0)*i/n,l=ovLerp(WS.l,s),t=ovLerp(WS.t,s),xc=w0===undefined?l:l+(t-l)*w0;const p=P(sg,s,xc);i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]);}
+    for(let i=n;i>=0;i--){const s=s0+(s1-s0)*i/n,l=ovLerp(WS.l,s),t=ovLerp(WS.t,s),xc=w1===undefined?t:l+(t-l)*w1;const p=P(sg,s,xc);c.lineTo(p[0],p[1]);}c.closePath();};
+  const wing=sg=>{
+    if(WS.fing){c.fillStyle=col.tip||col.w;const n=WS.fing;for(let i=0;i<n;i++){const u=(i+.5)/n,l=ovLerp(WS.l,.97),t=ovLerp(WS.t,.97),xc=l+(t-l)*(u*.85+.05),p0=P(sg,.93,xc),p1=P(sg,1.1-u*.05,xc-.12-u*.1);
+      c.save();c.translate((p0[0]+p1[0])/2,(p0[1]+p1[1])/2);c.rotate(Math.atan2(p1[1]-p0[1],p1[0]-p0[0]));ell(c,0,0,Math.hypot(p1[0]-p0[0],p1[1]-p0[1])/2+C*.04,C*.055,0);c.fill();c.restore();}}
+    c.fillStyle=col.w;poly(sg,0,1);c.fill();
+    if(col.patch){c.fillStyle=col.patch.c;poly(sg,col.patch.from,col.patch.to);c.fill();}
+    if(col.lead){const q=col.lead;c.fillStyle=q.c;poly(sg,q.from,q.to,0,q.w);c.fill();}
+    if(col.trail){const q=col.trail;c.fillStyle=q.c;poly(sg,q.from||0,q.to||1,1-q.w,1);c.fill();}
+    if(col.tip){c.fillStyle=col.tip;poly(sg,col.tipF||.8,1);c.fill();}
+    if(col.mir){c.fillStyle=col.mir;const l=ovLerp(WS.l,.95),t=ovLerp(WS.t,.95),p=P(sg,.95,(l+t)/2);ell(c,p[0],p[1],C*.08,C*.06,0);c.fill();}
+    if(col.spots){c.fillStyle=col.spots;for(let i=0;i<9;i++){const s=.12+hash(i*3.7+sg)*.6,l=ovLerp(WS.l,s),t=ovLerp(WS.t,s),p=P(sg,s,l+(t-l)*(.15+hash(i*5.3)*.6));ell(c,p[0],p[1],C*.045,C*.035,0);c.fill();}}
+    if(col.bars){c.strokeStyle=col.bars;c.lineWidth=C*.035;for(const s of[.55,.68,.81]){const l=ovLerp(WS.l,s),t=ovLerp(WS.t,s),a=P(sg,s,l+(t-l)*.35),b=P(sg,s,t);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();}}
+    c.strokeStyle='rgba(0,0,0,0.18)';c.lineWidth=C*.025;poly(sg,0,1);c.stroke();};
+  // the far wing, a touch darker
+  wing(-1);c.fillStyle='rgba(20,24,30,0.16)';poly(-1,0,1);c.fill();
+  // legs trailing behind
+  if(F.legs){c.strokeStyle=col.legs;c.lineWidth=hr*.25;c.lineCap='round';c.beginPath();c.moveTo(xb0,-bw*.2);c.lineTo(-L/2-F.legs*L,-bw*.25);c.moveTo(xb0,bw*.2);c.lineTo(-L/2-F.legs*L,bw*.3);c.stroke();}
+  // tail
+  {const x0=xb0+rx*.25,x1=-L/2,w0=bw*.62,tn=F.tail;c.fillStyle=col.t;c.beginPath();
+    if(tn==='fan'){const w1=w0*2.1;c.moveTo(x0,-w0);c.lineTo(x1+w1*.35,-w1);c.quadraticCurveTo(x1-w1*.25,0,x1+w1*.35,w1);c.lineTo(x0,w0);}
+    else if(tn==='fork'||tn==='deep'){const w1=w0*(tn==='deep'?1.9:1.7),d=(x0-x1)*(tn==='deep'?.62:.3);c.moveTo(x0,-w0);c.lineTo(x1,-w1);c.lineTo(x1+d,-w1*.12);c.lineTo(x1+d+(x0-x1)*.05,0);c.lineTo(x1+d,w1*.12);c.lineTo(x1,w1);c.lineTo(x0,w0);}
+    else if(tn==='wedge'){c.moveTo(x0,-w0);c.lineTo(x1+(x0-x1)*.25,-w0*.9);c.lineTo(x1,0);c.lineTo(x1+(x0-x1)*.25,w0*.9);c.lineTo(x0,w0);}
+    else if(tn==='long'){const w1=w0*1.05;c.moveTo(x0,-w0);c.lineTo(x1+w1*.4,-w1);c.quadraticCurveTo(x1-w1*.3,0,x1+w1*.4,w1);c.lineTo(x0,w0);}
+    else if(tn==='short'){const w1=w0*1.15;c.moveTo(x0,-w0);c.lineTo(x1+w1*.3,-w1);c.quadraticCurveTo(x1-w1*.2,0,x1+w1*.3,w1);c.lineTo(x0,w0);}
+    else{const w1=w0*1.35;c.moveTo(x0,-w0);c.lineTo(x1,-w1);c.lineTo(x1,w1);c.lineTo(x0,w0);}
+    c.closePath();c.fill();
+    if(col.band||col.bars||col.tailSpots){c.save();c.clip();
+      if(col.band){c.fillStyle=col.band;c.fillRect(x1-L,-L,(x0-x1)*.18+L,2*L);}
+      if(col.bars&&!col.band){c.fillStyle=col.bars;for(let i=1;i<5;i++)c.fillRect(x1+(x0-x1)*i/5.5,-L,(x0-x1)*.06,2*L);}
+      if(col.tailSpots){c.fillStyle=col.tailSpots;for(let i=0;i<5;i++)for(const sg of[-1,1]){ell(c,x1+(x0-x1)*(.1+i*.17),sg*w0*.75,(x0-x1)*.03,w0*.12,0);c.fill();}}
+      c.restore();}
+    if(col.rump){c.fillStyle=col.rump;ell(c,x0+(x0-x1)*.05,0,(x0-x1)*.22,w0*.95,0);c.fill();}
+    if(col.vent){c.fillStyle=col.vent;ell(c,x0+(x0-x1)*.1,0,(x0-x1)*.15,w0*.7,0);c.fill();}}
+  // body
+  c.fillStyle=col.b;ell(c,bx,0,rx,bw,0);c.fill();
+  if(col.breast){c.fillStyle=col.breast;ell(c,bx+rx*.45,0,rx*.5,bw*.85,0);c.fill();}
+  if(col.scale){c.strokeStyle=col.scale;c.lineWidth=bw*.08;for(let i=0;i<4;i++){c.beginPath();c.arc(bx+rx*(.3-i*.25),0,bw*.6,-1,1);c.stroke();}}
+  // neck
+  if(nl){c.strokeStyle=col.n||col.b;c.lineWidth=hr*1.25;c.lineCap='round';c.beginPath();c.moveTo(xb1-hr*.4,0);c.lineTo(hx,0);c.stroke();}
+  // head
+  {const r=hr;c.fillStyle=col.h;ell(c,hx,0,r*1.08,r,0);c.fill();
+    const hood=col.hood&&(o.hood||!col.hoodS||col.hoodS[SEASON_ORDER.indexOf(SEASON)]);
+    if(hood){c.fillStyle=col.hood;ell(c,hx+r*.12,0,r*1.02,r*.95,0);c.fill();}
+    else if(col.ear){c.fillStyle=col.ear;ell(c,hx-r*.15,-r*.45,r*.22,r*.18,0);c.fill();}
+    if(col.cap){c.fillStyle=col.cap;c.beginPath();c.ellipse(hx,0,r*1.08,r,0,Math.PI*.9,Math.PI*2.1);c.closePath();c.fill();if(col.crest){c.beginPath();c.moveTo(hx-r*.6,-r*.5);c.lineTo(hx-r*1.7,-r*.6);c.lineTo(hx-r*.8,-r*.1);c.fill();}}
+    if(col.face){c.fillStyle=col.face;ell(c,hx+r*.35,0,r*.7,r*.82,0);c.fill();c.strokeStyle=col.b;c.lineWidth=r*.08;c.stroke();}
+    if(col.mask){c.fillStyle=col.mask;ell(c,hx+r*.35,-r*.25,r*.32,r*.26,0);c.fill();}
+    if(col.cheek){c.fillStyle=col.cheek;ell(c,hx+r*.2,r*.35,r*.55,r*.45,0);c.fill();}
+    if(col.mous){c.strokeStyle=col.mous;c.lineWidth=r*.22;c.lineCap='round';c.beginPath();c.moveTo(hx+r*.45,-r*.1);c.lineTo(hx+r*.3,r*.6);c.stroke();}
+    if(col.chin){c.fillStyle=col.chin;ell(c,hx+r*.1,r*.35,r*.6,r*.4,0);c.fill();}
+    // the beak
+    const x0=hx+r*.9,x1=L/2;c.fillStyle=col.bill;c.beginPath();
+    if(F.bill==='hook'){const d=Math.max(bl,r*.5);c.moveTo(hx+r*.55,-r*.32);c.quadraticCurveTo(hx+r+d*.8,-r*.32,hx+r+d,r*.12);c.lineTo(hx+r+d*.75,r*.02);c.lineTo(hx+r*.6,r*.3);}
+    else if(F.bill==='flat'){c.moveTo(x0-r*.2,-r*.42);c.lineTo(x1-r*.15,-r*.36);c.quadraticCurveTo(x1+r*.08,0,x1-r*.15,r*.36);c.lineTo(x0-r*.2,r*.42);}
+    else if(F.bill==='long'){c.moveTo(x0-r*.2,-r*.16);c.lineTo(x1,-r*.04);c.lineTo(x1,r*.05);c.lineTo(x0-r*.2,r*.18);}
+    else if(F.bill==='short'){c.moveTo(x0-r*.2,-r*.25);c.lineTo(x0+Math.max(bl,r*.3),0);c.lineTo(x0-r*.2,r*.25);}
+    else{c.moveTo(x0-r*.2,-r*.28);c.lineTo(x1,0);c.lineTo(x0-r*.2,r*.28);}
+    c.closePath();c.fill();
+    if(col.billTip){c.save();c.clip();c.fillStyle=col.billTip;c.fillRect(x1-bl*.35,-r,r+bl,2*r);c.restore();}
+    if(col.gonys){c.fillStyle=col.gonys;ell(c,x1-bl*.25,r*.1,bl*.1,r*.12,0);c.fill();}
+    if(col.knob){c.fillStyle=col.knob;ell(c,x0-r*.05,0,r*.28,r*.3,0);c.fill();}
+    if(col.cere){c.fillStyle=col.cere;ell(c,hx+r*.72,-r*.05,r*.16,r*.24,0);c.fill();}
+    if(col.eye){const ex=col.face?hx+r*.5:hx+r*.4,ey=-r*.3;if(col.face){c.fillStyle=col.eye;for(const sg of[-1,1]){ell(c,ex,ey+sg*r*.32+r*.3,r*.13,r*.13,0);c.fill();}}else{if(col.lid){c.fillStyle=col.lid;ell(c,ex,ey,r*.2,r*.17,0);c.fill();}c.fillStyle=col.eye;ell(c,ex,ey,r*.12,r*.12,0);c.fill();}}}
+  // the near wing
+  wing(1);
+  c.restore();}
+// the little owl on its post
+function drawLittleOwl(c,o,k){c.save();c.translate(o.x,o.y);c.scale((o.dir||1)*k,k);const bob=o.bob||0;
+  c.fillStyle='#c8c49a';c.fillRect(-2.4,-1.2,1.4,1.4);c.fillRect(1,-1.2,1.4,1.4);
+  c.fillStyle='#74604c';ell(c,0,-7,6,7.2,0);c.fill();
+  c.fillStyle='#d8cbb6';ell(c,.6,-5.6,4.2,5.4,0);c.fill();c.fillStyle='#8a6e52';for(let i=0;i<9;i++){ell(c,-1.6+hash(i*3.1)*4.6,-8.6+hash(i*7.7)*6.4,.75,1.25,0);c.fill();}
+  c.fillStyle='#6a5644';ell(c,-3.6,-7.2,3,5.4,.1);c.fill();c.fillStyle='#ece4d4';for(let i=0;i<7;i++){ell(c,-4.6+hash(i*2.3)*2.6,-10.4+hash(i*5.1)*6,.5,.42,0);c.fill();}
+  c.save();c.translate(.4,-14.2+bob);c.rotate(o.tilt||0);c.fillStyle='#76604c';ell(c,0,0,5.6,4.6,0);c.fill();c.fillStyle='#ece4d4';for(let i=0;i<10;i++){ell(c,-4+hash(i*4.1)*7,-3.6+hash(i*9.3)*2.6,.4,.36,0);c.fill();}
+  c.fillStyle='#f0e8da';ell(c,1.6,.6,3.8,2.8,0);c.fill();c.fillStyle='#76604c';ell(c,1.6,1.6,.6,1.2,0);c.fill();
+  for(const ex of[-.2,3.4]){c.fillStyle='#f0c42a';ell(c,ex,0,1.45,o.blink?.2:1.35,0);c.fill();if(!o.blink){c.fillStyle='#141210';ell(c,ex+.15,.1,.7,.7,0);c.fill();}}
+  c.strokeStyle='#5e4a38';c.lineWidth=.55;c.beginPath();c.moveTo(-1.8,-1.5);c.quadraticCurveTo(-.2,-2.2,1.6,-1.2);c.quadraticCurveTo(3.2,-2.2,5,-1.4);c.stroke();
+  c.fillStyle='#c8c49a';c.beginPath();c.moveTo(1.2,1.4);c.lineTo(2.2,1.4);c.lineTo(1.7,2.8);c.fill();c.restore();
+  c.restore();}
+function ovPick(){const si=SEASON_ORDER.indexOf(SEASON),dusk=E.night>.25&&E.night<.85,day=E.night<.3,list=[];let tot=0;
+  for(const e of OVER_SP){let w=e.w*(e.sea[si]||0);if(e.when==='day'&&!day)w=0;if(e.when==='dusk'&&!dusk)w=0;if(e.mode!=='perch'&&S.wx.rain>.5)w*=.2;
+    if(e.mode==='perch'&&(page()===2||S.cat))w=0;if(!save.seen[e.id])w*=1.6;if(S.ovLast===e.id)w*=.2;if(w>0){list.push([e,w]);tot+=w;}}
+  if(!tot)return null;let r=Math.random()*tot;for(const[e,w]of list){r-=w;if(r<=0)return e;}return list[list.length-1][0];}
+// world x for near birds; the far layer's x for birds over the estuary
+function ovSpawn(e){if(!e)return null;const F=Object.assign({id:e.id},e.F),far=e.mode!=='perch',dir=Math.random()<.5?1:-1,x0=far?FX0:cam,P=e.far?28*SC:46*SC;
+  const d=rand(.8,1.15),k=P*d*(e.mode==='lark'?1.6:1),n=e.n[0]+(Math.random()*(e.n[1]-e.n[0]+1)|0),margin=F.span*k*.7+40*SC;
+  const yOf=a=>e.far?L.horizon+a*SC:lerp(Y(.185),L.horizon-12*SC,a),y=yOf(rand(e.alt[0],e.alt[1]));
+  const o={e,F,id:e.id,far,dir,k,t:0,x:dir>0?x0-margin:x0+W+margin,y,y0:y,birds:[],state:'go',place:e.place};
+  const sp=F.span*k;
+  for(let i=0;i<n;i++){let dx=0,dy=0;
+    if(e.mode==='line'){const j=Math.ceil(i/2),s=i%2?1:-1;dx=-dir*j*sp*.55*(e.id==='cormorant'?1.1:1);dy=(e.id==='cormorant'?s*.08:s*.32)*j*sp*.55;}
+    else if(i){dx=-dir*(i*sp*.9+rand(-.3,.3)*sp);dy=rand(-.6,.6)*sp;}
+    o.birds.push({dx,dy,ph:Math.random()*TAU,f:0,beat:Math.random()*TAU,x:0,y:0});}
+  if(e.mode==='soar'){o.cx=x0+W*rand(.25,.75);o.cy=y;o.a=Math.random()*TAU;o.R=rand(40,70)*SC;o.x=o.cx;o.life=rand(22,34);o.enter=1;}
+  if(e.mode==='hover'){o.hx=x0+W*rand(.25,.75);o.hov=rand(5,9);}
+  if(e.mode==='quarter'){o.turn=x0+W*rand(.35,.65);o.turned=Math.random()<.5?0:1;}
+  if(e.mode==='lark'){o.x=x0+W*rand(.2,.8);o.y=L.horizon-4*SC;o.top=y;o.state='rise';o.sing=rand(14,22);o.songT=0;}
+  if(e.mode==='perch'){const ps=POSTS.filter(p=>p>cam+W*.12&&p<cam+W*.88);if(!ps.length)return null;o.px=pick(ps);o.py=L.fTop-2*SC;o.x=o.px-dir*W*.6;o.y=o.py-90*SC;o.state='in';o.stay=rand(18,30);o.k=SC*1.5;}
+  if(e.mode==='flock'){o.life=rand(14,20);for(const b of o.birds){b.a=rand(.6,1.1);b.b=rand(.5,.9);b.w=rand(.5,.9);b.cy=rand(e.alt[0],e.alt[1]);}}
+  if(e.mode==='tern'){o.dive=rand(3,6);}
+  return o;}
+function ovBeat(o,b,dt,flap,glide){b.beat+=dt*flap*TAU;const cyc=(o.t*.22+b.ph/TAU)%1;const g=cyc<glide;b.f=g?lerp(b.f,o.e.mode==='quarter'?.32:.12,Math.min(1,dt*6)):Math.sin(b.beat);}
+function updOver(dt){
+  const list=S.ov||(S.ov=[]);
+  // heard but not seen: a nightingale on spring nights, a cuckoo on spring days
+  if(SEASON==='spring'&&watching()){if(E.night>.65&&Math.random()<dt/45)AU.song('nightingale',rand(-.8,.8),.28,true);if(E.night<.3&&Math.random()<dt/120)AU.song('cuckoo',rand(-.8,.8),.22,true);}
+  if(list.length<1){S.ovCool=(S.ovCool===undefined?rand(12,25):S.ovCool)-dt;
+    if(S.ovCool<=0&&watching()&&E.night<.9){S.ovCool=rand(35,75);const e=ovPick(),o=ovSpawn(e);
+      if(o){list.push(o);S.ovLast=e.id;if(o.e.mode!=='perch'&&o.e.mode!=='lark')registerVisit(e.id,false,cam+W*.5,o.far?L.horizon-20*SC:o.y,o);
+        const vol=o.far?.35:.6;if(!NOSONG[e.id]&&e.mode!=='lark'&&e.mode!=='perch')setTimeout(()=>AU.song(e.id,o.dir>0?-.5:.5,vol,true),rand(400,1600));}}}
+  for(let i=list.length-1;i>=0;i--){const o=list[i],e=o.e,F=o.F,x0=o.far?FX0:cam;o.t+=dt;let done=false;const v=e.v*SC*(e.far?.55:1);
+    if(e.mode==='soar'){o.a+=dt*.45;if(o.enter>0)o.enter=Math.max(0,o.enter-dt*.5);o.cx+=o.dir*v*.25*dt;const out=o.t>o.life;if(out){o.cy-=v*.5*dt;o.cx+=o.dir*v*.9*dt;}
+      o.x=o.cx+Math.cos(o.a)*o.R;o.y=o.cy+Math.sin(o.a)*o.R*.3;o.dir=-Math.sin(o.a)>=0?1:-1;
+      for(const b of o.birds){ovBeat(o,b,dt,e.flap,e.glide);b.ang=Math.cos(o.a)*.12;}
+      if(out&&(o.x<x0-200*SC||o.x>x0+W+200*SC||o.y<-60*SC))done=true;}
+    else if(e.mode==='lark'){const b=o.birds[0];if(o.state==='rise'){o.y-=dt*v*2.6;b.f=Math.sin(o.t*e.flap*TAU);if(o.y<=o.top){o.y=o.top;o.state='sing';registerVisit(e.id,false,o.x-x0+cam,o.y,o);}}
+      else if(o.state==='sing'){o.sing-=dt;b.f=Math.sin(o.t*e.flap*TAU)*.7;o.x+=Math.sin(o.t*.4)*4*SC*dt;o.y=o.top+Math.sin(o.t*.9)*3*SC;o.songT-=dt;if(o.songT<=0){o.songT=rand(2.6,4);AU.song('skylark',clamp((o.x-x0)/W*2-1,-1,1)*.8,.45,true);}if(o.sing<=0)o.state='drop';}
+      else{b.f=.3;o.y+=dt*v*3.4;if(o.y>L.horizon+10*SC)done=true;}
+      b.x=o.x;b.y=o.y;}
+    else if(e.mode==='perch'){const b=o.birds[0];if(o.state==='in'){const dx=o.px-o.x,dy=o.py-o.y,d=Math.hypot(dx,dy);o.dir=dx>=0?1:-1;b.f=Math.sin(o.t*e.flap*TAU);if(d<3*SC){o.x=o.px;o.y=o.py;o.state='sit';registerVisit(e.id,false,o.x,o.y-20*SC,o);}else{const s=Math.min(d,v*dt);o.x+=dx/d*s;o.y+=dy/d*s+Math.sin(o.t*3)*SC*.3;}}
+      else if(o.state==='sit'){o.stay-=dt;o.bobT=(o.bobT||rand(2,5))-dt;if(o.bobT<=0){o.bobT=rand(2.5,6);o.bobA=1;}o.bobA=Math.max(0,(o.bobA||0)-dt*2.2);o.bob=-Math.abs(Math.sin(o.bobA*Math.PI*3))*1.6;
+        o.blinkT=(o.blinkT||rand(2,4))-dt;o.blink=o.blinkT<.12;if(o.blinkT<=0)o.blinkT=rand(2,5);if(Math.random()<dt*.08)o.dir=-o.dir;if(o.stay<=0||S.cat||E.night<.2)o.state='out';}
+      else{b.f=Math.sin(o.t*e.flap*TAU);o.x+=o.dir*v*dt;o.y-=v*.25*dt;if(!inView(o.x,80*SC))done=true;}
+      b.x=o.x;b.y=o.y;}
+    else if(e.mode==='flock'){const out=o.t>o.life;
+      for(const b of o.birds){const px=b.x,py=b.y,u=o.t*b.w+b.ph;b.x=x0+W*.5+Math.sin(u)*W*.45*b.a+(out?(o.t-o.life)*240*SC*(b.ph>3?1:-1):0);b.y=lerp(Y(.185),L.horizon-12*SC,b.cy)+Math.sin(u*1.7)*H*.06*b.b-(out?(o.t-o.life)*50*SC:0);
+        const dx=b.x-px;if(Math.abs(dx)>.01)b.dir=dx>0?1:-1;b.ang=Math.atan2(b.y-py,Math.abs(dx)+.001)*.6;ovBeat(o,b,dt,e.flap,e.glide);}
+      if(out&&o.t-o.life>4)done=true;}
+    else{let vx=o.dir*v;
+      if(e.mode==='hover'&&o.hov>0&&Math.abs(o.x-o.hx)<20*SC){o.hov-=dt;vx=o.dir*v*.02;o.state='hover';}else if(o.state==='hover')o.state='go';
+      if(e.mode==='quarter'&&!o.turned&&(o.dir>0?o.x>o.turn:o.x<o.turn)){o.turned=1;o.dir=-o.dir;vx=0;}
+      if(e.mode==='dart'){vx*=1+.4*Math.sin(o.t*1.3);}
+      o.x+=vx*dt;const wav=e.mode==='quarter'?Math.sin(o.t*1.1)*8*SC:e.mode==='dart'?Math.sin(o.t*.9)*18*SC:Math.sin(o.t*.5)*5*SC;
+      o.y=o.y0+wav*(e.far?.5:1);
+      if(e.mode==='tern'){o.dive-=dt;if(o.dive<=0&&!o.plunge){o.plunge=1.4;}if(o.plunge){o.plunge-=dt;const p=1-o.plunge/1.4;o.y=o.y0+Math.sin(p*Math.PI)*30*SC;if(o.plunge<=0){o.plunge=0;o.dive=rand(4,8);}}}
+      for(const b of o.birds){if(o.state==='hover'){b.f=Math.sin(o.t*e.flap*2*TAU);b.ang=0;}else{ovBeat(o,b,dt,e.flap,e.glide);b.ang=e.mode==='tern'&&o.plunge?Math.sin((1-o.plunge/1.4)*Math.PI*2)*.5:0;}}
+      const lead=o.dir>0?Math.min(...o.birds.map(b=>o.x+b.dx)):Math.max(...o.birds.map(b=>o.x+b.dx)),m=F.span*o.k+60*SC;
+      if(o.t>2&&((o.dir>0&&lead>x0+W+m)||(o.dir<0&&lead<x0-m)))done=true;if(o.t>90)done=true;}
+    if(done)list.splice(i,1);}}
+function ovDraw(c,o){const F=o.F;
+  if(o.e.mode==='perch'){if(o.state==='sit')drawLittleOwl(c,{x:o.x,y:o.y,dir:o.dir,bob:o.bob,blink:o.blink},o.k);else drawFlyer(c,{x:o.x,y:o.y-8*SC,dir:o.dir,f:o.birds[0].f},F,o.k*95);return;}
+  for(const b of o.birds){const x=o.e.mode==='flock'||o.e.mode==='lark'?b.x:o.x+b.dx,y=o.e.mode==='flock'||o.e.mode==='lark'?b.y:o.y+b.dy;
+    if(o.far?(x<FX0-150*SC||x>FX0+W+150*SC):!inView(x,150*SC))continue;drawFlyer(c,{x,y,dir:b.dir||o.dir,f:b.f,ang:b.ang||0},F,o.k);}}
+function drawOverNear(c){if(S.ov)for(const o of S.ov)if(!o.far)ovDraw(c,o);}
+function drawOverFar(c){if(S.ov)for(const o of S.ov)if(o.far)ovDraw(c,o);}
+function overTap(x,y){if(!S.ov)return false;
+  for(const o of S.ov){const fx=o.far?x-cam+FX0:x;
+    if(o.e.mode==='perch'){if(o.state!=='sit')continue;if(Math.hypot(x-o.x,y-(o.y-12*SC))<30*SC){identify(o.id,o,x,y);return true;}continue;}
+    const r=Math.max(26*SC,o.F.span*o.k*.45);
+    for(const b of o.birds){const bx=o.e.mode==='flock'||o.e.mode==='lark'?b.x:o.x+b.dx,by=o.e.mode==='flock'||o.e.mode==='lark'?b.y:o.y+b.dy;if(Math.hypot(fx-bx,y-by)<r){identify(o.id,o,x,y);return true;}}}
+  return false;}
+function overPortrait(c,id,S0){const e=BYID[id];if(!e||!e.over)return false;
+  if(id==='littleowl'){drawLittleOwl(c,{x:S0*.48,y:S0*.8,dir:1},S0/30);return true;}
+  const F=Object.assign({id},e.F),k=S0*.8/Math.max(F.L*1.25,F.span*.66);drawFlyer(c,{x:S0*.5,y:S0*.52,dir:1,f:.12,ang:-.12,hood:1},F,k);return true;}
+
+/* ---------- more of the estuary: waders and little birds on the mud at low tide, ducks and grebes out on the water at any tide.
+   Drawn from a few measurements in centimetres (length, beak, legs) and a palette */
+const ESTU_SP=[
+ {id:'redshank',name:'Redshank',latin:'Tringa totanus',
+  D:{kind:'wader',L:28,bill:4.2,legs:6.5,n:[1,3],run:1.2,sea:[1.6,1,1.8,2],col:{back:'#8a7c6c',under:'#ece6da',head:'#8e8070',legs:'#e4502c',bill:'#c8402c',billTip:'#1e1e1e',streak:'#7a6a58',eyeRing:'#f2eee4'}},
+  hint:'Bobs nervously on the mud at low tide. Look for the orange-red legs',
+  desc:'Bright orange-red legs, and a nervous habit of bobbing. Redshanks are called the “wardens of the marsh”: the first to spot danger and fly off yelping, warning every bird around. The Essex saltmarshes are one of their most important homes.'},
+ {id:'turnstone',name:'Turnstone',latin:'Arenaria interpres',
+  D:{kind:'wader',L:23,bill:2.2,legs:3.2,curve:-.15,bh:.56,n:[2,4],run:1.6,sea:[1.2,.3,1.6,2],col:{back:'#5e4a3a',under:'#f2f0ea',head:'#6a5a4a',wing:'#8a5a32',legs:'#e8882a',bill:'#1e1e1e',breast:'#2a2622',face:'#e8e2d4',spots:'#2a2018'}},
+  hint:'Flips stones and seaweed at the tideline, autumn to spring',
+  desc:'A stocky, short-legged wader patterned like tortoiseshell, which does just what its name says: it flips over stones and seaweed to find the creatures hiding underneath. It isn’t fussy, and will eat almost anything.'},
+ {id:'knot',name:'Knot',latin:'Calidris canutus',
+  D:{kind:'wader',L:25,bill:3.4,legs:3.8,bh:.58,n:[5,9],run:1.6,sea:[.6,0,1.2,2.2],col:{back:'#98a2a8',under:'#f0f0ec',head:'#a0a8ae',legs:'#9aa47a',bill:'#2a2a2a',streak:'#a8aeb2',scal:'#7e888e'}},
+  hint:'Winter. Dumpy grey waders feeding in a tight flock',
+  desc:'A dumpy grey wader that gathers in huge flocks in winter, swirling over the water like smoke. Knots nest in the high Arctic, in Canada and Greenland, and some of them spend the winter here.'},
+ {id:'greyplover',name:'Grey plover',latin:'Pluvialis squatarola',
+  D:{kind:'wader',L:28,bill:2.8,legs:5.2,hd:.5,n:[1,2],run:1.4,sea:[1,.1,1.4,1.8],col:{back:'#80888c',under:'#eeeeea',head:'#9aa0a2',legs:'#3a3e42',bill:'#1e1e1e',spots:'#eeeeea',streak:'#9aa0a2',eyeBig:1}},
+  hint:'Runs, stops and tilts on the open mud, autumn to spring',
+  desc:'In winter a silvery-grey plover with a big dark eye. When it flies it shows black “armpits” under its wings. It nests on the Arctic tundra of Russia and spends the winter on our mudflats, running, stopping and tilting forward to pick up worms.'},
+ {id:'ringedplover',name:'Ringed plover',latin:'Charadrius hiaticula',
+  D:{kind:'wader',L:19,bill:1.6,legs:3,hd:.55,bh:.56,n:[1,3],run:2,sea:[1.2,.8,1.4,1],col:{back:'#9a8468',under:'#f4f2ec',head:'#9a8468',legs:'#ec8a2a',bill:'#ec8a2a',billTip:'#1e1e1e',band:'#1a1a1a',mask:'#1a1a1a',collarW:'#f4f2ec'}},
+  hint:'A little round plover with a black collar, darting about the mud',
+  desc:'A small, round plover with an orange beak tipped with black, and a black collar. It lays its speckled eggs in a scrape on bare shingle, where they look just like the stones, so keep to the paths on beaches in spring.'},
+ {id:'bartailedgodwit',name:'Bar-tailed godwit',latin:'Limosa lapponica',
+  D:{kind:'wader',L:38,bill:9,legs:6.5,curve:-.25,n:[1,3],run:1,sea:[.6,.2,1.2,1.6],col:{back:'#9a8a74',under:'#ece4d6',head:'#a49482',legs:'#2a2a2a',bill:'#d08a8a',billTip:'#1e1e1e',streak:'#7a6a54',supe:'#ece4d6'}},
+  hint:'A long-legged wader with a long, slightly upturned beak',
+  desc:'A long-legged wader with a long, slightly upturned beak. In 2022 a young bar-tailed godwit flew 13,560 kilometres from Alaska to Tasmania without stopping once, the longest non-stop flight of any bird ever recorded.'},
+ {id:'blacktailedgodwit',name:'Black-tailed godwit',latin:'Limosa limosa',
+  D:{kind:'wader',L:42,bill:10,legs:10,n:[2,5],run:1,sea:[1.2,.6,1.4,1.6],col:{back:'#8e8a82',under:'#ece8e0',head:'#9a948a',legs:'#2a2a2a',bill:'#d89a8a',billTip:'#1e1e1e',breast:'#b0a69a',supe:'#ece8e0'}},
+  hint:'Tall and elegant, wading belly-deep with a long straight beak',
+  desc:'Tall and elegant, with a long straight beak. In spring it turns brick-red, and in flight it shows a bold white wing bar and a black tail. Thousands from Iceland spend the winter on the estuaries of Essex.'},
+ {id:'greenshank',name:'Greenshank',latin:'Tringa nebularia',
+  D:{kind:'wader',L:32,bill:5.6,legs:8,curve:-.12,n:[1,1],run:1.6,sea:[1,.6,1.4,.4],col:{back:'#8a9094',under:'#f4f4f0',head:'#b4b8ba',legs:'#9aaa4a',bill:'#4a4e52',streak:'#8a9094',spots:'#e8eae6'}},
+  hint:'Pale and tall, with green legs. Dashes through the shallows',
+  desc:'A tall, pale grey wader with greenish legs and a slightly upturned beak. It dashes through the shallows chasing small fish and calls a ringing “tew-tew-tew”. Most pass through in spring and autumn, between the north and Africa.'},
+ {id:'whimbrel',name:'Whimbrel',latin:'Numenius phaeopus',
+  D:{kind:'wader',L:42,bill:8.5,legs:6.5,curve:.55,n:[1,2],run:1,sea:[1.2,.6,1,0],col:{back:'#8a6e52',under:'#e4d6c0',head:'#9a7e60',legs:'#7d8a96',bill:'#3a2e24',streak:'#6a5038',cap:'#4a3624',supe:'#e4d6c0'}},
+  hint:'Spring and autumn. Like a small curlew with a striped head',
+  desc:'A smaller cousin of the curlew, with a shorter, more sharply bent beak and dark stripes on its head. It passes through in spring and autumn, and its call is a fast rippling whistle of about seven notes.'},
+ {id:'lapwing',name:'Lapwing',latin:'Vanellus vanellus',
+  D:{kind:'wader',L:30,bill:2.4,legs:5,hd:.5,n:[2,6],run:1.2,sea:[.8,.6,1.2,1.8],col:{back:'#2e4e3e',under:'#f6f4ee',head:'#f2f0ea',legs:'#d09080',bill:'#1e1e1e',band:'#141414',cap:'#141414',crest:'#141414',gloss:'rgba(160,90,170,0.45)',vent:'#d08a4a'}},
+  hint:'A black-and-white plover with a long wispy crest',
+  desc:'Also called the peewit, after its call. Black and white, with a long wispy crest and a green and purple shine on its back. In spring the males tumble through the air in wild display flights, and in winter big flocks feed on the marshes.'},
+ {id:'goldenplover',name:'Golden plover',latin:'Pluvialis apricaria',
+  D:{kind:'wader',L:28,bill:2.2,legs:4.5,hd:.5,n:[3,8],run:1.4,sea:[.6,0,1.2,1.8],col:{back:'#8a7642',under:'#eee4c8',head:'#9a8650',legs:'#4a4a4a',bill:'#1e1e1e',spots:'#e2c44a',streak:'#a89458',eyeBig:1}},
+  hint:'Autumn and winter. Flocks of gold-spangled plovers',
+  desc:'Spangled with gold and black on its back. In winter flocks of hundreds rest on fields and marshes and whirl up together, flashing white under their wings. They nest on moorland in the north.'},
+ {id:'spoonbill',name:'Spoonbill',latin:'Platalea leucorodia',rare:true,
+  D:{kind:'wader',L:85,bill:21,legs:14,neck:14,hd:.34,n:[1,1],run:.8,sea:[.12,.12,.16,.06],sweep:1,col:{back:'#f6f4ee',under:'#f8f6f0',head:'#f8f6f0',legs:'#1e1e1e',bill:'#1e1e1e',billTip:'#e8c84a',spoon:1,crest:'#f2eee2'}},
+  hint:'Rare. Sweeps its spoon-shaped beak from side to side in the shallows',
+  desc:'A big white bird with a long, flat beak shaped like a spoon at the tip, which it sweeps from side to side through the water to catch shrimps and little fish. After centuries away, spoonbills began nesting in Britain again in 2010, and more turn up on the Essex coast each year.'},
+ {id:'greatwhiteegret',name:'Great white egret',latin:'Ardea alba',rare:true,
+  D:{kind:'wader',L:95,bill:12,legs:18,neck:22,hd:.3,n:[1,1],run:.7,sea:[.25,.2,.3,.35],col:{back:'#fbfaf6',under:'#fbfaf6',head:'#fbfaf6',legs:'#1e1e1e',bill:'#e8c23a',face:'#c8d86a'}},
+  hint:'Rare. As tall as a heron, but snow white with a yellow beak',
+  desc:'As big as a grey heron, but snow white, with a long yellow beak and black legs. It first nested in Britain in 2012, in Somerset, and is now seen more and more along the Essex coast.'},
+ {id:'shelduck',name:'Shelduck',latin:'Tadorna tadorna',
+  D:{kind:'duck',stand:1,L:60,legs:4,n:[2,4],run:1,sea:[1.4,1,1.2,1.4],col:{head:'#1e3a2e',neck:'#1e3a2e',breast:'#f6f4ee',flank:'#f6f4ee',back:'#f6f4ee',stern:'#f6f4ee',band:'#b0602e',scap:'#1a1a1a',tip:'#1a1a1a',bill:'#cc2a3a',knob:'#cc2a3a',legs:'#e8a0a0'}},
+  hint:'Walks the mud sifting for tiny snails. Black, white and chestnut, with a red beak',
+  desc:'A big, bold duck, white with a dark green head, a chestnut band and a bright red beak; the male has a knob on top. Shelducks sift tiny snails from the mud with their beaks, and often nest in old rabbit burrows.'},
+ {id:'wigeon',name:'Wigeon',latin:'Mareca penelope',
+  D:{kind:'duck',swim:1,L:48,n:[3,7],sea:[.5,0,1.4,2.2],col:{head:'#a8502e',neck:'#a8502e',fore:'#ece0a6',breast:'#c8a6a2',flank:'#aeb0b4',back:'#9a9ca2',stern:'#1a1a1c',belly:'#f6f4ee',bill:'#8a9aaa',billTip:'#1e1e1e'}},
+  hint:'Autumn and winter, on the water. Listen for a whistling “whee-oo”',
+  desc:'The male has a chestnut head with a creamy forehead, and a whistling “whee-oo” call that carries across the marsh. Wigeon graze eelgrass and saltmarsh plants like little geese, and thousands spend the winter on Essex estuaries.'},
+ {id:'teal',name:'Teal',latin:'Anas crecca',
+  D:{kind:'duck',swim:1,L:36,n:[3,7],sea:[.6,.1,1.4,2],col:{head:'#8a3a22',neck:'#8a3a22',eye:'#2a6a4a',breast:'#e4d4bc',flank:'#a4a8ac',back:'#9a9ea2',stern:'#e8d070',sternEdge:'#1a1a1a',stripe:'#f2f0ea',bill:'#2a2a2a',dots:'#5a4a3a'}},
+  hint:'Autumn and winter. Our smallest duck, in little groups on the water',
+  desc:'Our smallest duck. The male has a chestnut head with a curling green stripe and a yellow triangle under its tail. Teal spring straight up off the water when startled, and flocks twist through the air like waders.'},
+ {id:'pintail',name:'Pintail',latin:'Anas acuta',
+  D:{kind:'duck',swim:1,L:60,neck:4,n:[1,3],sea:[.3,0,1,1.4],col:{head:'#5a3e2e',neck:'#5a3e2e',stripe2:'#f6f4ee',breast:'#f6f4ee',flank:'#b4b6ba',back:'#8a8c90',stern:'#1a1a1c',sternPale:'#ecdfb0',pin:'#1a1a1c',bill:'#8a9aaa',billTip:'#1e1e1e'}},
+  hint:'Autumn and winter. An elegant duck with a long, pin-pointed tail',
+  desc:'Elegant, with a long neck and long, needle-pointed tail feathers. The male has a chocolate-brown head with a white stripe up the side of its neck. Pintail come from Iceland, Scandinavia and Russia to spend the winter on our estuaries.'},
+ {id:'goldeneye',name:'Goldeneye',latin:'Bucephala clangula',
+  D:{kind:'duck',swim:1,dive:1,L:46,hd:.62,n:[1,3],sea:[.3,0,.8,1.6],col:{head:'#1e2a24',neck:'#1e2a24',cheek:'#f6f4ee',eyeY:'#f0d02a',breast:'#f6f4ee',flank:'#f6f4ee',back:'#1a1a1a',stern:'#1a1a1a',scapS:'#f6f4ee',bill:'#1e1e1e',puff:1}},
+  hint:'Winter. A black and white duck that keeps diving out of sight',
+  desc:'A diving duck with a golden-yellow eye. The male is black and white with a round white spot near his beak, and in late winter he throws his head right back to impress the females. Its wings whistle as it flies.'},
+ {id:'merganser',name:'Red-breasted merganser',latin:'Mergus serrator',
+  D:{kind:'duck',swim:1,dive:1,L:55,neck:2,n:[1,3],sea:[.4,0,.8,1.4],col:{head:'#1e3a2e',neck:'#1e3a2e',collar:'#f6f4ee',breast:'#a8643a',dots:'#2a1a12',flank:'#a8acb0',back:'#1a1a1a',stern:'#8a8e92',bill:'#c8302a',thin:1,crest:'#1e3a2e'}},
+  hint:'Winter, out on the water. A slim diving duck with a ragged crest',
+  desc:'A slim diving duck with a ragged crest and a thin red beak edged with tiny saw-like “teeth” for gripping slippery fish. It nests in the north and comes to sheltered estuaries and coasts for the winter.'},
+ {id:'greatcrestedgrebe',name:'Great crested grebe',latin:'Podiceps cristatus',
+  D:{kind:'duck',swim:1,dive:1,L:48,neck:16,hd:.4,n:[1,2],sea:[.6,.3,.8,1.2],col:{head:'#f4f2ec',neck:'#f4f2ec',cap:'#1a1a1a',ruff:'#c4602a',breast:'#f4f2ec',flank:'#a4846a',back:'#6a5a4a',stern:'#8a7a6a',bill:'#d89a9a',dagger:1}},
+  hint:'Out on the water, diving for fish. Look for the long white neck',
+  desc:'Elegant, with orange and black head plumes in spring. Pairs court with a dance, shaking their heads and rising breast to breast with weed in their beaks. Victorian hat-makers nearly wiped it out for its feathers, which helped lead to the founding of the RSPB.'},
+ {id:'littlegrebe',name:'Little grebe',latin:'Tachybaptus ruficollis',
+  D:{kind:'duck',swim:1,dive:1,L:27,hd:.55,n:[1,2],sea:[.4,.2,1,1.4],col:{head:'#3e3026',neck:'#8a3a22',cheek2:'#8a3a22',gape:'#e8e04a',breast:'#5a4a3a',flank:'#6a5a4a',back:'#4a3a2e',stern:'#d8ccb4',bill:'#1e1e1e',dagger:1,fluff:1}},
+  hint:'Bobs like a cork in the creeks, then vanishes underwater',
+  desc:'A tiny, round diving bird, also called the dabchick, that bobs on the water like a cork and vanishes with a plop. Its call is a whinnying trill. In winter many move from ponds and lakes to sheltered creeks and estuaries.'},
+ {id:'meadowpipit',name:'Meadow pipit',latin:'Anthus pratensis',
+  D:{kind:'pass',L:15,n:[1,3],sea:[1,.6,1.4,1.4]},
+  g:{bw:.98,bh:.96,hs:.98,tail:1.1,tailW:.9,beak:.55,beakW:.22,leg:1.4,pitch:-.3},
+  c:{back:'#8a8460',under:'#efe8d4',head:'#8a8460',wing:'#7a7250',tail:'#5a5440',beak:'#6a5a4a',leg:'#d8a890',eye:'#100e0c'},
+  head:[{s:'#e8e0c8',x1:.7,y1:-.3,x2:-.5,y2:-.34,w:.1},{streaks:'#4a4430',n:6,x:0,y:-.5,rx:.6,ry:.25,len:.25}],
+  body:[{streaks:'#4a3e2a',n:16,x:.45,y:.1,rx:.45,ry:.5,len:.18,ang:1.5},{streaks:'#4a4430',n:8,x:-.2,y:-.55,rx:.6,ry:.25,len:.28}],
+  wing:[{streaks:'#3a3424',n:7,x:-.3,y:-.1,rx:.55,ry:.35,len:.3}],tailEdge:'#ece8de',
+  hint:'Flutters up from the saltmarsh calling “sip-sip-sip”',
+  desc:'A small, streaky brown bird that flutters up from rough grass calling “sip-sip-sip”. It is one of the cuckoo’s favourite foster parents. In winter many move to coasts, marshes and sea walls.'},
+ {id:'rockpipit',name:'Rock pipit',latin:'Anthus petrosus',
+  D:{kind:'pass',L:16.5,n:[1,1],sea:[.5,.1,1.2,1.6]},
+  g:{bw:1,bh:.96,hs:.98,tail:1.1,tailW:.9,beak:.62,beakW:.22,leg:1.35,pitch:-.3},
+  c:{back:'#6e6c60',under:'#d8d4c4',head:'#6e6c60',wing:'#5e5c50',tail:'#4a4840',beak:'#3a3530',leg:'#4a4440',eye:'#100e0c'},
+  head:[{s:'#cfcab8',x1:.7,y1:-.3,x2:-.3,y2:-.32,w:.08}],
+  body:[{streaks:'#4e4a3e',n:16,x:.45,y:.1,rx:.45,ry:.5,len:.2,ang:1.5}],
+  wing:[{streaks:'#3e3c34',n:6,x:-.3,y:-.1,rx:.55,ry:.35,len:.3}],tailEdge:'#a8a69a',
+  hint:'Autumn and winter, picking along the tideline. A dark, greyish pipit',
+  desc:'A darker, greyer pipit with dark legs. It lives along rocky shores, and in Essex it spends the winter on saltmarshes and sea walls, picking tiny flies and sandhoppers from the tideline.'},
+ {id:'stonechat',name:'Stonechat',latin:'Saxicola rubicola',
+  D:{kind:'pass',L:12.5,n:[1,2],sea:[.6,.3,1.2,1.4]},
+  g:{bw:.96,bh:1.02,hs:1.06,tail:.85,tailW:1,beak:.42,beakW:.22,leg:1.25,pitch:-.5},
+  c:{back:'#3a3026',under:'#efe6da',head:'#141414',wing:'#2a241e',tail:'#1e1a18',beak:'#141414',leg:'#141414',eye:'#0e0e0e'},
+  head:[{p:'#141414',x:.5,y:.75,rx:.5,ry:.35}],
+  body:[{p:'#d8743a',x:.55,y:-.05,rx:.45,ry:.5},{p:'#f4f2ec',x:.5,y:-.7,rx:.4,ry:.14},{streaks:'#1a1612',n:7,x:-.2,y:-.55,rx:.6,ry:.28,len:.28}],
+  wing:[{p:'#f4f2ec',x:.25,y:-.35,rx:.22,ry:.15}],
+  variants:[{chance:.45,name:'female',c:{head:'#6a5a46',back:'#6a5a46'},head:[{streaks:'#3a3026',n:6,x:0,y:-.4,rx:.6,ry:.3,len:.2}],body:[{p:'#d89a6a',x:.55,y:-.05,rx:.45,ry:.5},{streaks:'#3a3026',n:7,x:-.2,y:-.55,rx:.6,ry:.28,len:.28}]}],
+  hint:'Flicks its wings on top of a saltmarsh bush, autumn to spring',
+  desc:'The male has a black head, a white collar and an orange breast. It perches right on top of a bush, flicking its wings, and its call sounds like two stones being knocked together. In winter pairs live on the saltmarsh and sea walls.'},
+ {id:'wheatear',name:'Wheatear',latin:'Oenanthe oenanthe',
+  D:{kind:'pass',L:15,n:[1,1],sea:[1.2,.2,1,0]},
+  g:{bw:1,bh:1,hs:1.02,tail:.85,tailW:1,beak:.5,beakW:.22,leg:1.6,pitch:-.42},
+  c:{back:'#9aa0a6',under:'#f2e6d0',head:'#9aa0a6',wing:'#1e1e20',tail:'#1e1e20',beak:'#141414',leg:'#141414',eye:'#0e0e0e'},
+  head:[{s:'#141416',x1:.9,y1:-.04,x2:-.5,y2:.02,w:.22},{s:'#f6f4ee',x1:.7,y1:-.36,x2:-.55,y2:-.4,w:.1},{p:'#ecd8b8',x:.5,y:.8,rx:.45,ry:.3}],
+  body:[{p:'#ecd2b0',x:.55,y:-.1,rx:.45,ry:.45},{p:'#f6f4ee',x:-.92,y:-.35,rx:.22,ry:.25}],
+  wing:[],tailSpot:'#f6f4ee',
+  hint:'Spring and autumn, bobbing on the sea wall. Flashes a white rump',
+  desc:'One of the first migrants of spring, and one of the most travelled: some fly between Africa and Greenland or Canada each year. It perches on posts and stones, bobbing, and flashes a white rump as it flies. Its name comes from old words for that white rump.'}];
+const ESTU_D={};
+for(const e of ESTU_SP){const D=e.D;Object.assign(e,{special:true,shore:true,prefs:{},swim:!!D.swim});ESTU_D[e.id]=D;
+  D.place=D.swim?'on the water':D.kind==='pass'?'at the edge of the saltmarsh':D.stand?'on the mud at low tide':'on the mudflats at low tide';
+  if(D.kind==='pass'){e.size=1;e.gait='hop';}}
+// how far a drawing reaches, in its own units: [back, front, top]
+function estuExt(id){const D=ESTU_D[id],u=1/2.8;if(D.kind==='pass')return[-D.L*u*.55,D.L*u*.45,-D.L*u*.75];
+  if(D.kind==='duck'){const rx=D.L*u*.36;return[-rx*1.4-(D.col.pin?rx*.6:0),rx*1.25+(D.neck||0)*u*.4+rx*.7,-rx*1.6-(D.neck||0)*u];}
+  const rx=(D.L-D.bill)*u*.31,nk=(D.neck||0)*u;return[-rx*1.4,rx*.9+nk*.35+rx*(D.hd||.42)+D.bill*u*.95,-(D.legs*u+rx*1.6+nk)];}
+const ESTU_LOOK={};
+function drawEstu(c,w,k){const D=ESTU_D[w.id],col=D.col||{},u=1/2.8;
+  if(w.under){c.save();c.translate(w.x,w.y);c.scale(k,k);c.strokeStyle='rgba(235,242,245,0.5)';c.lineWidth=.35;const r=1+((w.t*1.3)%1)*3;ell(c,0,0,r*1.8,r*.4,0);c.stroke();c.restore();return;}
+  if(D.kind==='pass'){const sp=BYID[w.id],lk=ESTU_LOOK[w.id]||(ESTU_LOOK[w.id]=makeLook(sp,false)),g=sp.g,ext=18*g.bw+10.5*g.tail+6*g.beak+6,kb=D.L*u*k/ext*1.25;
+    drawBird(c,{sp,col:lk.col,marks:lk.marks,noUnder:lk.noUnder,x:w.x,y:w.y,facing:w.dir||1,k:kb,blink:0,pose:{pitch:g.pitch+(w.peck||0)*.7,rot:0,hx:0,hy:0,hrot:0,tailA:0,wingE:0,flying:false,tuck:false,legPhase:0,fluff:1,tailFan:1}});return;}
+  c.save();c.translate(w.x,w.y);c.scale((w.dir||1)*k,k);
+  if(D.kind==='duck')drawEstuDuck(c,w,D,col,u);else drawEstuWader(c,w,D,col,u);
+  c.restore();}
+function estuHead(c,D,col,hr,u){
+  if(col.cap){c.fillStyle=col.cap;c.beginPath();c.ellipse(0,0,hr*1.02,hr,0,Math.PI*.95,Math.PI*2.02);c.closePath();c.fill();}
+  if(col.mask){c.fillStyle=col.mask;ell(c,hr*.15,hr*.05,hr*.62,hr*.32,0);c.fill();}
+  if(col.fore){c.fillStyle=col.fore;ell(c,hr*.62,-hr*.45,hr*.36,hr*.28,0);c.fill();}
+  if(col.supe){c.strokeStyle=col.supe;c.lineWidth=hr*.18;c.beginPath();c.moveTo(hr*.9,-hr*.3);c.lineTo(-hr*.6,-hr*.42);c.stroke();}
+  if(col.face){c.fillStyle=col.face;ell(c,hr*.75,-hr*.05,hr*.35,hr*.22,0);c.fill();}
+  const eb=col.eyeBig?1.5:1;c.fillStyle='#141210';ell(c,hr*.32,-hr*.18,hr*.14*eb,hr*.14*eb,0);c.fill();
+  if(col.eyeRing){c.strokeStyle=col.eyeRing;c.lineWidth=hr*.06;c.stroke();}
+  if(col.crest){c.strokeStyle=col.crest;c.lineWidth=hr*.14;c.lineCap='round';c.beginPath();c.moveTo(-hr*.3,-hr*.7);c.quadraticCurveTo(-hr*1.4,-hr*1.6,-hr*2,-hr*1.2);c.stroke();if(D.L>60){c.beginPath();c.moveTo(-hr*.4,-hr*.5);c.quadraticCurveTo(-hr*1.4,-hr*1.1,-hr*1.9,-hr*.7);c.stroke();}}}
+function estuBill(c,D,col,x0,y0,len,base,curve,pk){c.fillStyle=col.bill;c.beginPath();
+  c.moveTo(x0,y0-base*.5);c.quadraticCurveTo(x0+len*.55,y0-base*.3+curve*len*.06,x0+len,y0+curve*len*.28);c.quadraticCurveTo(x0+len*.5,y0+base*.42+curve*len*.1,x0,y0+base*.5);c.closePath();c.fill();
+  if(col.billTip&&!col.spoon){c.save();c.clip();c.fillStyle=col.billTip;c.fillRect(x0+len*.66,y0-len,len,2*len);c.restore();}
+  if(col.spoon){c.fillStyle=col.bill;ell(c,x0+len*.95,y0+curve*len*.28,len*.1,base*.75,0);c.fill();c.fillStyle=col.billTip;ell(c,x0+len*1.0,y0+curve*len*.28,len*.05,base*.5,0);c.fill();}}
+function drawEstuWader(c,w,D,col,u){const pk=w.peck||0,lg=D.legs*u,rx=(D.L-D.bill)*u*.31,ry=rx*(D.bh||.5),hr=rx*(D.hd||.42),nk=(D.neck||0)*u,bl=D.bill*u;
+  const st=w.vx?Math.sin((w.t||0)*11):0;c.strokeStyle=col.legs;c.lineWidth=Math.max(.42,rx*.11);c.lineCap='round';
+  c.beginPath();c.moveTo(-rx*.1,-lg);c.lineTo(-rx*.18+st*rx*.3,0);c.moveTo(rx*.1,-lg);c.lineTo(rx*.18-st*rx*.3,0);c.stroke();
+  c.save();c.translate(0,-lg-ry*.72);const sw=D.sweep?Math.sin((w.t||0)*3+(w.ph||0))*.15:0;c.rotate(pk*(nk?.3:.42)+sw);
+  // tail and wing tips
+  c.fillStyle=col.wing||col.back;c.beginPath();c.moveTo(-rx*.5,-ry*.55);c.lineTo(-rx*1.4,-ry*.25);c.lineTo(-rx*.55,ry*.15);c.closePath();c.fill();
+  c.fillStyle=col.under;ell(c,0,0,rx,ry,0);c.fill();
+  c.save();ell(c,0,0,rx,ry,0);c.clip();c.fillStyle=col.back;c.beginPath();c.moveTo(-rx*1.1,ry*.2);c.quadraticCurveTo(0,ry*.05,rx*.75,-ry*.45);c.lineTo(rx,-ry*1.2);c.lineTo(-rx*1.2,-ry*1.2);c.closePath();c.fill();
+  if(col.gloss){c.fillStyle=col.gloss;ell(c,-rx*.2,-ry*.4,rx*.5,ry*.3,0);c.fill();}
+  if(col.wing){c.fillStyle=col.wing;ell(c,-rx*.25,-ry*.2,rx*.55,ry*.35,-.1);c.fill();}
+  if(col.spots){c.fillStyle=col.spots;for(let i=0;i<16;i++){ell(c,-rx*.9+hash(i*3.3)*rx*1.6,-ry*.95+hash(i*7.1)*ry*.85,rx*.06,ry*.06,0);c.fill();}}
+  if(col.scal){c.strokeStyle=col.scal;c.lineWidth=ry*.06;for(let i=0;i<7;i++){c.beginPath();c.arc(-rx*.8+i*rx*.24,-ry*.35+(i%2)*ry*.2,ry*.18,.2,Math.PI-.2);c.stroke();}}
+  if(col.breast){c.fillStyle=col.breast;ell(c,rx*.62,-ry*.05,rx*.42,ry*.7,0);c.fill();}
+  if(col.streak){c.strokeStyle=col.streak;c.lineWidth=ry*.06;for(let i=0;i<9;i++){const x=rx*.25+hash(i*5.7)*rx*.6,y=-ry*.3+hash(i*2.9)*ry*.7;c.beginPath();c.moveTo(x,y);c.lineTo(x+rx*.08,y+ry*.14);c.stroke();}}
+  if(col.band){c.fillStyle=col.band;ell(c,rx*.78,-ry*.28,rx*.24,ry*.55,0);c.fill();}
+  if(col.vent){c.fillStyle=col.vent;ell(c,-rx*.95,ry*.25,rx*.25,ry*.3,0);c.fill();}
+  c.restore();
+  // neck and head
+  const hx=rx*.88+nk*.35,hy=-ry*.95-nk;
+  if(nk){c.strokeStyle=col.head;c.lineWidth=hr*.9;c.lineCap='round';c.beginPath();c.moveTo(rx*.55,-ry*.4);c.bezierCurveTo(rx*1.25,-ry*.9-nk*.2,rx*.2,-ry-nk*.7,hx,hy);c.stroke();}
+  else{c.fillStyle=col.head;c.beginPath();c.moveTo(rx*.45,-ry*.75);c.quadraticCurveTo(hx-hr*.2,hy+hr*.3,hx,hy-hr*.5);c.lineTo(hx+hr*.5,hy+hr*.3);c.quadraticCurveTo(rx*1.05,-ry*.1,rx*.9,ry*.1);c.closePath();c.fill();}
+  if(col.band&&!nk){c.fillStyle=col.band;c.beginPath();c.ellipse(rx*.82,-ry*.42,rx*.2,ry*.42,0,0,TAU);c.fill();}
+  c.save();c.translate(hx,hy);c.fillStyle=col.head;ell(c,0,0,hr*1.05,hr,0);c.fill();estuHead(c,D,col,hr,u);
+  estuBill(c,D,col,hr*.8,hr*.05,bl,Math.max(hr*.32,.5),D.curve||0,pk);
+  c.restore();c.restore();}
+function drawEstuDuck(c,w,D,col,u){const rx=D.L*u*.36*(col.pin?.85:1),ry=rx*.54,hr=rx*(D.hd||.46)*.8,nk=(D.neck||0)*u,bob=Math.sin((w.t||0)*1.3+(w.ph||0))*.18;
+  if(D.stand){c.strokeStyle=col.legs;c.lineWidth=rx*.1;c.lineCap='round';const st=w.vx?Math.sin((w.t||0)*9):0;c.beginPath();c.moveTo(-rx*.1,-D.legs*u);c.lineTo(-rx*.2+st*rx*.25,0);c.moveTo(rx*.1,-D.legs*u);c.lineTo(rx*.2-st*rx*.25,0);c.stroke();c.translate(0,-D.legs*u-ry*.7);c.rotate((w.peck||0)*.35);}
+  else{c.translate(0,bob-ry*.45);c.save();c.beginPath();c.rect(-rx*5,-rx*8,rx*10,rx*8+ry*.45);c.clip();}
+  // body
+  if(col.pin){c.fillStyle=col.pin;c.beginPath();c.moveTo(-rx*.9,-ry*.4);c.lineTo(-rx*2,-ry*1.1);c.lineTo(-rx*.95,-ry*.1);c.closePath();c.fill();}
+  c.fillStyle=col.flank;c.beginPath();c.moveTo(-rx*1.3,-ry*.7);c.quadraticCurveTo(-rx*.4,-ry*1.15,rx*.7,-ry*.95);c.quadraticCurveTo(rx*1.3,-ry*.4,rx*1.05,ry*.45);c.quadraticCurveTo(0,ry*1.1,-rx*1.05,ry*.4);c.quadraticCurveTo(-rx*1.25,0,-rx*1.3,-ry*.7);c.closePath();c.fill();
+  c.save();c.clip();
+  c.fillStyle=col.back;ell(c,-rx*.15,-ry*1.05,rx*1.1,ry*.42,-.05);c.fill();
+  if(col.scap){c.fillStyle=col.scap;ell(c,-rx*.1,-ry*.72,rx*.75,ry*.16,-.06);c.fill();}
+  if(col.scapS){c.fillStyle=col.scapS;for(let i=0;i<4;i++){ell(c,-rx*.6+i*rx*.32,-ry*.55,rx*.12,ry*.1,-.3);c.fill();}}
+  c.fillStyle=col.breast;ell(c,rx*.95,0,rx*.5,ry*1.1,0);c.fill();
+  if(col.dots){c.fillStyle=col.dots;for(let i=0;i<14;i++){ell(c,rx*.6+hash(i*3.9)*rx*.6,-ry*.6+hash(i*6.1)*ry*1.2,rx*.03,ry*.06,0);c.fill();}}
+  if(col.band){c.fillStyle=col.band;ell(c,rx*.6,0,rx*.22,ry*1.2,0);c.fill();}
+  c.fillStyle=col.stern;ell(c,-rx*1.15,-ry*.1,rx*.35,ry*.9,0);c.fill();
+  if(col.sternPale){c.fillStyle=col.sternPale;ell(c,-rx*.82,ry*.05,rx*.12,ry*.45,0);c.fill();}
+  if(col.sternEdge){c.fillStyle=col.sternEdge;ell(c,-rx*.82,ry*.05,rx*.05,ry*.6,0);c.fill();c.fillStyle=col.stern;ell(c,-rx*1.02,ry*.05,rx*.12,ry*.35,0);c.fill();}
+  if(col.stripe){c.fillStyle=col.stripe;c.fillRect(-rx*.75,-ry*.62,rx*1.2,ry*.1);}
+  if(col.tip){c.fillStyle=col.tip;ell(c,-rx*1.05,-ry*.65,rx*.35,ry*.18,-.15);c.fill();}
+  c.restore();
+  // neck and head
+  const hx=rx*1.0+nk*.25,hy=-ry*1.05-nk-hr*.4;
+  c.strokeStyle=col.neck||col.head;c.lineWidth=hr*1.2;c.lineCap='round';c.beginPath();c.moveTo(rx*.75,-ry*.5);c.quadraticCurveTo(rx*1.1,-ry*.9-nk*.5,hx-hr*.2,hy+hr*.3);c.stroke();
+  if(col.stripe2){c.strokeStyle=col.stripe2;c.lineWidth=hr*.28;c.beginPath();c.moveTo(rx*.8,-ry*.55);c.quadraticCurveTo(rx*1.02,-ry*.9-nk*.5,hx-hr*.6,hy+hr*.2);c.stroke();}
+  if(col.collar){c.strokeStyle=col.collar;c.lineWidth=hr*.4;c.beginPath();c.moveTo(rx*.82,-ry*.78);c.lineTo(rx*1.08,-ry*.82);c.stroke();}
+  c.save();c.translate(hx,hy);c.fillStyle=col.head;
+  if(col.puff){c.beginPath();c.moveTo(-hr*.9,hr*.6);c.quadraticCurveTo(-hr*1.1,-hr*1.3,hr*.1,-hr*1.25);c.quadraticCurveTo(hr*1.05,-hr*.9,hr*.95,hr*.5);c.closePath();c.fill();}
+  else{ell(c,0,0,hr*1.1,hr,0);c.fill();}
+  if(col.fluff){ell(c,-hr*.3,hr*.2,hr*1.1,hr*.95,0);c.fill();}
+  if(col.cap){c.fillStyle=col.cap;c.beginPath();c.ellipse(0,0,hr*1.1,hr,0,Math.PI,TAU);c.closePath();c.fill();c.beginPath();c.moveTo(-hr*.2,-hr*.8);c.lineTo(-hr*.9,-hr*1.6);c.lineTo(-hr*.6,-hr*.5);c.fill();}
+  if(col.ruff){c.fillStyle=col.ruff;ell(c,-hr*.35,hr*.55,hr*.55,hr*.6,0);c.fill();c.fillStyle='#1a1a1a';ell(c,-hr*.55,hr*.75,hr*.32,hr*.4,0);c.fill();}
+  if(col.crest){c.fillStyle=col.crest;for(let i=0;i<4;i++){c.beginPath();c.moveTo(-hr*.2-i*hr*.25,-hr*.85);c.lineTo(-hr*.8-i*hr*.32,-hr*(1.35-i*.12));c.lineTo(-hr*.5-i*hr*.25,-hr*.6);c.fill();}}
+  if(col.fore){c.fillStyle=col.fore;ell(c,hr*.45,-hr*.68,hr*.45,hr*.24,-.2);c.fill();}
+  if(col.eye){c.fillStyle=col.eye;c.beginPath();c.moveTo(hr*.55,-hr*.3);c.quadraticCurveTo(-hr*.2,-hr*.45,-hr*.85,hr*.05);c.quadraticCurveTo(-hr*.2,hr*.05,hr*.55,-hr*.05);c.fill();}
+  if(col.cheek){c.fillStyle=col.cheek;ell(c,hr*.62,hr*.3,hr*.22,hr*.2,0);c.fill();}
+  if(col.cheek2){c.fillStyle=col.cheek2;ell(c,hr*.05,hr*.4,hr*.65,hr*.45,0);c.fill();}
+  c.fillStyle=col.eyeY||'#141210';ell(c,hr*.35,-hr*.2,hr*.16,hr*.16,0);c.fill();if(col.eyeY){c.fillStyle='#141210';ell(c,hr*.38,-hr*.2,hr*.07,hr*.07,0);c.fill();}
+  if(col.gape){c.fillStyle=col.gape;ell(c,hr*.85,hr*.1,hr*.14,hr*.1,0);c.fill();}
+  // the beak
+  c.fillStyle=col.bill;c.beginPath();
+  if(col.thin||col.dagger){const bl=hr*(col.thin?1.7:1.35);c.moveTo(hr*.8,-hr*.28);c.lineTo(hr*.8+bl,hr*(col.thin?.12:.05));c.lineTo(hr*.8,hr*.22);}
+  else{const bl=hr*1.15;c.moveTo(hr*.75,-hr*.38);c.lineTo(hr*.75+bl,-hr*.12);c.quadraticCurveTo(hr*.9+bl,hr*.12,hr*.75+bl*.9,hr*.18);c.lineTo(hr*.75,hr*.3);}
+  c.closePath();c.fill();
+  if(col.billTip){c.fillStyle=col.billTip;ell(c,hr*.75+hr*1.05,hr*.02,hr*.14,hr*.12,0);c.fill();}
+  if(col.knob){c.fillStyle=col.knob;ell(c,hr*.85,-hr*.42,hr*.22,hr*.2,0);c.fill();}
+  c.restore();
+  // the water line
+  if(!D.stand){c.restore();c.strokeStyle='rgba(235,242,245,0.75)';c.lineWidth=ry*.08;c.lineCap='round';c.beginPath();c.moveTo(-rx*1.4,ry*.45);c.lineTo(rx*1.5,ry*.45);c.stroke();c.strokeStyle='rgba(235,242,245,0.35)';c.beginPath();c.moveTo(-rx*1.1,ry*.7);c.lineTo(rx*1.2,ry*.7);c.stroke();}}
+// ducks drift and dive; nothing else on the water does much
+function estuSwim(w,dt){const D=ESTU_D[w.id];w.wt-=dt;if(w.wt<=0){w.wt=rand(2,6);w.vx=Math.random()<.4?0:(Math.random()<.5?-1:1)*rand(.4,1.2)*SC;if(w.vx)w.dir=Math.sign(w.vx);}
+  if(w.under>0){w.under-=dt;if(w.under<=0){w.under=0;w.x+=rand(-16,16)*SC;}return;}
+  w.x+=w.vx*dt;w.f=clamp(w.f+Math.sin(w.t*.2+w.ph)*dt*.008,.1,.9);
+  if(D.dive){w.dv=(w.dv===undefined?rand(4,10):w.dv)-dt;if(w.dv<=0){w.dv=rand(6,14);w.under=rand(2.5,5.5);}}}
+function estuPortrait(c,id,S0){const D=ESTU_D[id];if(!D)return false;const e=estuExt(id),wd=e[1]-e[0],ht=-e[2],k=S0*.72/Math.max(wd,ht*1.15),y=D.swim?S0*.68:S0*.8;
+  drawEstu(c,{id,x:S0*.5-(e[0]+e[1])/2*k,y,dir:1,t:0,peck:0,ph:0},k);return true;}
+
 const NOSONG={redsquirrel:1,kingfisher:1,waxwing:1,owlet:1,hoglet:1,palmerston:1,fox:1,squirrel:1,bumblebee:1,peacock:1,redadmiral:1,brimstone:1,moth:1,mallard:1,heron:1,frog:1,dragonfly:1,woodmouse:1,snail:1,slug:1};
 for(const id in BUGS)NOSONG[id]=1;
-const ALL=[...SPECIES,HAWK,OWL,FOX,HOG,BADGER,BAT,SQUIRREL,PALM,...POND_SP,...Object.values(BUGS),...SKY_SP,...MIG_SKY,...SHORE_SP,...RARE,...CRIT_SP];
+const ALL=[...SPECIES,HAWK,OWL,FOX,HOG,BADGER,BAT,SQUIRREL,PALM,...POND_SP,...Object.values(BUGS),...SKY_SP,...MIG_SKY,...SHORE_SP,...RARE,...CRIT_SP,...OVER_SP,...ESTU_SP];
 const BYID={};ALL.forEach(e=>BYID[e.id]=e);for(const e of CRIT_SP)NOSONG[e.id]=1;
 // the journal's parts, each with its own certificate
 const JPARTS=[
- {id:'birds',name:'Garden birds',noun:'garden birds',ids:[...SPECIES.filter(e=>!e.mig).map(e=>e.id),'sparrowhawk','owl'],face:'robin',col:'#3a6ea5'},
+ {id:'birds',name:'Garden birds',noun:'garden birds',ids:[...SPECIES.filter(e=>!e.mig&&!e.ewt).map(e=>e.id),'sparrowhawk','owl'],face:'robin',col:'#3a6ea5'},
  {id:'mig',name:'Summer and winter visitors',noun:'summer and winter visitors',ids:['swallow','housemartin','redwing','fieldfare','blackcap','brambling','goldcrest'],face:'redwing',col:'#b0602a'},
+ {id:'more',name:'More garden birds',noun:'more garden birds',ids:EWT_GARDEN.map(e=>e.id),face:'greenwoodpecker',col:'#4f8a3a'},
  {id:'mammals',name:'Mammals',noun:'mammals',ids:['fox','hedgehog','badger','bat','woodmouse','squirrel','palmerston'],face:'hedgehog',col:'#8a5a2b'},
  {id:'pond',name:'Pond life',noun:'kinds of pond life',ids:['mallard','heron','frog','dragonfly'],face:'frog',col:'#2f8a7a'},
  {id:'bugs',name:'Minibeasts',noun:'minibeasts',ids:['bumblebee','peacock','redadmiral','brimstone','moth','snail','slug','masonbee','commonblue'],face:'peacock',col:'#c98a24'},
@@ -1176,7 +1988,9 @@ const JPARTS=[
  {id:'hunt',name:'Bug hunt',noun:'bug hunt finds',ids:HUNT_IDS,face:'stagbeetle',col:'#7a5a30'},
  {id:'dip',name:'Pond dipping',noun:'pond dipping finds',ids:DIP_IDS,face:'newt',col:'#2f7a6a'},
  {id:'sky',name:'Sea and sky',noun:'birds of the sea and sky',ids:['brentgoose','swift','herringgull'],face:'herringgull',col:'#3a7ab0'},
+ {id:'over',name:'Birds over the garden',noun:'birds over the garden',ids:OVER_SP.map(e=>e.id),face:'buzzard',col:'#4a6a8e'},
  {id:'shore',name:'The shore',noun:'birds and beasts of the shore',ids:SHORE_SP.map(e=>e.id),face:'avocet',col:'#3a6a8a'},
+ {id:'estuary',name:'Estuary birds',noun:'birds of the estuary',ids:ESTU_SP.map(e=>e.id),face:'redshank',col:'#2f7a80'},
  {id:'rare',name:'Rare visitors',noun:'rare visitors',ids:['kingfisher','waxwing','owlet','hoglet','redsquirrel'],face:'kingfisher',col:'#7a3fa0'},
  {id:'flowers',name:'Pressed flowers',noun:'flowers',flowers:true,face:'poppy',col:'#c2456a'}];
 {const EX={bluetit:{peanut:.8},greattit:{peanut:1,heads:.25},coaltit:{peanut:.9,nyjer:.2},longtailedtit:{peanut:.3},goldfinch:{nyjer:1.4,heads:1.1},greenfinch:{heads:.8,nyjer:.3},
@@ -2056,6 +2870,7 @@ function flyWing(c,b,rx,ry,far){
 function drawHead(c,b,r){
   const g=b.g||b.sp.g,col=b.col,bl=r*g.beak*1.2,bw=r*Math.max(.2,g.beakW),bd=(g.droop||0)*r;
   c.fillStyle=col.beak;c.beginPath();c.moveTo(r*.62,-bw*.55+r*.04);c.quadraticCurveTo(r*.9+bl*.45,-bw*.42+r*.04,r*.86+bl,r*.08+bd);c.quadraticCurveTo(r*.9+bl*.35,bw*.42+r*.1,r*.62,bw*.55+r*.12);c.closePath();c.fill();
+  if(b.sp&&b.sp.beakTip){c.save();c.clip();c.fillStyle=b.sp.beakTip;c.fillRect(r*.7+bl*.55,-r-bw,bl+r,2*(r+bw)+bd);c.restore();}
   c.strokeStyle='rgba(0,0,0,0.28)';c.lineWidth=.25;c.beginPath();c.moveTo(r*.75,r*.1);c.lineTo(r*.86+bl*.8,r*.09+bd*.8);c.stroke();
   if(b.juv){c.fillStyle='#f2d25a';ell(c,r*.72,r*.14,r*.2,r*.13,0);c.fill();}
   if(b.carryItem){const tx=r*.86+bl,ty=r*.1+bd;if(b.carryItem==='moss'){c.fillStyle='#7a9a4a';ell(c,tx,ty+.4,1.6,1,.4);c.fill();ell(c,tx-.8,ty+1,1.2,.8,-.3);c.fill();}else{c.strokeStyle='#8fb04a';c.lineWidth=.9;c.lineCap='round';c.beginPath();c.moveTo(tx-1.2,ty-.8);c.quadraticCurveTo(tx+.6,ty+1.6,tx+1.8,ty+.2);c.stroke();}}
@@ -3163,12 +3978,13 @@ function updSky(dt){
     else if(q.state==='sit'){q.stay-=dt;if(q.stay<=0||S.cat||S.sq){q.state='go';q.sit=0;q.dir=-q.dir;}}
     else{q.gait=1;q.x+=q.dir*90*SC*dt;if(q.x<cam-60*SC||q.x>cam+W+60*SC){S.red=null;S.redCool=rand(500,900);}}}
 }
-function drawSkyFar(c){const g=S.geese;if(!g)return;for(const b of g.birds){const x=g.x+b.dx,y=g.y+b.dy;if(x<FX0-20*SC||x>FX0+W+20*SC)continue;drawGoose(c,{x,y,dir:g.dir,t:g.t,ph:b.ph});}}
+function drawSkyFar(c){drawOverFar(c);const g=S.geese;if(!g)return;for(const b of g.birds){const x=g.x+b.dx,y=g.y+b.dy;if(x<FX0-20*SC||x>FX0+W+20*SC)continue;drawGoose(c,{x,y,dir:g.dir,t:g.t,ph:b.ph});}}
 function drawSkyNear(c){
-  drawMigSky(c);if(S.swifts)for(const b of S.swifts.birds)if(inView(b.x,20*SC))drawSwift(c,b);
+  drawOverNear(c);drawMigSky(c);if(S.swifts)for(const b of S.swifts.birds)if(inView(b.x,20*SC))drawSwift(c,b);
   if(S.hg&&inView(S.hg.x,40*SC))drawGull(c,S.hg);
   if(S.red&&inView(S.red.x,30*SC)){const q=S.red;drawSquirrel(c,{x:q.x,y:q.y,dir:q.dir,ang:0,t:q.t,gait:q.gait,sit:q.sit,red:1},SC*1.1);}}
 function skyTap(x,y){
+  if(overTap(x,y))return true;
   if(S.red&&Math.hypot(x-S.red.x,y-(S.red.y-12*SC))<30*SC){identify('redsquirrel',S.red,x,y);return true;}
   if(S.hg&&Math.hypot(x-S.hg.x,y-(S.hg.y-(S.hg.fly?0:22*SC)))<38*SC){identify('herringgull',S.hg,x,y);return true;}
   if(S.swifts)for(const b of S.swifts.birds)if(Math.hypot(x-b.x,y-b.y)<28*SC){identify('swift',b,x,y);return true;}
@@ -5342,7 +6158,7 @@ $('sowOk').onclick=()=>{sowClose();certSoon(900);};$('sowCancel').onclick=()=>{s
 function errAdd(m,w){try{m=String(m||'');if(!m||/ResizeObserver|^Script error/i.test(m))return;console.warn('[Hedgerow]',m,w||'');}catch(e){}}
 window.__hedgeErr=errAdd;for(const a of window.__hedgeEarly||[])errAdd(...a);window.__hedgeEarly=[];
 /* new versions: look when the app is opened, every half hour, and at midnight; reload when nothing is in the middle of happening */
-const BUILD='2026-12-21.2330';
+const BUILD='2026-12-21.2350';
 // the address of a privacy-friendly visit counter, when the Trust has one (see countOpen). Empty: nothing is counted or sent
 const COUNTER='';
 const UPD={last:0,busy:0,ready:null};
@@ -6199,7 +7015,7 @@ function update(dt){
   for(let i=S.birds.length-1;i>=0;i--)if(S.birds[i].dead){if(S.sel===S.birds[i])S.sel=null;S.birds.splice(i,1);}
   if(E&&E.night>.6&&!S.nightToast&&!SPEEDS[S.speed].live){S.nightToast=true;toast('Night','The garden goes quiet');}
   if(E&&E.night<.2)S.nightToast=false;
-  if(E){updOwl(dt);updFox(dt);updHog(dt);updBadger(dt);updBats(dt);updWorms(dt);updNest(dt);updBed(dt);updWild(dt);updDecoLife(dt);updFish(dt);updPondLife(dt);updVeg(dt);updMouse(dt);updPig(dt);gnomeTick();liftTick();updRare(dt);updRegatta(dt);updSky(dt);nwUpdate(dt);}
+  if(E){updOwl(dt);updFox(dt);updHog(dt);updBadger(dt);updBats(dt);updWorms(dt);updNest(dt);updBed(dt);updWild(dt);updDecoLife(dt);updFish(dt);updPondLife(dt);updVeg(dt);updMouse(dt);updPig(dt);gnomeTick();liftTick();updRare(dt);updRegatta(dt);updSky(dt);updOver(dt);nwUpdate(dt);}
   S.hawkCool-=dt;if(!S.hawk&&S.hawkCool<=0&&activity(S.time)>.4&&liveCount()>=5&&Math.random()<dt/90){spawnHawk();S.hawkCool=rand(170,300);}
   updHawk(dt);updParts(dt);updPrecip(dt);stormTick(dt);
   // sounds
@@ -6545,7 +7361,7 @@ function homeSubject(c,key,S0){const[,what,a,b]=key.split(':'),k=S0/52;
       if(a!=='winter')drawHog(c,{x:S0*.75,y:y+1*k,dir:-1,state:'stand',v:.5},S0/80);}
   }finally{SC=keep.SC;S.snow=keep.snow;G.nest=keep.gn;G.bat=keep.gb;G.hog=keep.gh;save.nest=keep.nest;}}
 function portraitSubject(c,id,S0){
-  if(fungiPortrait(c,id,S0))return;if(nwPortrait(c,id,S0))return;if(rarePortrait(c,id,S0))return;
+  if(fungiPortrait(c,id,S0))return;if(overPortrait(c,id,S0))return;if(nwPortrait(c,id,S0))return;if(rarePortrait(c,id,S0))return;
   if(id.startsWith('home:'))return homeSubject(c,id,S0);
   if(pondPortrait(c,id,S0))return;
   if(id==='pigeonpost'){drawPigeon(c,{x:S0*.42,y:S0*.8,dir:1,state:'stand',t:0},S0/44);drawNote(c,S0);return;}
@@ -6567,13 +7383,14 @@ const tmpCv=document.createElement('canvas');
 function drawPortrait(cnv,id,seen){
   const c=cnv.getContext('2d'),S0=cnv.width;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,S0,S0);
   c.save();c.beginPath();c.arc(S0/2,S0/2,S0/2,0,TAU);c.clip();
-  const night=['owl','fox','hedgehog','badger','bat','moth','owlet','hoglet'].indexOf(id)>=0;
+  const night=['owl','fox','hedgehog','badger','bat','moth','owlet','hoglet','barnowl','littleowl','woodcock'].indexOf(id)>=0;
   const g=c.createLinearGradient(0,0,0,S0);
   if(seen){g.addColorStop(0,night?'#22304d':'#d3e0e6');g.addColorStop(1,night?'#40385a':'#9fb4bd');}else{g.addColorStop(0,'#2a3740');g.addColorStop(1,'#1c262d');}
   c.fillStyle=g;c.fillRect(0,0,S0,S0);
   if(id==='fox'||id==='hedgehog'||id==='hoglet'||id==='badger'||id==='squirrel'||id==='redsquirrel'||id==='palmerston'){c.fillStyle=seen?'#3c4a33':'#1a2328';c.fillRect(0,S0*.69,S0,S0);}
+  else if(BYID[id]&&BYID[id].swim){if(seen){c.fillStyle='#7a949e';c.fillRect(0,S0*.66,S0,S0);c.fillStyle='rgba(225,235,240,0.5)';c.fillRect(0,S0*.66,S0,S0*.02);}}
   else if(BYID[id]&&BYID[id].shore){if(seen){c.fillStyle='#8a7c66';c.fillRect(0,S0*.76,S0,S0);c.fillStyle='rgba(220,228,232,0.45)';c.fillRect(0,S0*.76,S0,S0*.025);}}
-  else if(id==='bat'||id==='moth'||id==='swift'||id==='brentgoose'||id==='swallow'||id==='housemartin'){}
+  else if(id==='bat'||id==='moth'||id==='swift'||id==='brentgoose'||id==='swallow'||id==='housemartin'||(BYID[id]&&BYID[id].over&&id!=='littleowl')){}
   else if(isFungus(id)){if(seen&&FUNGI[id].where==='lawn'){c.fillStyle='#5f7a40';c.fillRect(0,S0*.7,S0,S0);}}
   else if(CRIT[id]){const gp=CRIT[id].grp;if(seen){if(gp==='hunt'){c.fillStyle='#6a523a';c.fillRect(0,0,S0,S0);c.fillStyle='rgba(30,20,10,0.35)';for(let i=0;i<40;i++){ell(c,hash(i*3.3)*S0,hash(i*7.1)*S0,S0*.02,S0*.014,0);c.fill();}}else if(gp==='dip'){const wg=c.createLinearGradient(0,0,0,S0);wg.addColorStop(0,'#a9c4bc');wg.addColorStop(1,'#7fa29a');c.fillStyle=wg;c.fillRect(0,0,S0,S0);}else{c.fillStyle='rgba(120,160,80,0.35)';c.fillRect(0,S0*.7,S0,S0);}}}
   else if(BUGS[id]){if(seen){c.strokeStyle='#5f8a3a';c.lineWidth=S0*.025;c.beginPath();c.moveTo(S0*.5,S0*.6);c.quadraticCurveTo(S0*.46,S0*.82,S0*.5,S0+4);c.stroke();daisy(c,S0*.5,S0*.6,S0*.2,14,id==='peacock'?'#f7f5ee':'#a99ad8',id==='peacock'?'#f0c020':'#e8c23a',.6);}}
@@ -6591,7 +7408,7 @@ function vnoise(x,y,s,seed){const X0=Math.floor(x/s),Y0=Math.floor(y/s),fx=x/s-X
   return lerp(lerp(h(X0,Y0),h(X0+1,Y0),u),lerp(h(X0,Y0+1),h(X0+1,Y0+1),u),v);}
 const GROUNDED={fox:1,hedgehog:1,badger:1,squirrel:1,palmerston:1,mallard:1,frog:1,woodmouse:1,snail:1,slug:1};
 const ZOOM={pigeonpost:1,kingfisher:1,waxwing:1,redsquirrel:1,owlet:1,hoglet:1,brentgoose:1,swift:1,herringgull:1,heron:1,palmerston:1.05,fox:1,badger:1.06,hedgehog:1.1,squirrel:1,owl:1.05,sparrowhawk:1.1,woodpigeon:1.08,bat:1,moth:.95,bumblebee:.78,peacock:.84,redadmiral:.84,brimstone:.84};
-for(const id in CRIT)ZOOM[id]=1;
+for(const id in CRIT)ZOOM[id]=1;for(const e of OVER_SP)ZOOM[e.id]=1;for(const e of ESTU_SP)ZOOM[e.id]=1;
 function sketchLayers(id,seen,S0){
   const key=id+(seen?'+':'-')+S0;if(SKETCH[key])return SKETCH[key];
   const src=document.createElement('canvas');src.width=src.height=S0;const sc=src.getContext('2d'),zm=ZOOM[id]||(id.startsWith('home:')?1:1.2);
@@ -6771,8 +7588,8 @@ function openCard(id,bird,fresh){
 }
 function closeCard(){cardOpen=false;card.classList.remove('open');card.setAttribute('aria-hidden','true');S.sel=null;syncScrim();certSoon(450);}
 $('cardSong').onclick=()=>{AU.init();AU.unlock();if(!AU.on){AU.setOn(true);setSoundIcon();}setTimeout(()=>AU.showcase(cardId==='owl'?'owl':cardId),60);};
-let logTab='v';
-function openLog(tab){if(tab==='v'||tab==='f'||tab==='y')logTab=tab;
+let logTab='v';const LOGQ=[];LOGQ.tok=0;
+function openLog(tab){if(tab==='v'||tab==='f'||tab==='y')logTab=tab;LOGQ.tok++;LOGQ.length=0;if(LOGQ.io){LOGQ.io.disconnect();LOGQ.io=null;}
   $('tabV').setAttribute('aria-selected',logTab==='v');$('tabF').setAttribute('aria-selected',logTab==='f');$('tabY').setAttribute('aria-selected',logTab==='y');
   const grid=$('logGrid');grid.innerHTML='';grid.scrollTop=0;
   if(logTab==='y'){ybRender(grid);logOpen=true;logS.classList.add('open');logS.setAttribute('aria-hidden','false');syncScrim();return;}
@@ -6795,11 +7612,16 @@ function openLog(tab){if(tab==='v'||tab==='f'||tab==='y')logTab=tab;
   $('logSummary').textContent=sum;$('logBar').style.width=(seenN/ALL.length*100)+'%';
   for(const P of JPARTS){if(P.flowers)continue;grid.appendChild(partHead(P));
   for(const e of P.ids.map(id=>BYID[id]).filter(Boolean)){const s=save.seen[e.id];const cell=document.createElement('button');cell.className='cell'+(s?'':' unseen');
-    const cnv=document.createElement('canvas');cnv.width=cnv.height=192;drawSketch(cnv,e.id,!!s);cell.appendChild(cnv);
+    const cnv=document.createElement('canvas');cnv.width=cnv.height=192;LOGQ.push({cnv,f:()=>drawSketch(cnv,e.id,!!s),done:0});cell.appendChild(cnv);
     if(s){const b=document.createElement('b');b.textContent=e.name;cell.appendChild(b);}
     const sm=document.createElement('small');sm.textContent=s?(s.n>1?`Seen ${s.n} times`:'Seen once'):hintFor(e);cell.appendChild(sm);
     cell.setAttribute('aria-label',s?e.name:'Not yet identified. '+hintFor(e));
     cell.onclick=()=>openCard(e.id,null);grid.appendChild(cell);}}
+  // the sketches are drawn a few at a time, so the journal opens at once
+  const tok=++LOGQ.tok,q=LOGQ.splice(0),run=it=>{if(!it.done){it.done=1;it.f();}};let qi=0;const step=()=>{if(tok!==LOGQ.tok)return;const t=performance.now();while(qi<q.length&&performance.now()-t<14)run(q[qi++]);if(qi<q.length)requestAnimationFrame(step);};
+  // the ones in view come first
+  if(window.IntersectionObserver){const io=LOGQ.io=new IntersectionObserver(es=>{if(tok!==LOGQ.tok){io.disconnect();return;}for(const x of es)if(x.isIntersecting){const it=q.find(i=>i.cnv===x.target);if(it)run(it);io.unobserve(x.target);}},{root:grid,rootMargin:'120px'});for(const it of q)io.observe(it.cnv);}
+  step();
   logOpen=true;logS.classList.add('open');logS.setAttribute('aria-hidden','false');syncScrim();
 }
 function sheetCloser(el){const id=el.id;return id==='card'?closeCard:id==='menu'?closeMenu:id==='shop'?closeShop:id==='plantS'?closePlant:id==='log'?closeLog:()=>{};}
@@ -7094,23 +7916,26 @@ function migTap(x,y){for(const[key,id]of[['swal','swallow'],['mart','housemartin
 
 /* ---------- the shore: waders and the odd seal on the mudflats at low tide, found with the magnifying glass */
 const SHORE_W={oystercatcher:[3,3,3,3],curlew:[1.6,.4,1.8,2],avocet:[.6,.5,1.4,1.6],littleegret:[1.4,1.4,1.4,1.4],dunlin:[1.6,.2,2,2.4],harbourseal:[.22,.22,.22,.22]};
+for(const e of ESTU_SP)SHORE_W[e.id]=e.D.sea;
 function mudGeo(){const hz=L.horizon,lt=L.landTop,low=1-E.tide,mudTop=lerp(lt+2,hz+(lt-hz)*.4,sstep(.15,1,low));return{hz,lt,low,mudTop,edge:x=>mudTop+Math.sin(x*.021+1)*1.6*SC+Math.sin(x*.067)*.8*SC,on:mudTop<lt-6*SC};}
-function shoreY(w,M){return lerp(M.edge(w.x)+3*SC,M.lt-2*SC,w.f);}
+function shoreY(w,M){if(w.swim)return lerp(M.hz+5*SC,Math.min(M.edge(w.x),M.lt)-3*SC,w.f);return lerp(M.edge(w.x)+3*SC,M.lt-2*SC,w.f);}
 function updShore(dt){const M=mudGeo(),list=S.shore||(S.shore=[]);
   for(let i=list.length-1;i>=0;i--){const w=list[i];w.t+=dt;
-    if(!M.on||E.night>.55)w.gone=Math.min(1,(w.gone||0)+dt*.25);else if(w.gone)w.gone=Math.max(0,w.gone-dt*.5);
+    if((!M.on&&!w.swim)||E.night>.55)w.gone=Math.min(1,(w.gone||0)+dt*.25);else if(w.gone)w.gone=Math.max(0,w.gone-dt*.5);
     if(w.gone>=1){list.splice(i,1);continue;}
-    if(w.id!=='harbourseal'){w.wt-=dt;if(w.wt<=0){w.wt=rand(1.5,5);w.vx=Math.random()<.35?0:(Math.random()<.5?-1:1)*rand(.6,1.8)*SC*(w.id==='dunlin'?2.2:1);if(w.vx)w.dir=Math.sign(w.vx);}
+    if(w.swim)estuSwim(w,dt);else if(w.id!=='harbourseal'){w.wt-=dt;if(w.wt<=0){w.wt=rand(1.5,5);w.vx=Math.random()<.35?0:(Math.random()<.5?-1:1)*rand(.6,1.8)*SC*(w.id==='dunlin'?2.2:(ESTU_D[w.id]&&ESTU_D[w.id].run)||1);if(w.vx)w.dir=Math.sign(w.vx);}
       w.x+=w.vx*dt;w.f=clamp(w.f+Math.sin(w.t*.3+w.ph)*dt*.01,.05,.95);w.peck=w.vx?0:Math.max(0,Math.sin(w.t*(w.id==='dunlin'?9:3)+w.ph));}}
-  if(!M.on||E.night>.45||!watching()||page()>1)return;
-  S.shoreT=(S.shoreT===undefined?rand(2,6):S.shoreT)-dt;if(S.shoreT>0||new Set(list.map(q=>q.grp)).size>=3||list.length>=18)return;S.shoreT=rand(14,32);S.shoreG=(S.shoreG||0)+1;
+  if(E.night>.45||!watching()||page()>1)return;
+  S.shoreT=(S.shoreT===undefined?rand(2,6):S.shoreT)-dt;if(S.shoreT>0||new Set(list.map(q=>q.grp)).size>=4||list.length>=24)return;S.shoreT=rand(14,32);S.shoreG=(S.shoreG||0)+1;
   const si=SEASON_ORDER.indexOf(SEASON),c0=[];let tot=0;
-  for(const id in SHORE_W){let w=SHORE_W[id][si];if(id==='harbourseal'&&M.low<.6)w=0;if(list.some(q=>q.id===id))w*=.25;if(!save.seen[id])w*=1.4;c0.push([id,w]);tot+=w;}
-  let r=Math.random()*tot,id='oystercatcher';for(const[k,w]of c0){r-=w;if(r<=0){id=k;break;}}
-  const n=id==='dunlin'?6+(Math.random()*6|0):id==='oystercatcher'&&Math.random()<.5?2:1,x0=FX0+W*rand(.12,.88),f0=id==='harbourseal'?rand(.05,.25):rand(.15,.85);
-  for(let i=0;i<n;i++)list.push({id,grp:S.shoreG,x:x0+(i?rand(-14,14)*SC:0),f:clamp(f0+(i?rand(-.1,.1):0),.05,.95),dir:Math.random()<.5?-1:1,t:0,ph:Math.random()*TAU,wt:rand(.5,3),vx:0,peck:0,gone:1,place:'on the mudflats at low tide'});
+  for(const id in SHORE_W){let w=SHORE_W[id][si];if(id==='harbourseal'&&M.low<.6)w=0;if(!M.on&&!(ESTU_D[id]&&ESTU_D[id].swim))w=0;if(list.some(q=>q.id===id))w*=.25;if(!save.seen[id])w*=1.4;c0.push([id,w]);tot+=w;}
+  if(!tot)return;let r=Math.random()*tot,id='oystercatcher';for(const[k,w]of c0){r-=w;if(r<=0){id=k;break;}}
+  shoreAdd(id,FX0+W*rand(.12,.88));
   if(!save.shoreTip){save.shoreTip=1;toast('The shore','Birds are feeding on the mud at low tide. Hold the magnifying glass over them');}}
-function drawWader(c,w,k){c.save();c.translate(w.x,w.y);c.scale((w.dir||1)*k,k);const pk=(w.peck||0),id=w.id;
+function shoreAdd(id,x0){const list=S.shore||(S.shore=[]),D=ESTU_D[id];S.shoreG=(S.shoreG||0)+1;
+  const n=D?D.n[0]+(Math.random()*(D.n[1]-D.n[0]+1)|0):id==='dunlin'?6+(Math.random()*6|0):id==='oystercatcher'&&Math.random()<.5?2:1,f0=id==='harbourseal'?rand(.05,.25):D&&D.kind==='pass'?rand(.78,.92):rand(.15,.85),sp=D&&D.swim?22:14;
+  for(let i=0;i<n;i++)list.push({id,grp:S.shoreG,swim:!!(D&&D.swim),x:x0+(i?rand(-sp,sp)*SC:0),f:clamp(f0+(i?rand(-.1,.1):0),.05,.95),dir:Math.random()<.5?-1:1,t:0,ph:Math.random()*TAU,wt:rand(.5,3),vx:0,peck:0,gone:1,place:D?D.place:'on the mudflats at low tide'});}
+function drawWader(c,w,k){if(ESTU_D[w.id])return drawEstu(c,w,k);c.save();c.translate(w.x,w.y);c.scale((w.dir||1)*k,k);const pk=(w.peck||0),id=w.id;
   const legs=(h,col)=>{c.strokeStyle=col;c.lineWidth=.7;c.beginPath();c.moveTo(-.6,-h);c.lineTo(-.9,0);c.moveTo(.6,-h);c.lineTo(.9,0);c.stroke();};
   if(id==='oystercatcher'){legs(4,'#e8a0a0');c.save();c.translate(0,-7);c.rotate(pk*.35);c.fillStyle='#f4f2ec';ell(c,0,1,5,2.4,0);c.fill();c.fillStyle='#1a1a1c';ell(c,0,-.4,5.2,2.3,0);c.fill();c.beginPath();c.moveTo(-4.8,0);c.lineTo(-7,.4);c.lineTo(-4.4,1);c.fill();
     c.beginPath();c.arc(4.2,-2.4,2.1,0,TAU);c.fill();c.strokeStyle='#ec7a2a';c.lineWidth=.9;c.lineCap='round';c.beginPath();c.moveTo(5.8,-2.2);c.lineTo(10.4,-1.2);c.stroke();c.fillStyle='#e8402a';c.beginPath();c.arc(4.8,-2.8,.45,0,TAU);c.fill();c.restore();}
@@ -7134,27 +7959,29 @@ function drawWader(c,w,k){c.save();c.translate(w.x,w.y);c.scale((w.dir||1)*k,k);
     c.fillStyle='#8a8d8e';c.beginPath();c.arc(9.4,-5.2-b*.6,2.4,0,TAU);c.fill();ell(c,11.4,-4.8-b*.6,1.4,1.1,0);c.fill();c.fillStyle='#1a1a1a';c.beginPath();c.arc(10,-5.8-b*.6,.45,0,TAU);c.fill();c.beginPath();c.arc(12.6,-4.9-b*.6,.35,0,TAU);c.fill();
     c.fillStyle='rgba(30,30,30,0.35)';for(let i=0;i<9;i++){c.beginPath();c.arc(-6+i*1.5,-3+Math.sin(i*2.1),.4,0,TAU);c.fill();}}
   c.restore();}
-function shoreK(w,M){const d=clamp((w.y-M.mudTop)/Math.max(1,M.lt-M.mudTop),0,1);return SC*(.34+.2*d)*(w.id==='harbourseal'?.9:1);}
+function shoreK(w,M){if(w.swim)return SC*(.3+.14*clamp((w.y-M.hz)/Math.max(1,M.lt-M.hz),0,1));const d=clamp((w.y-M.mudTop)/Math.max(1,M.lt-M.mudTop),0,1);return SC*(.34+.2*d)*(w.id==='harbourseal'?.9:1);}
 function drawShore(c,V0,V1){const list=S.shore;if(!list||!list.length)return;const M=mudGeo();
   for(const w of list){if(w.x<V0-30*SC||w.x>V1+30*SC)continue;w.y=shoreY(w,M);w.k=shoreK(w,M);c.globalAlpha=1-(w.gone||0);drawWader(c,w,w.k);}c.globalAlpha=1;}
 // hold the magnifying glass over a wader for a moment and it is named when you let go
 function shoreMag(dt){if(!MAG.on){if(MAG.look)MAG.look=null;return;}const list=S.shore;if(!list||!list.length){MAG.look=null;return;}
   const R=Math.min(W,H)*.21,Z=2.1,src=2*R/Z,lx=clamp(MAG.x-R*.35,R*.5,W-R*.5),ly=clamp(MAG.y-R*1.6,R*.4,H-R*.4),cx=clamp(lx-src/2,0,W-src)+src/2,cy=clamp(ly-src/2,0,H-src)+src/2;
-  let best=null,bd=src*.32;for(const w of list){if(w.gone>.5||w.y===undefined)continue;const d=Math.hypot(w.x-FX0-cx,w.y-(w.k||SC*.3)*5-cy);if(d<bd){bd=d;best=w;}}
+  let best=null,bd=src*.32;for(const w of list){if(w.gone>.5||w.under||w.y===undefined)continue;const d=Math.hypot(w.x-FX0-cx,w.y-(w.k||SC*.3)*5-cy);if(d<bd){bd=d;best=w;}}
   if(!best){if(MAG.look&&!MAG.look.done)MAG.look=null;return;}
   if(!MAG.look||MAG.look.w!==best)MAG.look={w:best,t:0,done:false};MAG.look.t+=dt;if(!MAG.look.done&&MAG.look.t>.7){MAG.look.done=true;AU.burst(.12,2400,1.1,.06,0);}}
 function shoreMagLabel(c,lx,ly,R){const q=MAG.look;if(!q)return;const a=sstep(.1,.42,q.t);
   if(a>0){const w=q.w;c.save();c.beginPath();c.arc(lx,ly,R*.94,0,TAU);c.clip();c.globalAlpha=a;
     const g=c.createLinearGradient(0,ly-R,0,ly+R);g.addColorStop(0,'#8796a0');g.addColorStop(.3,'#9aa6aa');g.addColorStop(.32,'#8a7c66');g.addColorStop(1,'#665844');c.fillStyle=g;c.fillRect(lx-R,ly-R,2*R,2*R);
     c.fillStyle='rgba(220,228,232,0.28)';for(let i=0;i<6;i++)c.fillRect(lx-R+hash(i*3.3)*R*1.5,ly+R*(hash(i*1.7)*.62),R*(.2+hash(i*5.1)*.4),R*.012);
-    const ext={oystercatcher:18,curlew:18,avocet:17,littleegret:20,dunlin:8,harbourseal:25}[w.id]||18,k=R*1.05/ext,fy=ly+R*.36;
+    const ee=ESTU_D[w.id]&&estuExt(w.id),ext={oystercatcher:18,curlew:18,avocet:17,littleegret:20,dunlin:8,harbourseal:25}[w.id]||(ee?Math.max(ee[1]-ee[0],-ee[2]*1.1)*1.05:18),k=R*1.05/ext,fy=ly+R*.36;
+    if(w.swim){const wg=c.createLinearGradient(0,ly-R*.1,0,ly+R);wg.addColorStop(0,'#8ea2ac');wg.addColorStop(1,'#6a8490');c.fillStyle=wg;c.fillRect(lx-R,ly-R*.1,2*R,1.2*R);}
     if(w.id==='dunlin'){for(const[dx,dy,s0]of[[-.42,-.02,.75],[.38,-.08,.8],[0,.1,.95]])drawWader(c,{id:'dunlin',x:lx+dx*R,y:fy+dy*R,dir:w.dir,t:w.t+dx,peck:Math.max(0,Math.sin(w.t*9+dx*5)),ph:0},k*s0*.95);}
+    else if(ee)drawWader(c,{id:w.id,x:lx-(ee[0]+ee[1])/2*k*(w.dir||1),y:fy,dir:w.dir,t:w.t,peck:w.peck,ph:w.ph},k);
     else drawWader(c,{id:w.id,x:lx-(w.id==='harbourseal'?.7:w.id==='littleegret'?.8:2)*k*(w.dir||1),y:fy+(w.id==='harbourseal'?-R*.1:0),dir:w.dir,t:w.t,peck:w.peck,ph:w.ph},k);
     c.restore();}const sp=BYID[q.w.id],txt=q.done?sp.name:'…';c.save();c.font=`700 ${Math.round(R*.17)}px ${HANDF}`;const tw=c.measureText(txt).width+R*.2;
   c.fillStyle='rgba(243,236,216,0.92)';rr(c,lx-tw/2,ly+R*.52,tw,R*.26,R*.12);c.fill();c.fillStyle='#27304a';c.textAlign='center';c.textBaseline='middle';c.fillText(txt,lx,ly+R*.65);c.restore();}
 function shoreMagEnd(){const q=MAG.look;MAG.look=null;if(!q||!q.done)return;const w=q.w,x=w.x-FX0+cam,y=w.y;setTimeout(()=>identify(w.id,w,x,y),120);}
 function shoreTap(x,y){const list=S.shore;if(!list||!list.length)return false;const fx=x-cam+FX0;let best=null,bd=18*SC;
-  for(const w of list){if(w.gone>.5||w.y===undefined)continue;const d=Math.hypot(fx-w.x,y-(w.y-(w.k||SC*.3)*5));if(d<bd){bd=d;best=w;}}
+  for(const w of list){if(w.gone>.5||w.under||w.y===undefined)continue;const d=Math.hypot(fx-w.x,y-(w.y-(w.k||SC*.3)*5));if(d<bd){bd=d;best=w;}}
   if(!best)return false;if(save.seen[best.id]){identify(best.id,best,x,y);return true;}
   toast('Too far away to tell','Drag the magnifying glass up from the dock and hold it over the mud');return true;}
 
@@ -7389,6 +8216,7 @@ function drawSleigh(c,V0,V1){const s=S.sleigh;if(!s)return;const p=s.t/s.dur,x=s
 /* ---------- portraits for the journal */
 Object.assign(ZOOM,{swallow:1,housemartin:1,oystercatcher:1,curlew:1,avocet:1,littleegret:1,dunlin:1,harbourseal:1});NOSONG.harbourseal=1;
 function nwPortrait(c,id,S0){
+  if(estuPortrait(c,id,S0))return true;
   if(id==='swallow'){drawSwallow(c,{x:S0*.56,y:S0*.48,dir:1,t:.05,glide:1},S0/34);return true;}
   if(id==='housemartin'){drawMartin(c,{x:S0*.54,y:S0*.48,dir:1,t:.1},S0/26);return true;}
   const sh=BYID[id];if(sh&&sh.shore){const k=S0/({oystercatcher:24,curlew:24,avocet:24,littleegret:27,dunlin:13,harbourseal:32}[id]||24),cx={oystercatcher:1.7,curlew:2.9,avocet:2.8,littleegret:.8,dunlin:1.1,harbourseal:.7}[id]||0;
@@ -7437,6 +8265,84 @@ $('tabY').onclick=()=>openLog('y');
  AU.song=function(id,pan,vol,far,solo){const f=NS[id];if(!f)return base.call(this,id,pan,vol,far,solo);
   if(!this.live())return 0;pan=pan||0;vol=vol===undefined?1:vol;const t0=this.ac.currentTime+.03,dest=solo?this.solo:far?this.farBus:this.bus;let end=0;
   const N=(o,f0,f1,d,v,op)=>{op=op||{};op.dest=dest;end=Math.max(end,o+d);this.note(t0+o,f0,f1,d,v*vol,pan,op);};f(N,Math.random);return end;};}
+
+// calls and songs for the Trust's extra birds
+{const base=AU.song,T={type:'triangle'},SQ=(f,q)=>({type:'square',filt:f,q:q||2}),SAW=(f,q)=>({type:'sawtooth',filt:f,q:q||1.5}),ES={
+  carrioncrow:(N,r)=>{const n=2+(r()*2|0);for(let i=0;i<n;i++)N(i*.5,640,520,.32,.07,SAW(950,1.2));},
+  jackdaw:(N,r)=>{const n=2+(r()*2|0);for(let i=0;i<n;i++)N(i*.22,1500,1150,.08,.06,SQ(1600));},
+  rook:(N,r)=>{const n=1+(r()*2|0);for(let i=0;i<n;i++)N(i*.6,560,500,.4,.07,SAW(780,1.6));},
+  redpoll:(N,r)=>{let o=0;for(let i=0;i<6;i++){N(o,3800+r()*400,4300,.04,.04);o+=.07;}N(o+.1,3600,3400,.5,.025,{type:'square',filt:3500,q:2,trem:26});},
+  reedbunting:(N,r)=>{N(0,5400,5000,.06,.04);N(.12,5400,5000,.06,.04);let o=.32;for(let i=0;i<5;i++){N(o,4200+r()*600,3800,.05,.035);o+=.07;}},
+  linnet:(N,r)=>{let o=0;for(let i=0;i<14;i++){const f=3000+r()*1600,d=.03+r()*.05;N(o,f,f*(.85+r()*.3),d,.035);o+=d+.03;}},
+  parakeet:(N,r)=>{const n=2+(r()*2|0);for(let i=0;i<n;i++)N(i*.3,2600,3100,.2,.05,{type:'square',filt:2800,q:1.2,vib:9,vibD:120});},
+  stockdove:(N)=>{for(let i=0;i<3;i++){N(i*.85,360,410,.3,.09,{att:.08});N(i*.85+.34,400,340,.32,.08,{att:.06});}},
+  feralpigeon:(N)=>{N(0,330,365,.26,.07,{att:.05,trem:18});N(.32,375,320,.5,.08,{att:.06,trem:15});N(.95,345,300,.32,.06,{att:.05,trem:12});},
+  mistlethrush:(N,r)=>{let o=0;for(let p=0;p<3;p++){const n=3+(r()*3|0);for(let i=0;i<n;i++){const f=1900+r()*1700,d=.07+r()*.08;N(o,f,f*(.9+r()*.2),d,.065);o+=d+.03;}o+=.45;}},
+  spottedflycatcher:(N)=>{N(0,7200,6600,.12,.03);N(.5,7000,6500,.1,.025);},
+  treecreeper:(N)=>{let o=0;for(let i=0;i<11;i++){const f=7200-i*170;N(o,f,f*.96,.05,.03);o+=.07;}N(o,5800,6600,.12,.03);},
+  chiffchaff:(N,r)=>{let o=0;const n=6+(r()*5|0);for(let i=0;i<n;i++){const f=(i+(r()<.2?1:0))%2?4300:5300;N(o,f,f*.92,.1,.05);o+=.26;}},
+  willowwarbler:(N)=>{let o=0;for(let i=0;i<14;i++){const f=5200-i*150;N(o,f*1.04,f*.98,.08,.045,{vib:12,vibD:60});o+=.1;}N(o,3200,3400,.16,.04);},
+  whitethroat:(N,r)=>{let o=0;for(let i=0;i<18;i++){const f=2600+r()*2800;N(o,f,f*(.8+r()*.4),.04,.03,SQ(f,1.5));o+=.055;}},
+  lesserwhitethroat:(N)=>{N(0,4800,4400,.08,.03);let o=.3;for(let i=0;i<12;i++){N(o,6000,5800,.03,.035,SQ(6000,3));o+=.055;}},
+  gardenwarbler:(N,r)=>{let o=0;for(let i=0;i<28;i++){const f=2200+r()*2000,d=.05+r()*.04;N(o,f,f*(.9+r()*.2),d,.05);o+=d+.015;}},
+  firecrest:(N)=>{let o=0;for(let i=0;i<7;i++){N(o,7000+i*120,7300+i*120,.06,.03);o+=.08;}N(o,8200,7600,.1,.03);},
+  yellowbrowed:(N)=>{N(0,4800,7400,.32,.045,{att:.04});},
+  greenwoodpecker:(N)=>{let o=0;for(let i=0;i<13;i++){const f=1650-i*28;N(o,f,f*.92,.09,.07,T);o+=.115;}},
+  piedwagtail:(N)=>{N(0,5000,4400,.06,.05);N(.09,4600,4100,.06,.045);},
+  greywagtail:(N)=>{N(0,6200,5800,.05,.045);N(.1,6000,5600,.05,.04);},
+  moorhen:(N)=>{N(0,950,720,.2,.07,SQ(1100,1.5));},
+  blackredstart:(N,r)=>{let o=0;for(let i=0;i<5;i++){N(o,4200+r()*800,3800,.06,.04);o+=.09;}o+=.15;N(o,3000,3000,.5,.02,{type:'square',filt:3200,q:1.5,trem:40});o+=.6;for(let i=0;i<4;i++){N(o,3600+r()*900,3400,.07,.04);o+=.09;}},
+  pheasant:(N)=>{N(0,820,700,.14,.09,SQ(950,1.4));N(.2,880,720,.16,.09,SQ(950,1.4));},
+  nightingale:(N,r)=>{let o=0;for(let i=0;i<4;i++){N(o,1500,1500,.28,.01+i*.02,{att:.2});o+=.33;}for(let i=0;i<10;i++){N(o,1100,900,.05,.08,T);o+=.08;}o+=.2;for(let i=0;i<6;i++){const f=2600+r()*2400;N(o,f,f*1.2,.08,.06);o+=.11;}},
+  yellowhammer:(N)=>{let o=0;for(let i=0;i<7;i++){N(o,4900,4700,.07,.045);o+=.11;}N(o+.05,5300,4700,.45,.05);},
+  marshtit:(N)=>{N(0,4200,6200,.06,.05);N(.08,3600,3000,.16,.05);},
+  buzzard:(N)=>{N(0,2500,1500,.95,.05,{type:'triangle',att:.1,vib:6,vibD:40});},
+  redkite:(N)=>{N(0,2700,2300,.45,.04,{type:'triangle',att:.06});let o=.5;for(let i=0;i<4;i++){N(o,2600-i*60,2300,.12,.035,T);o+=.14;}},
+  kestrel:(N)=>{for(let i=0;i<7;i++)N(i*.12,3400,3200,.08,.045,T);},
+  peregrine:(N)=>{for(let i=0;i<6;i++)N(i*.16,1900,1700,.1,.06,SAW(2000,1.2));},
+  hobby:(N)=>{for(let i=0;i<6;i++)N(i*.15,3100,2700,.1,.045,T);},
+  marshharrier:(N)=>{N(0,2600,2200,.3,.035,T);N(.4,2600,2200,.3,.03,T);},
+  barnowl:(N)=>{N(0,1700,1500,1,.04,{type:'sawtooth',filt:2600,q:.8,vib:22,vibD:90});},
+  littleowl:(N)=>{N(0,1300,1050,.32,.05,{type:'triangle',att:.06});N(.9,1350,1080,.3,.045,{type:'triangle',att:.06});},
+  blackheadedgull:(N,r)=>{const n=1+(r()*2|0);for(let i=0;i<n;i++)N(i*.38,1300,950,.3,.045,SQ(1500,1.3));},
+  commongull:(N)=>{N(0,1900,1500,.32,.035,T);N(.4,1900,1500,.32,.03,T);},
+  lesserblackback:(N)=>{for(let i=0;i<3;i++)N(i*.3,950,760,.22,.045,SAW(1100,1.4));},
+  greatblackback:(N)=>{for(let i=0;i<3;i++)N(i*.38,540,430,.28,.06,SAW(700,1.4));},
+  medgull:(N)=>{N(0,1050,1350,.18,.045,SQ(1300,1.3));N(.18,1350,1000,.2,.04,SQ(1300,1.3));},
+  commontern:(N)=>{N(0,2900,2000,.38,.04,SQ(2800,1.5));},
+  sandwichtern:(N)=>{N(0,2300,1700,.2,.045,SQ(2200,1.5));N(.22,2500,2300,.08,.04,SQ(2400,1.5));},
+  canadagoose:(N,r)=>{const n=2+(r()*3|0);for(let i=0;i<n;i++){N(i*.42,480,720,.14,.06,SAW(1000,1.5));N(i*.42+.15,700,520,.18,.07,SAW(1000,1.5));}},
+  greylag:(N)=>{N(0,420,400,.3,.07,SAW(800,1.5));N(.38,440,410,.18,.06,SAW(800,1.5));N(.62,440,410,.18,.06,SAW(800,1.5));},
+  egyptiangoose:(N)=>{for(let i=0;i<4;i++)N(i*.24,760,640,.16,.05,SAW(900,1.2));},
+  muteswan:(N)=>{for(let i=0;i<6;i++)N(i*.42,190,175,.32,.07,{type:'triangle',trem:7,att:.08});},
+  sandmartin:(N,r)=>{let o=0;for(let i=0;i<9;i++){N(o,3000+r()*500,2800,.05,.03,SQ(3000,2));o+=.08+r()*.05;}},
+  cuckoo:(N,r)=>{const n=2+(r()*2|0);for(let i=0;i<n;i++){N(i*.9,790,770,.22,.08,{att:.03});N(i*.9+.3,650,630,.34,.08,{att:.04});}},
+  skylark:(N,r)=>{let o=0;for(let i=0;i<70;i++){const f=3000+r()*3400,d=.03+r()*.06;N(o,f,f*(.85+r()*.35),d,.035);o+=d+.015+(r()<.06?.12:0);}},
+  redshank:(N)=>{N(0,2500,2150,.15,.05,T);N(.19,1900,1800,.1,.045,T);N(.32,1900,1800,.1,.04,T);},
+  turnstone:(N)=>{for(let i=0;i<9;i++)N(i*.045,3100,2900,.03,.04,SQ(3000,2));},
+  knot:(N)=>{N(0,1250,1100,.1,.05,SQ(1300,1.5));N(.25,1250,1100,.1,.045,SQ(1300,1.5));},
+  greyplover:(N)=>{N(0,2700,2000,.22,.045,T);N(.22,2000,2800,.25,.045,T);},
+  ringedplover:(N)=>{N(0,2100,2900,.22,.05,T);N(.4,2100,2900,.22,.045,T);},
+  bartailedgodwit:(N)=>{N(0,1900,1600,.12,.045,SQ(1800,1.5));N(.15,2100,1900,.08,.04,SQ(1800,1.5));},
+  blacktailedgodwit:(N)=>{for(let i=0;i<4;i++)N(i*.14,2500,2200,.08,.045,T);},
+  greenshank:(N)=>{for(let i=0;i<3;i++)N(i*.17,2350,2100,.13,.05,T);},
+  whimbrel:(N)=>{for(let i=0;i<7;i++)N(i*.085,2300,2200,.06,.045,T);},
+  lapwing:(N)=>{N(0,1700,3200,.28,.045,{type:'triangle',att:.05});N(.32,2900,2400,.14,.04,T);},
+  goldenplover:(N)=>{N(0,2200,2600,.36,.045,{type:'triangle',att:.06});},
+  shelduck:(N)=>{for(let i=0;i<5;i++)N(i*.13,950,860,.08,.05,SQ(1000,1.5));},
+  wigeon:(N)=>{N(0,2500,3500,.18,.045,T);N(.18,3500,1800,.34,.045,T);},
+  teal:(N)=>{for(let i=0;i<3;i++)N(i*.4,2300,2200,.18,.035,{type:'triangle',trem:30});},
+  pintail:(N)=>{N(0,1500,1450,.15,.04,{type:'triangle',trem:28});N(.35,1500,1450,.15,.035,{type:'triangle',trem:28});},
+  greatcrestedgrebe:(N)=>{for(let i=0;i<3;i++)N(i*.22,720,640,.16,.05,SAW(900,1.4));},
+  littlegrebe:(N)=>{N(0,2900,2000,1.3,.04,{type:'triangle',trem:24,att:.05});},
+  meadowpipit:(N)=>{for(let i=0;i<3;i++)N(i*.14,5200,4700,.05,.04);},
+  rockpipit:(N)=>{N(0,5600,5000,.12,.04);},
+  stonechat:(N)=>{N(0,4000,4800,.1,.04);for(let i=0;i<2;i++)N(.25+i*.18,5200,5000,.03,.05,SQ(5000,1.5));},
+  wheatear:(N,r)=>{for(let i=0;i<2;i++)N(i*.16,5000,4800,.03,.05,SQ(5000,1.5));let o=.5;for(let i=0;i<5;i++){N(o,3200+r()*1500,3000,.06,.035);o+=.09;}}};
+ for(const id of['shortearedowl','cormorant','woodcock','spoonbill','greatwhiteegret','goldeneye','merganser'])NOSONG[id]=1;
+ AU.song=function(id,pan,vol,far,solo){const f=ES[id];if(!f)return base.call(this,id,pan,vol,far,solo);
+  if(!this.live())return 0;pan=pan||0;vol=vol===undefined?1:vol;const t0=this.ac.currentTime+.03,dest=solo?this.solo:far?this.farBus:this.bus;let end=0;
+  const N=(o,f0,f1,d,v,op)=>{op=Object.assign({},op||{});op.dest=dest;end=Math.max(end,o+d);this.note(t0+o,f0,f1,d,v*vol,pan,op);};f(N,Math.random);return end;};}
 
 /* ================================================================
    Toadstools, the fox and the badger heard, wild fungi, wreaths and Bird flight
@@ -7680,7 +8586,7 @@ function flyKit(){const B=[['toad',3],['hedge',2],['post',2]],T=[['ivy',2],['bou
   if(owned('table'))ad(B,'table',4);ad(B,'bath',3);if(potCount()>0)ad(B,'pots',3);if(gnomeOn())ad(B,'gnome',4);
   for(const id in FBOX)if(id==='scarecrow'?sdOn(id):!!decoUV(id))ad(B,'d:'+id,3);
   const fl=new Set();for(const pl of bedArr())if(pl&&FLY_TALL[pl.p])fl.add(FLY_TALL[pl.p]);for(const f of fl)ad(B,'f:'+f,3);if(!fl.size)ad(B,'f:sunflower',1);
-  const sp=SPECIES.filter(e=>!e.mig&&save.seen[e.id]&&e.id!=='sparrowhawk'&&e.id!=='woodpigeon').map(e=>e.id);
+  const sp=SPECIES.filter(e=>!e.mig&&!e.ewt&&save.seen[e.id]&&e.id!=='sparrowhawk'&&e.id!=='woodpigeon').map(e=>e.id);
   return{B,T,birds:sp.length?sp:['robin','bluetit','blackbird','sparrow']};}
 function flyPick(L,not){const C=L.filter(q=>q[0]!==not);let t=Math.random()*C.reduce((a,q)=>a+q[1],0);for(const q of C){t-=q[1];if(t<=0)return q[0];}return C[0][0];}
 const R4=(x0,y0,x1,y1)=>[x0,y0,x1,y1];
@@ -8119,7 +9025,7 @@ function oldLeighTree(c,yb,lightsA,T,fc){if(!nwDec())return;const q=OLD.find(b=>
 /* ---------- glue */
 function updP30(dt){updSnowman(dt);if(!save.jobsTold&&started&&CURG&&S.T>14){save.jobsTold=1;toast('Something new','Little jobs! Three small things to do in the garden each day. They’re at the top of the menu');persist();}if((S.p30T=(S.p30T||0)+dt)>20){S.p30T=0;nyeCheck();}}
 // small hook for testing in a desktop browser console
-window.HEDGEROW={p26:p26Test(),village:()=>village,pond:{feed:()=>feedFish(),fish:()=>FR.length,ducks:()=>{S.duckCool=0;S.ducks=null;for(let i=0;i<400&&!S.ducks;i++)updPondLife(.5);return !!S.ducks;},heron:()=>{save.fish=save.fish&&save.fish.length?save.fish:['goldfish'];S.heronCool=0;for(let i=0;i<400&&!S.heron;i++)updPondLife(.5);return !!S.heron;},
+window.HEDGEROW={ewt:{song:id=>{AU.init();AU.unlock();if(!AU.on)AU.setOn(true);return AU.live()?AU.song(id,0,1,false,true):-1;},ids:()=>({garden:EWT_GARDEN.map(e=>e.id),over:OVER_SP.map(e=>e.id),estu:ESTU_SP.map(e=>e.id)}),pos:()=>(S.ov||[]).flatMap(o=>o.birds.map(b=>{const fl=o.e.mode==='flock'||o.e.mode==='lark'||o.e.mode==='perch',x=fl?b.x:o.x+b.dx,y=(fl?b.y:o.y+b.dy)-(o.e.mode==='perch'&&o.state==='sit'?12*SC:0);return{id:o.id,sx:o.far?x-FX0:x-cam,sy:y};})),garden:(id,k)=>{const b=spawnBird(BYID[id],0,{now:true,k});return !!b;},parts:()=>JPARTS.map(P=>({id:P.id,name:P.name,ids:P.ids||[]})),see:ids=>{for(const id of ids)if(!save.seen[id])save.seen[id]={n:1,first:Date.now(),rec:fieldRec(id,null)};persist();},id:id=>identify(id,null,W/2,H/2),day:d=>{S.day=d;},mag:i=>{const w=S.shore[i];if(!w)return false;const R=Math.min(W,H)*.21;MAG.on=1;MAG.x=w.x-FX0+R*.35;MAG.y=w.y-(w.k||SC*.3)*5+R*1.6;return true;},magOff:()=>{MAG.on=0;MAG.look=null;},shore:(id,mid)=>{if(!BYID[id]||!SHORE_W[id])return false;shoreAdd(id,FX0+W*(mid||.5));for(const w of S.shore)w.gone=0;return S.shore.length;},over:id=>{const e=BYID[id];if(!e||!e.over)return false;const o=ovSpawn(e);if(!o)return false;(S.ov||(S.ov=[])).length=0;S.ov.push(o);return true;},ov:()=>S.ov,mid:()=>{for(const o of S.ov||[]){const x0=o.far?FX0:cam;if(o.e.mode==='perch'||o.e.mode==='lark'||o.e.mode==='flock')continue;o.x=x0+W*.5;if(o.cx!==undefined)o.cx=o.x;o.t=Math.max(o.t,2.5);}}},p26:p26Test(),village:()=>village,pond:{feed:()=>feedFish(),fish:()=>FR.length,ducks:()=>{S.duckCool=0;S.ducks=null;for(let i=0;i<400&&!S.ducks;i++)updPondLife(.5);return !!S.ducks;},heron:()=>{save.fish=save.fish&&save.fish.length?save.fish:['goldfish'];S.heronCool=0;for(let i=0;i<400&&!S.heron;i++)updPondLife(.5);return !!S.heron;},
   slug:()=>{const B=vegArr();if(!B.some(Boolean))B[0]=newVeg('lettuce',.5);S.slugs=S.slugs||[];S.slugs.push({kind:Math.random()<.5?'snail':'slug',x:VG.x0+20*SC,y:VG.yf+4*SC,i:B.findIndex(Boolean),dir:1,t:0,state:'crawl'});return S.slugs.length;},
   mouse:()=>{S.mouseCool=0;S.mouse=null;const n=E.night;E.night=1;for(let i=0;i<400&&!S.mouse;i++)updMouse(.5);E.night=n;return !!S.mouse;},strike:()=>{S.wxKey='storm';S.lastHit=-1e9;strikeGarden();S.flash=1;return save.dmg;},storm:()=>{S.wxKey='storm';S.wxHold=S.T+600;S.boltT=0;},
   cubs:()=>{S.foxCool=0;S.fox=null;const n=E.night;E.night=1;for(let i=0;i<600&&!S.fox;i++)updFox(.5);E.night=n;if(S.fox&&!(S.fox.cubs||[]).length){S.fox.cubs=[];foxCubs(S.fox);}return S.fox&&(S.fox.cubs||[]).length;},
