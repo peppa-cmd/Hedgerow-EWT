@@ -403,22 +403,22 @@ input{-webkit-user-select:text;user-select:text}
 .kvb,.kwarn{font:600 13px/1 var(--round)}
 .kerr{font:600 14px/1.35 var(--round);color:var(--rpen);margin:4px 0 2px;word-break:break-word}
 /* Essex Wildlife Trust edition: the title screen, About, the grown-ups check and the birds to fly */
-.ewtlogo{display:block;height:auto;-webkit-user-drag:none}
+.ewtlogo{display:block;height:auto;background:#fff;border-radius:12px;-webkit-user-drag:none}
 #intro.title{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .tin{max-width:440px;min-height:100%;justify-content:center;margin:0 auto;padding:calc(var(--safe-t) + 18px) 24px calc(var(--safe-b) + 22px);display:flex;flex-direction:column;align-items:stretch;text-align:center}
 #tRobin{width:120px;height:120px;align-self:center;margin-bottom:2px}
 #intro.title h1{font:700 62px/1 var(--hand);color:var(--pen);margin:0;letter-spacing:0}
 #intro.title .tsub{font:400 21px/1.25 var(--hand);color:var(--pencil);margin:6px auto 14px;max-width:26ch}
-#intro.title .tlogo{width:min(150px,44vw);margin:0 auto 4px}
+#intro.title .tlogo{width:min(220px,60vw);margin:2px auto 8px;box-shadow:0 2px 10px rgba(60,45,20,.12)}
 #intro.title .hlab{text-align:left}
 #tBack .hbtn{margin-top:14px}
 #intro.title .tfoot{font:400 18px/1.25 var(--hand);color:var(--pencil);margin:18px auto 4px}
 #intro.title .tlink{align-self:center;font:700 19px/1.2 var(--hand);color:var(--pen);text-decoration:underline;text-decoration-color:rgba(39,48,74,.35);text-underline-offset:3px;padding:6px 8px}
 #intro.title .copy{color:var(--pencil);margin-top:8px;font:500 11px/1.3 var(--round)}
 .menuewt{display:flex;justify-content:center;margin:18px 0 0}
-.menuewt .ewtlogo{width:150px;background:#fff;border-radius:12px;padding:8px 12px}
+.menuewt .ewtlogo{width:200px}
 .ov-card.about{text-align:left;max-height:100%}
-.about .alogo{width:min(150px,44%);align-self:center;margin:2px 0 4px}
+.about .alogo{width:min(210px,60%);align-self:center;margin:2px 0 4px}
 .ov-card.about>*{flex-shrink:0}
 .about .atabs{justify-content:center;margin:0;flex-wrap:wrap}
 .about section{display:flex;flex-direction:column;gap:8px}
@@ -532,7 +532,7 @@ input{-webkit-user-select:text;user-select:text}
   <div class="actions"><button class="btn" id="menuPhoto">Take a photo</button><button class="btn gold" id="menuShop">Open the shop</button></div>
   <div class="actions"><button class="btn gold" id="menuFly">Bird flight</button><button class="btn" id="menuReset">Start this garden again</button></div>
   <div class="actions"><button class="btn" id="menuAbout">About Hedgerow and the Trust</button></div>
-  <div class="menuewt"><img src="ewt-logo.png" alt="Essex Wildlife Trust" class="ewtlogo"></div>
+  <div class="menuewt"><img src="ewt-logo.png?v=2" alt="Essex Wildlife Trust" class="ewtlogo"></div>
   <p class="copy">Hedgerow © 2026 Zuton Innovation. All rights reserved.<br>Made for Essex Wildlife Trust.</p>
 </section>
 
@@ -564,7 +564,7 @@ input{-webkit-user-select:text;user-select:text}
     <canvas id="tRobin" aria-hidden="true"></canvas>
     <h1>Hedgerow</h1>
     <p class="tsub">A garden for wildlife on the cliffs above Old Leigh</p>
-    <img src="ewt-logo.png" alt="Essex Wildlife Trust" class="ewtlogo tlogo">
+    <img src="ewt-logo.png?v=2" alt="Essex Wildlife Trust" class="ewtlogo tlogo">
     <div id="tNew">
       <label class="hlab" for="gName">What is your garden called?</label>
       <input id="gName" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="My garden">
@@ -581,7 +581,7 @@ input{-webkit-user-select:text;user-select:text}
 
 <div id="aboutS" class="overlay" hidden role="dialog" aria-label="About Hedgerow"><div class="ov-card show act wide about">
   <button class="kx" id="aboutX" aria-label="Close"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
-  <img src="ewt-logo.png" alt="Essex Wildlife Trust" class="ewtlogo alogo">
+  <img src="ewt-logo.png?v=2" alt="Essex Wildlife Trust" class="ewtlogo alogo">
   <div class="chips seg atabs" id="aboutTabs" role="tablist"><button data-v="ewt" role="tab" aria-pressed="true">The Trust</button><button data-v="tips" role="tab" aria-pressed="false">Your garden</button><button data-v="game" role="tab" aria-pressed="false">The game</button></div>
   <section data-t="ewt">
     <h3>Essex Wildlife Trust</h3>
@@ -5326,7 +5326,7 @@ $('sowOk').onclick=()=>{sowClose();certSoon(900);};$('sowCancel').onclick=()=>{s
 function errAdd(m,w){try{m=String(m||'');if(!m||/ResizeObserver|^Script error/i.test(m))return;console.warn('[Hedgerow]',m,w||'');}catch(e){}}
 window.__hedgeErr=errAdd;for(const a of window.__hedgeEarly||[])errAdd(...a);window.__hedgeEarly=[];
 /* new versions: look when the app is opened, every half hour, and at midnight; reload when nothing is in the middle of happening */
-const BUILD='2026-12-21.2100';
+const BUILD='2026-12-21.2115';
 // the address of a privacy-friendly visit counter, when the Trust has one (see countOpen). Empty: nothing is counted or sent
 const COUNTER='';
 const UPD={last:0,busy:0,ready:null};
@@ -6855,14 +6855,14 @@ $('camBtn').onclick=()=>{
   jobHit('photo');const fl=$('flash');fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');AU.burst(.06,3000,1.5,.08,0);
   const pw=cv.width,ph=cv.height,pad2=Math.round(pw*.045),bot=Math.round(pw*.17);
   const out=document.createElement('canvas');out.width=pw+pad2*2;out.height=ph+pad2+bot;const c=out.getContext('2d');
-  c.fillStyle='#f3f1ea';c.fillRect(0,0,out.width,out.height);c.drawImage(cv,pad2,pad2);
+  c.fillStyle='#ffffff';c.fillRect(0,0,out.width,out.height);c.drawImage(cv,pad2,pad2);
   const names=[...new Set(S.birds.filter(b=>!b.leaving&&b.state!=='fly').map(b=>b.sp.name))].slice(0,3);
   const h=Math.floor(S.time),m=Math.floor((S.time-h)*60);
   c.fillStyle='#2a2b26';c.font=`italic ${Math.round(pw*.046)}px ui-serif, "New York", Georgia, serif`;c.textBaseline='middle';
   c.fillText(names.length?names.join(', '):'The garden, quiet for now',pad2,ph+pad2+bot*.42);
   c.fillStyle='#77786f';c.font=`${Math.round(pw*.032)}px ui-rounded, -apple-system, sans-serif`;
   c.fillText(`Hedgerow, ${SEASON}, ${pad(h)}:${pad(m)}`,pad2,ph+pad2+bot*.72);
-  const lg=logoOn(c,out.width,out.height,{bare:1,frac:.17,m:pad2,cy:ph+pad2+Math.round(bot*.5)});
+  const lg=logoOn(c,out.width,out.height,{bare:1,frac:.25,m:Math.round(pad2*.6),cy:ph+pad2+Math.round(bot*.5)});
   if(CURG&&CURG.name){c.fillStyle='#2a3350';c.textAlign='right';c.font=`${Math.round(pw*.05)}px ${HANDF}`;c.fillText(CURG.name,out.width-pad2-lg.w-Math.round(pw*.03),ph+pad2+bot*.6);c.textAlign='left';}
   photoCv=out;
   out.toBlob(bl=>{if(!bl)return;photoBlob=bl;if(photoURL)URL.revokeObjectURL(photoURL);photoURL=URL.createObjectURL(bl);$('photoImg').src=photoURL;
@@ -6875,12 +6875,12 @@ $('photoShare').onclick=()=>{if(photoCv)sharePic(photoCv,'Hedgerow photo.jpg','A
    sharing, the About page, links out, and a check for grown-ups first
    ================================================================ */
 // the Trust's logo. To use the Trust's own artwork, replace ewt-logo.png (any size; a wide PNG with a clear background works best)
-const LOGO=new Image();LOGO.src='ewt-logo.png';
+const LOGO=new Image();LOGO.src='ewt-logo.png?v=2';
 const logoOK=()=>LOGO.complete&&LOGO.naturalWidth>0;
 // the logo on a small white tab in the bottom right corner of a picture, about a sixth of its width. bare: no tab (on a light background)
-function logoOn(c,W,H,o){o=o||{};const lw=Math.round(clamp(W*(o.frac||.16),64,280)),ar=logoOK()?LOGO.naturalHeight/LOGO.naturalWidth:.36,lh=Math.round(lw*ar),pad=o.bare?0:Math.round(lw*.08),m=o.m!==undefined?o.m:Math.round(Math.min(W,H)*.022);
+function logoOn(c,W,H,o){o=o||{};const lw=Math.round(clamp(W*(o.frac||.17),76,300)),ar=logoOK()?LOGO.naturalHeight/LOGO.naturalWidth:.42,lh=Math.round(lw*ar),pad=o.bare?0:Math.round(lw*.03),m=o.m!==undefined?o.m:Math.round(Math.min(W,H)*.022);
   const x=o.x!==undefined?o.x:W-m-lw-pad*2,y=o.cy!==undefined?Math.round(o.cy-lh/2-pad):o.y!==undefined?o.y:o.top?m:H-m-lh-pad*2;
-  c.save();if(!o.bare){c.fillStyle='rgba(255,255,255,0.92)';c.shadowColor='rgba(0,0,0,0.18)';c.shadowBlur=Math.round(lw*.04);rr(c,x,y,lw+pad*2,lh+pad*2,Math.round(pad*1.3));c.fill();c.shadowBlur=0;}
+  c.save();if(!o.bare){c.fillStyle='#ffffff';c.shadowColor='rgba(0,0,0,0.18)';c.shadowBlur=Math.round(lw*.04);rr(c,x,y,lw+pad*2,lh+pad*2,Math.round(lh*.14));c.fill();c.shadowBlur=0;}
   if(logoOK())c.drawImage(LOGO,x+pad,y+pad,lw,lh);
   else{c.fillStyle='#1f5130';c.textBaseline='middle';c.textAlign='center';c.font=`700 ${Math.round(lh*.34)}px ui-rounded,-apple-system,sans-serif`;c.fillText('Essex Wildlife Trust',x+pad+lw/2,y+pad+lh/2);}
   c.restore();return{w:lw+pad*2,h:lh+pad*2};}

@@ -26,9 +26,7 @@ This is a private demo for the Trust. The page asks search engines not to list i
 
 ## The logo
 
-`ewt-logo.png` is a plain stand-in that just spells out the Trust's name. To use the Trust's own logo, replace that file with their artwork (a wide PNG with a clear background works best). The title screen, menu, About page and every shared picture all use this one file.
-
-`share.png` also shows the logo. Make it again once the real logo is in place.
+`ewt-logo.png` is the Trust's logo, on its own white background. The title screen, menu, About page and every shared picture use this one file. On pictures it sits on a small white tab in a corner (top right on trail camera pictures, so it doesn't cover the camera's date and time). `share.png`, the link preview, shows it too: make that again if the logo ever changes.
 
 ## Player numbers
 
