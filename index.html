@@ -9,14 +9,14 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Hedgerow">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="icon" type="image/png" href="favicon.png">
 <meta name="theme-color" content="#16212a">
 <title>Hedgerow · Essex Wildlife Trust</title>
 <meta name="description" content="Hedgerow: a calm garden wildlife game for families, made for Essex Wildlife Trust. Feed the birds, grow flowers, go pond dipping and fill your journal.">
 <!-- a private demo for the Trust: kept out of search engines until it launches -->
 <meta name="robots" content="noindex,nofollow">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest?v=2">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hedgerow">
 <meta property="og:title" content="Hedgerow · a garden wildlife game">
@@ -5336,7 +5336,7 @@ $('sowOk').onclick=()=>{sowClose();certSoon(900);};$('sowCancel').onclick=()=>{s
 function errAdd(m,w){try{m=String(m||'');if(!m||/ResizeObserver|^Script error/i.test(m))return;console.warn('[Hedgerow]',m,w||'');}catch(e){}}
 window.__hedgeErr=errAdd;for(const a of window.__hedgeEarly||[])errAdd(...a);window.__hedgeEarly=[];
 /* new versions: look when the app is opened, every half hour, and at midnight; reload when nothing is in the middle of happening */
-const BUILD='2026-12-21.2250';
+const BUILD='2026-12-21.2315';
 // the address of a privacy-friendly visit counter, when the Trust has one (see countOpen). Empty: nothing is counted or sent
 const COUNTER='';
 const UPD={last:0,busy:0,ready:null};
