@@ -1013,8 +1013,8 @@ const BUGS={
   desc:'A day-flying moth that hovers in front of flowers like a tiny hummingbird, drinking through a long tongue. Its wings beat so fast they hum. Most fly in from southern Europe.',hint:'Hovers at lavender on hot summer days'}
 };
 const BEEK={bumblebee:1,honeybee:1,hoverfly:1,hawkmoth:1};
-const PALM={id:'palmerston',name:'Palmerston',latin:'Felis catus',special:true,prefs:{},
- desc:'A black and white cat with a very important air, named after the Foreign Office\u2019s famous Chief Mouser. He strolls in as if he owns the place, and every bird in the garden leaves the moment he arrives.',
+const PALM={id:'palmerston',name:'Essex',latin:'Felis catus',special:true,prefs:{},
+ desc:'A black and white cat with a very important air. He strolls in as if he owns the place, and every bird in the garden leaves the moment he arrives. A collar with a bell, and keeping cats in at dawn and dusk, gives the birds a better chance.',
  hint:'A rare visitor with a very important air'};
 const MALLARD={id:'mallard',name:'Mallard',latin:'Anas platyrhynchos',special:true,prefs:{},
  desc:'The familiar wild duck. The drake has a bottle-green head and a white collar; the duck is mottled brown, with a flash of blue on the wing. Pairs drop into garden ponds to dabble for weed and seeds.',hint:'Drops in to dabble on the pond'};
@@ -5336,7 +5336,7 @@ $('sowOk').onclick=()=>{sowClose();certSoon(900);};$('sowCancel').onclick=()=>{s
 function errAdd(m,w){try{m=String(m||'');if(!m||/ResizeObserver|^Script error/i.test(m))return;console.warn('[Hedgerow]',m,w||'');}catch(e){}}
 window.__hedgeErr=errAdd;for(const a of window.__hedgeEarly||[])errAdd(...a);window.__hedgeEarly=[];
 /* new versions: look when the app is opened, every half hour, and at midnight; reload when nothing is in the middle of happening */
-const BUILD='2026-12-21.2230';
+const BUILD='2026-12-21.2250';
 // the address of a privacy-friendly visit counter, when the Trust has one (see countOpen). Empty: nothing is counted or sent
 const COUNTER='';
 const UPD={last:0,busy:0,ready:null};
@@ -5671,7 +5671,7 @@ function drawSquirrel(c,q,kk){const QP=q.red?SQ_RED:SQ_GREY;
   c.fillStyle='#2a2420';c.beginPath();c.arc(hx+7.4,hy+1,.7,0,TAU);c.fill();
   c.restore();
 }
-/* ---------- Palmerston, a black and white cat who thinks he runs the place */
+/* ---------- Essex, a black and white cat who thinks he runs the place (his id is still palmerston, so saves carry over) */
 function catStart(){
   const fromLeft=page()===0||camMax<=0,s=SC;
   if(S.sq)sqLeave(false);
@@ -5680,7 +5680,7 @@ function catStart(){
   registerVisit('palmerston',false,cam+W*.5,L.fTop-30*s,S.cat);
   let n=0;for(const b of S.birds)if(!b.leaving&&!b.delay){leave(b,true);n++;}if(n)AU.song('alarm',0,1);
   S.quiet=Math.max(S.quiet,8);
-  if(save.seen.palmerston)toast('Palmerston','Every bird has fled. Tap him to shoo him off','palmerston');
+  if(save.seen.palmerston)toast('Essex the cat','Every bird has fled. Tap him to shoo him off','palmerston');
 }
 function catLeave(shoo){const q=S.cat;if(!q||q.state==='flee'||q.state==='leave')return;
   q.state=shoo?'flee':'leave';q.ex=q.x<NWW/2?-60*SC:NWW+60*SC;q.dir=q.ex>q.x?1:-1;
@@ -6834,9 +6834,12 @@ function drawCert(cv,P,name,when){const W0=900,H0=1200,c=cv.getContext('2d');cv.
   const sprig=(x,y,a)=>{c.save();c.translate(x,y);c.rotate(a);for(let i=0;i<5;i++){c.save();c.rotate(-.9+i*.45);c.fillStyle=i%2?'#4f7a3e':'#3f6a34';c.beginPath();c.ellipse(34,0,30,10,0,0,TAU);c.fill();c.strokeStyle='rgba(255,255,255,0.25)';c.lineWidth=1.5;c.beginPath();c.moveTo(8,0);c.lineTo(60,0);c.stroke();c.restore();}
     c.fillStyle='#b8322a';for(const q of[[16,14],[26,22],[12,26]]){c.beginPath();c.arc(q[0],q[1],7,0,TAU);c.fill();}c.restore();};
   sprig(64,64,.78);sprig(W0-64,64,2.36);sprig(64,H0-64,-.78);sprig(W0-64,H0-64,-2.36);
-  c.textAlign='center';c.textBaseline='alphabetic';c.fillStyle='#2f5a3a';c.font=`italic 400 34px ${SERIF}`;c.fillText('The Hedgerow Nature Club',W0/2,168);
-  c.fillStyle='#27304a';c.font=`400 78px ${SERIF}`;c.fillText('Certificate',W0/2,262);c.font=`italic 400 40px ${SERIF}`;c.fillText(`for ${P.name.toLowerCase()}`,W0/2,318);
-  c.strokeStyle='rgba(39,48,74,0.4)';c.lineWidth=2;c.beginPath();c.moveTo(250,352);c.lineTo(650,352);c.stroke();c.fillStyle='#b8322a';c.beginPath();c.arc(W0/2,352,6,0,TAU);c.fill();
+  // from Essex Wildlife Trust: the Trust's logo at the top, on a white card of its own
+  {const lw=270,lh=Math.round(lw*(logoOK()?LOGO.naturalHeight/LOGO.naturalWidth:.42)),lx=(W0-lw)/2,ly=72;c.fillStyle='#ffffff';rr(c,lx-12,ly-10,lw+24,lh+20,14);c.fill();
+    if(logoOK())c.drawImage(LOGO,lx,ly,lw,lh);else{c.textAlign='center';c.textBaseline='alphabetic';c.fillStyle='#2f5a3a';c.font=`italic 400 34px ${SERIF}`;c.fillText('Essex Wildlife Trust',W0/2,ly+lh/2+12);}}
+  c.textAlign='center';c.textBaseline='alphabetic';
+  c.fillStyle='#27304a';c.font=`400 72px ${SERIF}`;c.fillText('Certificate',W0/2,276);c.font=`italic 400 38px ${SERIF}`;c.fillText(`for ${P.name.toLowerCase()}`,W0/2,326);
+  c.strokeStyle='rgba(39,48,74,0.4)';c.lineWidth=2;c.beginPath();c.moveTo(250,356);c.lineTo(650,356);c.stroke();c.fillStyle='#b8322a';c.beginPath();c.arc(W0/2,356,6,0,TAU);c.fill();
   c.fillStyle='#4a4a44';c.font=`400 32px ${SERIF}`;c.fillText('This is to certify that',W0/2,418);
   let fs=104;c.font=`700 ${fs}px ${HANDF}`;while(c.measureText(name).width>W0-200&&fs>48){fs-=4;c.font=`700 ${fs}px ${HANDF}`;}c.fillStyle='#27304a';c.fillText(name,W0/2,522);
   const t=partCount(P)[1];c.fillStyle='#4a4a44';c.font=`400 34px ${SERIF}`;c.fillText(P.flowers?`has pressed every one of the ${t} flowers`:`has found every one of the ${t} ${P.noun}`,W0/2,596);c.fillText('in the garden journal.',W0/2,642);
@@ -6845,12 +6848,12 @@ function drawCert(cv,P,name,when){const W0=900,H0=1200,c=cv.getContext('2d');cv.
   const pc=document.createElement('canvas');pc.width=pc.height=220;if(P.flowers)drawPressed(pc,P.face);else drawPortrait(pc,P.face,true);
   c.save();c.beginPath();c.arc(sx,sy,sr*.47,0,TAU);c.clip();c.fillStyle='#fbf6e8';c.fillRect(sx-sr,sy-sr,sr*2,sr*2);c.drawImage(pc,sx-sr*.47,sy-sr*.47,sr*.94,sr*.94);c.restore();
   c.fillStyle='#4a4a44';c.font=`italic 400 30px ${SERIF}`;c.fillText(`Awarded on ${when}`,W0/2,1058);
-  c.textAlign='left';c.fillStyle='#27304a';c.font=`700 60px ${HANDF}`;c.fillText('Palmerston',486,1112);c.strokeStyle='rgba(39,48,74,0.5)';c.lineWidth=2;c.beginPath();c.moveTo(466,1122);c.lineTo(726,1122);c.stroke();
-  c.fillStyle='#4a4a44';c.font=`400 22px ${SERIF}`;c.fillText('Chief Mouser',520,1150);
+  c.textAlign='center';c.fillStyle='#27304a';c.font=`700 60px ${HANDF}`;c.fillText('Essex',596,1104);c.strokeStyle='rgba(39,48,74,0.5)';c.lineWidth=2;c.beginPath();c.moveTo(476,1113);c.lineTo(716,1113);c.stroke();
+  c.fillStyle='#4a4a44';c.font=`400 21px ${SERIF}`;c.fillText('The garden cat',596,1134);
   c.save();c.translate(196,1098);c.rotate(-.18);c.fillStyle='rgba(176,64,46,0.72)';ell(c,0,10,24,19,0);c.fill();for(const q of[[-24,-14],[-8,-26],[10,-26],[25,-13]]){ell(c,q[0],q[1],8,10,0);c.fill();}c.restore();}
 function openCert(pid,fresh){const P=JPARTS.find(q=>q.id===pid);if(!P)return;certPart=P;const at=(save.certs&&save.certs[pid])||Date.now();
   drawCert($('certCv'),P,(CURG&&CURG.name)||'This garden',new Date(at).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}));
-  $('certS').hidden=false;certFile=picFile(branded($('certCv')),`Hedgerow certificate, ${P.name.toLowerCase()}.png`);if(fresh)for(let j=0;j<5;j++)setTimeout(()=>AU.burst(.14,[1568,1976,2349,2637,3136][j],1.2,.09,0),j*110);}
+  $('certS').hidden=false;certFile=picFile($('certCv'),`Hedgerow certificate, ${P.name.toLowerCase()}.png`);if(!logoOK())LOGO.addEventListener('load',()=>{if(!$('certS').hidden&&certPart===P)openCert(pid);},{once:true});if(fresh)for(let j=0;j<5;j++)setTimeout(()=>AU.burst(.14,[1568,1976,2349,2637,3136][j],1.2,.09,0),j*110);}
 function closeCert(){$('certS').hidden=true;certSoon(500);}
 $('certClose').onclick=closeCert;
 let certFile=null;
@@ -7150,7 +7153,7 @@ function shoreTap(x,y){const list=S.shore;if(!list||!list.length)return false;co
   toast('Too far away to tell','Drag the magnifying glass up from the dock and hold it over the mud');return true;}
 
 /* ---------- the trail camera: strapped to the oak, it shows who came by in the night */
-const CAM_NAME={fox:'A fox',hedgehog:'A hedgehog',badger:'A badger',woodmouse:'A wood mouse',palmerston:'Palmerston, up to no good',owl:'A tawny owl',hoglet:'A hedgehog with her hoglets',foxcubs:'A vixen and her cubs'};
+const CAM_NAME={fox:'A fox',hedgehog:'A hedgehog',badger:'A badger',woodmouse:'A wood mouse',palmerston:'Essex the cat, up to no good',owl:'A tawny owl',hoglet:'A hedgehog with her hoglets',foxcubs:'A vixen and her cubs'};
 function camXY(){const y=Y(.705);return{x:limbishTrunkX(G.trunk,y)+5*SC,y};}
 function camPool(){const p=[['fox',1.6],['badger',.9],['woodmouse',1.6],['palmerston',.6],['owl',.5]];
   if(SEASON!=='winter')p.push(['hedgehog',owned('hoghouse')?3:1.8]);if(SEASON==='summer'&&owned('hoghouse'))p.push(['hoglet',.5]);if(SEASON==='spring'||SEASON==='summer')p.push(['foxcubs',.7]);return p;}
