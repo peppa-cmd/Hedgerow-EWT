@@ -425,6 +425,7 @@ input{-webkit-user-select:text;user-select:text}
 .about h3{font:700 25px/1.1 var(--hand);color:var(--pen);margin:10px 0 0}
 .about p,.about li{font:400 19.5px/1.3 var(--hand);color:var(--pen);margin:0}
 .about p b,.about li b{font-weight:700}
+.about p.addr{line-height:1.25}
 .about p.small{font:500 12px/1.3 var(--round);color:var(--pencil);margin-top:6px}
 .about .ov-btns{justify-content:flex-start}
 .about .ov-btns:last-child{justify-content:center;margin-top:6px}
@@ -601,6 +602,11 @@ input{-webkit-user-select:text;user-select:text}
     <div class="ov-btns"><button class="btn" data-url="https://www.essexwt.org.uk/nature-reserves/belfairs">Visit Belfairs</button></div>
     <h3>Help wildlife in Essex</h3>
     <div class="ov-btns"><button class="btn gold2" data-url="https://www.essexwt.org.uk/get-involved/membership">Become a member</button><button class="btn" data-url="https://www.essexwt.org.uk/donate">Make a donation</button></div>
+    <h3>Contact the Trust</h3>
+    <p class="addr">Essex Wildlife Trust<br>Abbotts Hall Farm, Maldon Road<br>Great Wigborough, Colchester<br>CO5 7RZ</p>
+    <p>Telephone <b>01621 862960</b><br>Monday to Friday, 9am to 5pm</p>
+    <div class="ov-btns"><button class="btn" data-url="tel:+441621862960">Call the Trust</button><button class="btn" data-url="https://www.essexwt.org.uk/contact-us">Contact form</button></div>
+    <p class="small">Essex Wildlife Trust is a registered charity, number 210065.</p>
   </section>
   <section data-t="tips" hidden>
     <h3>Try it in your garden</h3>
@@ -5336,7 +5342,7 @@ $('sowOk').onclick=()=>{sowClose();certSoon(900);};$('sowCancel').onclick=()=>{s
 function errAdd(m,w){try{m=String(m||'');if(!m||/ResizeObserver|^Script error/i.test(m))return;console.warn('[Hedgerow]',m,w||'');}catch(e){}}
 window.__hedgeErr=errAdd;for(const a of window.__hedgeEarly||[])errAdd(...a);window.__hedgeEarly=[];
 /* new versions: look when the app is opened, every half hour, and at midnight; reload when nothing is in the middle of happening */
-const BUILD='2026-12-21.2320';
+const BUILD='2026-12-21.2330';
 // the address of a privacy-friendly visit counter, when the Trust has one (see countOpen). Empty: nothing is counted or sent
 const COUNTER='';
 const UPD={last:0,busy:0,ready:null};
@@ -6914,13 +6920,13 @@ const canShareFiles=()=>{try{return window.top===window.self&&!!(navigator.canSh
 const GATE={ok:0,res:null,a:0};
 function gateAsk(){const x=6+(Math.random()*7|0),y=3+(Math.random()*7|0);GATE.a=x*y;$('gateQ').textContent=`What is ${x} × ${y}?`;$('gateIn').value='';}
 function gate(why){if(Date.now()-GATE.ok<10*6e4)return Promise.resolve(true);
-  return new Promise(res=>{GATE.res=res;$('gateWhy').textContent=why==='share'?'This shares a picture outside Hedgerow.':'This opens the Essex Wildlife Trust website, outside Hedgerow.';$('gateErr').hidden=true;gateAsk();$('gateS').hidden=false;setTimeout(()=>{try{$('gateIn').focus();}catch(e){}},200);});}
+  return new Promise(res=>{GATE.res=res;$('gateWhy').textContent=why==='share'?'This shares a picture outside Hedgerow.':why==='call'?'This rings Essex Wildlife Trust on the phone.':why==='linkx'?'This opens another website, outside Hedgerow.':'This opens the Essex Wildlife Trust website, outside Hedgerow.';$('gateErr').hidden=true;gateAsk();$('gateS').hidden=false;setTimeout(()=>{try{$('gateIn').focus();}catch(e){}},200);});}
 function gateEnd(ok){$('gateS').hidden=true;try{$('gateIn').blur();}catch(e){}const r=GATE.res;GATE.res=null;if(ok)GATE.ok=Date.now();if(r)r(!!ok);}
 $('gateGo').onclick=()=>{const v=parseInt($('gateIn').value,10);if(v===GATE.a){gateEnd(true);return;}$('gateErr').hidden=false;gateAsk();try{$('gateIn').focus();}catch(e){}};
 $('gateIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('gateGo').click();}});
 $('gateNo').onclick=()=>gateEnd(false);
 // links out to the Trust and the credits
-async function openLink(url){if(!/^https:\/\//.test(url))return;if(!await gate(/essexwt/.test(url)?'link':'linkx'))return;const w=window.open(url,'_blank','noopener');if(!w)location.href=url;}
+async function openLink(url){if(!/^(https:\/\/|tel:\+?[0-9]+$)/.test(url))return;const tel=url.startsWith('tel:');if(!await gate(tel?'call':/essexwt/.test(url)?'link':'linkx'))return;if(tel){location.href=url;return;}const w=window.open(url,'_blank','noopener');if(!w)location.href=url;}
 function aboutTab(t){$('aboutTabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===t)));document.querySelectorAll('#aboutS section').forEach(x=>x.hidden=x.dataset.t!==t);$('aboutS').querySelector('.ov-card').scrollTop=0;}
 function openAbout(t){$('aboutBuild').textContent=`Version ${BUILD}`;aboutTab(t||'ewt');$('aboutS').hidden=false;}
 function closeAbout(){$('aboutS').hidden=true;}
