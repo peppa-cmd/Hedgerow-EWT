@@ -433,6 +433,9 @@ input{-webkit-user-select:text;user-select:text}
 .gate input:focus{border-color:var(--pen)}
 .gate #gateQ{font-size:26px;color:var(--pen)}
 .gate #gateErr{color:var(--rpen)}
+.fbirds,#flyS .ov-card>*{flex-shrink:0}
+#flySub{min-height:2.5em;display:flex;align-items:center;justify-content:center}
+@media (max-width:370px){#flySub{min-height:3.75em}}
 .fbirds{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:2px 2px 4px;scrollbar-width:none}
 .fbirds::-webkit-scrollbar{display:none}
 .fbird{flex:none;width:66px;display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 2px 5px;border-radius:12px;border:1.5px solid rgba(39,48,74,.18);background:rgba(255,255,255,.35);color:var(--pen)}
@@ -441,6 +444,11 @@ input{-webkit-user-select:text;user-select:text}
 .fbird[aria-pressed=true]{border-color:var(--pen);background:rgba(255,255,255,.8)}
 .fbird.locked{opacity:.75}
 .fbird.locked span{color:var(--pencil);font-weight:400}
+@media (max-height:520px){
+  #flyS .ov-card{max-width:min(760px,100%);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 10px;padding:10px 12px}
+  #flyS .ov-card h2{display:none}#flyS #flySub,#flyS #flyCv{grid-column:1/-1}#flyS #flySub{font-size:16px;min-height:0}
+  #flyS .ov-btns{flex-wrap:nowrap;gap:6px}#flyS .ov-btns .btn{height:40px;padding:0 14px;font-size:18px}
+  .fbird{width:54px}.fbird canvas{width:34px;height:34px}.fbird span{font-size:12px}}
 </style>
 </head>
 <body class="pre">
@@ -582,7 +590,7 @@ input{-webkit-user-select:text;user-select:text}
 <div id="aboutS" class="overlay" hidden role="dialog" aria-label="About Hedgerow"><div class="ov-card show act wide about">
   <button class="kx" id="aboutX" aria-label="Close"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
   <img src="ewt-logo.png?v=2" alt="Essex Wildlife Trust" class="ewtlogo alogo">
-  <div class="chips seg atabs" id="aboutTabs" role="tablist"><button data-v="ewt" role="tab" aria-pressed="true">The Trust</button><button data-v="tips" role="tab" aria-pressed="false">Your garden</button><button data-v="game" role="tab" aria-pressed="false">The game</button></div>
+  <div class="chips seg atabs" id="aboutTabs" role="group" aria-label="About"><button data-v="ewt" aria-pressed="true">The Trust</button><button data-v="tips" aria-pressed="false">Your garden</button><button data-v="game" aria-pressed="false">The game</button></div>
   <section data-t="ewt">
     <h3>Essex Wildlife Trust</h3>
     <p>Essex Wildlife Trust is the wildlife charity for Essex, one of 46 Wildlife Trusts around the UK. It looks after nature reserves and Nature Discovery Centres all over the county, and helps people of every age to get closer to wildlife.</p>
@@ -1982,7 +1990,9 @@ else{addItems(10);ST.table.items.forEach(it=>it.a=1);for(let i=0;i<34;i++)ST.gro
 applyLevels();
 if(SPEEDS[S.speed].live)S.time=realHours();
 function realHours(){const d=new Date();return d.getHours()+d.getMinutes()/60+d.getSeconds()/3600;}
-function persist(){if(window.__noSave||!KEY)return;try{if(save.mode==='garden')save.g={season:SEASON,day:S.day||0,time:S.time};else if(started)save.f={season:SEASON,day:S.day||0};save.levels={tube:ST.tube.level,suet:ST.suet.level,nyjer:ST.nyjer.level,peanut:ST.peanut.level,water:ST.bath.level,table:ST.table.items.length,seeds:ST.ground.seeds.length};save.speed=S.speed;save.sound=AU.on;save.upd=Date.now();save.build=BUILD;save.pondIce=SEASON==='winter'?Math.round((PD.ice||0)*100)/100:0;save.bathFz=SEASON==='winter'&&!!ST.bath.frozen;if(started)stOf();localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+function persist(){if(window.__noSave||!KEY)return;try{if(save.mode==='garden')save.g={season:SEASON,day:S.day||0,time:S.time};else if(started)save.f={season:SEASON,day:S.day||0};save.levels={tube:ST.tube.level,suet:ST.suet.level,nyjer:ST.nyjer.level,peanut:ST.peanut.level,water:ST.bath.level,table:ST.table.items.length,seeds:ST.ground.seeds.length};save.speed=S.speed;save.sound=AU.on;save.upd=Date.now();save.build=BUILD;save.pondIce=SEASON==='winter'?Math.round((PD.ice||0)*100)/100:0;save.bathFz=SEASON==='winter'&&!!ST.bath.frozen;if(started)stOf();localStorage.setItem(KEY,JSON.stringify(save));}catch(e){saveFailed();}}
+// when this browser won't keep the garden (storage full, blocked, or private browsing), say so once rather than losing it quietly
+function saveFailed(){if(S.saveWarned||!started)return;S.saveWarned=1;toast('Hedgerow','This browser isn’t saving your garden, so it will start afresh next time. Private browsing or full storage can do this');}
 
 /* ================================================================
    Bird drawing
@@ -5326,18 +5336,18 @@ $('sowOk').onclick=()=>{sowClose();certSoon(900);};$('sowCancel').onclick=()=>{s
 function errAdd(m,w){try{m=String(m||'');if(!m||/ResizeObserver|^Script error/i.test(m))return;console.warn('[Hedgerow]',m,w||'');}catch(e){}}
 window.__hedgeErr=errAdd;for(const a of window.__hedgeEarly||[])errAdd(...a);window.__hedgeEarly=[];
 /* new versions: look when the app is opened, every half hour, and at midnight; reload when nothing is in the middle of happening */
-const BUILD='2026-12-21.2115';
+const BUILD='2026-12-21.2230';
 // the address of a privacy-friendly visit counter, when the Trust has one (see countOpen). Empty: nothing is counted or sent
 const COUNTER='';
 const UPD={last:0,busy:0,ready:null};
 async function checkUpdate(manual){if(UPD.busy)return'busy';if(!/^https?:$/.test(location.protocol))return'local';if(!manual&&Date.now()-UPD.last<4*6e4)return'wait';UPD.last=Date.now();UPD.busy=1;
   try{const r=await tfetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const m=(await r.text()).match(/const BUILD='([^']+)'/);
     if(m&&m[1]!==BUILD){UPD.ready=m[1];try{await tfetch(location.pathname,{cache:'reload'});}catch(e){}
-      if(manual===true){toast('Hedgerow','A new version is ready. Updating…');setTimeout(()=>{try{if(started)persist();}catch(e){}location.reload();},1600);}else setTimeout(applyUpdate,0);return'new';}
+      if(manual===true){toast('Hedgerow','A new version is ready. Updating…');setTimeout(()=>{try{if(started){persist();sessionStorage.setItem(SKEY+'enter','1');}}catch(e){}location.reload();},1600);}else setTimeout(applyUpdate,0);return'new';}
     if(manual===true)toast('Hedgerow','This is the newest version');return'same';}
   catch(e){if(manual===true)toast('Hedgerow','Couldn’t check just now');return'error';}finally{UPD.busy=0;}}
 function updBusy(){return!!(potLift||ACT.on||MAG.on||cardOpen||logOpen||shopOpen||plantOpen||decoOpen||menuOpen||document.querySelector('.overlay:not([hidden])')||$('photo').classList.contains('on')||drag.id!==null);}
-function applyUpdate(){if(!UPD.ready)return;if(started&&!document.hidden&&updBusy()){setTimeout(applyUpdate,20000);return;}try{if(started)persist();}catch(e){}location.reload();}
+function applyUpdate(){if(!UPD.ready)return;if(started&&!document.hidden&&updBusy()){setTimeout(applyUpdate,20000);return;}try{if(started){persist();sessionStorage.setItem(SKEY+'enter','1');}}catch(e){}location.reload();}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate();});
 setInterval(()=>{if(!document.hidden)checkUpdate();},30*6e4);setTimeout(()=>checkUpdate(),20000);
 (function atMidnight(){const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,0,0,20);setTimeout(()=>{checkUpdate('midnight');atMidnight();},m-n);})();
@@ -6840,17 +6850,18 @@ function drawCert(cv,P,name,when){const W0=900,H0=1200,c=cv.getContext('2d');cv.
   c.save();c.translate(196,1098);c.rotate(-.18);c.fillStyle='rgba(176,64,46,0.72)';ell(c,0,10,24,19,0);c.fill();for(const q of[[-24,-14],[-8,-26],[10,-26],[25,-13]]){ell(c,q[0],q[1],8,10,0);c.fill();}c.restore();}
 function openCert(pid,fresh){const P=JPARTS.find(q=>q.id===pid);if(!P)return;certPart=P;const at=(save.certs&&save.certs[pid])||Date.now();
   drawCert($('certCv'),P,(CURG&&CURG.name)||'This garden',new Date(at).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}));
-  $('certS').hidden=false;if(fresh)for(let j=0;j<5;j++)setTimeout(()=>AU.burst(.14,[1568,1976,2349,2637,3136][j],1.2,.09,0),j*110);}
+  $('certS').hidden=false;certFile=picFile(branded($('certCv')),`Hedgerow certificate, ${P.name.toLowerCase()}.png`);if(fresh)for(let j=0;j<5;j++)setTimeout(()=>AU.burst(.14,[1568,1976,2349,2637,3136][j],1.2,.09,0),j*110);}
 function closeCert(){$('certS').hidden=true;certSoon(500);}
 $('certClose').onclick=closeCert;
-$('certSave').onclick=()=>sharePic(branded($('certCv')),`Hedgerow certificate, ${certPart?certPart.name.toLowerCase():'journal'}.png`,'My Hedgerow certificate');
+let certFile=null;
+$('certSave').onclick=()=>{if(certFile)sharePic(certFile,'My Hedgerow certificate');};
 function closeLog(){logOpen=false;logS.classList.remove('open');logS.setAttribute('aria-hidden','true');syncScrim();}
 $('logBtn').onclick=openLog;
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{const w=b.dataset.close;w==='card'?closeCard():w==='menu'?closeMenu():w==='shop'?closeShop():w==='plant'?closePlant():w==='deco'?closeDeco():closeLog();});
 scrim.onclick=()=>{if(performance.now()-tapGuard<500)return;if(cardOpen)closeCard();else if(plantOpen)closePlant();else if(decoOpen)closeDeco();else if(shopOpen)closeShop();else if(menuOpen)closeMenu();else if(logOpen)closeLog();};
 
 // photo
-let photoBlob=null,photoURL=null,photoCv=null;
+let photoBlob=null,photoURL=null;
 $('camBtn').onclick=()=>{
   jobHit('photo');const fl=$('flash');fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');AU.burst(.06,3000,1.5,.08,0);
   const pw=cv.width,ph=cv.height,pad2=Math.round(pw*.045),bot=Math.round(pw*.17);
@@ -6864,11 +6875,10 @@ $('camBtn').onclick=()=>{
   c.fillText(`Hedgerow, ${SEASON}, ${pad(h)}:${pad(m)}`,pad2,ph+pad2+bot*.72);
   const lg=logoOn(c,out.width,out.height,{bare:1,frac:.25,m:Math.round(pad2*.6),cy:ph+pad2+Math.round(bot*.5)});
   if(CURG&&CURG.name){c.fillStyle='#2a3350';c.textAlign='right';c.font=`${Math.round(pw*.05)}px ${HANDF}`;c.fillText(CURG.name,out.width-pad2-lg.w-Math.round(pw*.03),ph+pad2+bot*.6);c.textAlign='left';}
-  photoCv=out;
   out.toBlob(bl=>{if(!bl)return;photoBlob=bl;if(photoURL)URL.revokeObjectURL(photoURL);photoURL=URL.createObjectURL(bl);$('photoImg').src=photoURL;
     $('photoShare').textContent=canShareFiles()?'Share photo':'Save photo';$('photo').classList.add('on');$('photo').setAttribute('aria-hidden','false');},'image/jpeg',.92);
 };
-$('photoShare').onclick=()=>{if(photoCv)sharePic(photoCv,'Hedgerow photo.jpg','A photo from my Hedgerow garden');};
+$('photoShare').onclick=()=>{if(photoBlob)sharePic(new File([photoBlob],'Hedgerow photo.jpg',{type:'image/jpeg'}),'A photo from my Hedgerow garden');};
 
 /* ================================================================
    Essex Wildlife Trust: the logo on every picture that leaves the game,
@@ -6886,11 +6896,16 @@ function logoOn(c,W,H,o){o=o||{};const lw=Math.round(clamp(W*(o.frac||.17),76,30
   c.restore();return{w:lw+pad*2,h:lh+pad*2};}
 // a copy of a picture with the logo on it
 function branded(src,o){const out=document.createElement('canvas');out.width=src.width;out.height=src.height;const c=out.getContext('2d');c.drawImage(src,0,0);logoOn(c,out.width,out.height,o);return out;}
-// share a picture through the phone's share sheet (social media, messages, photos), or save it where sharing isn't offered. A grown-up says yes first
-async function sharePic(cv,nm,title){if(!await gate('share'))return;const jpg=/\.jpg$/.test(nm);
-  const b=await new Promise(r=>{try{cv.toBlob(r,jpg?'image/jpeg':'image/png',.92);}catch(e){r(null);}});if(!b){toast('Hedgerow','That picture couldn’t be made just now');return;}
-  try{const f=new File([b],nm,{type:b.type});if(window.top===window.self&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:title||'Hedgerow',text:'From my garden in Hedgerow, with Essex Wildlife Trust'});return;}}catch(e){if(e&&e.name==='AbortError')return;}
-  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nm;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},3000);toast('Hedgerow','The picture is saved');}
+// a picture as a file, made ready ahead of time: iPhones only open the share sheet straight after a tap, too soon to make a big picture then
+function picFile(cv,nm){return new Promise(r=>{try{cv.toBlob(b=>r(b?new File([b],nm,{type:b.type}):null),/\.jpg$/.test(nm)?'image/jpeg':'image/png',.92);}catch(e){r(null);}});}
+// share a picture through the phone's share sheet (social media, messages, photos), or save it where sharing isn't offered. A grown-up says yes first.
+// fp is the file, or a promise of it; one share at a time
+const SHARE={busy:0};
+async function sharePic(fp,title){if(SHARE.busy)return;SHARE.busy=1;
+  try{if(!await gate('share'))return;const f=await fp;if(!f){toast('Hedgerow','That picture couldn’t be made just now');return;}
+    if(window.top===window.self&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:title||'Hedgerow',text:'From my garden in Hedgerow, with Essex Wildlife Trust'});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+    const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},3000);toast('Hedgerow','The picture is saved');}
+  finally{SHARE.busy=0;}}
 const canShareFiles=()=>{try{return window.top===window.self&&!!(navigator.canShare&&navigator.canShare({files:[new File([new Blob(['x'],{type:'image/png'})],'x.png',{type:'image/png'})]}));}catch(e){return false;}};
 // a check that a grown-up is there, before a picture leaves the game or a link opens another website. Once passed it holds for ten minutes
 const GATE={ok:0,res:null,a:0};
@@ -7178,7 +7193,8 @@ function camScene(cv,sh){const W0=640,H0=480,c=cv.getContext('2d');cv.width=W0;c
   const dd=nwNow();if(sh.night&&(sh.h>12))dd.setDate(dd.getDate()-1);const hh=Math.floor(sh.h),mm=Math.floor((sh.h-hh)*60);
   c.fillText(`CAM 1   ${pad(dd.getDate())}/${pad(dd.getMonth()+1)}/${dd.getFullYear()}   ${pad(hh)}:${pad(mm)}`,16,H0-19);c.textAlign='right';c.fillText(`${sh.tmp}°C`,W0-50,H0-19);
   c.beginPath();c.arc(W0-26,H0-19,8,0,TAU);c.fill();c.fillStyle='rgba(0,0,0,0.9)';c.beginPath();c.arc(W0-22,H0-22,7,0,TAU);c.fill();c.textAlign='left';}
-function camSave(cv,nm,o){sharePic(branded(cv,o),nm,'From my Hedgerow trail camera');}
+function camSave(cv,nm,o){if(!cv.__file)cv.__file=picFile(branded(cv,o),nm);sharePic(cv.__file,'From my Hedgerow trail camera');}
+function camReady(cv,nm,o){setTimeout(()=>{if(!cv.__file)cv.__file=picFile(branded(cv,o),nm);},60);}
 function openCam(){const C=save.cam||{shots:[]},list=$('camList');list.innerHTML='';const n=C.shots.length;
   $('camSub').textContent=n?`${n} picture${n===1?'':'s'} from the night in ${CURG?CURG.name:'the garden'}.`:(C.first?'It’s ready. Come back in the morning to see who walked past in the night.':'Nobody walked past last night. Try again tomorrow.');
   let added=0;
@@ -7186,7 +7202,7 @@ function openCam(){const C=save.cam||{shots:[]},list=$('camList');list.innerHTML
     const jid=sh.id==='foxcubs'?'fox':sh.id,ok=BYID[jid]&&!BYID[jid].rare;let fresh=false;
     if(ok&&!save.seen[jid]){save.seen[jid]={n:1,first:Date.now(),rec:Object.assign(fieldRec(jid),{place:'on the trail camera',time:sh.h})};fresh=true;added++;earn(5);ybNote(jid);ybNew(jid);}
     const cap=document.createElement('p');cap.className='sub';cap.innerHTML=`${esc(CAM_NAME[sh.id]||'Someone')}, ${esc(clockWords(sh.h))}.${fresh?' <em>New in the journal!</em>':''}`;box.appendChild(cap);
-    const row=document.createElement('div');row.className='ov-btns';const sv=document.createElement('button');sv.className='btn';sv.textContent=canShareFiles()?'Share picture':'Save picture';sv.onclick=()=>camSave(cv,`Hedgerow trail camera, ${(CAM_NAME[sh.id]||'night').toLowerCase()}.png`,{top:1});row.appendChild(sv);
+    const row=document.createElement('div');row.className='ov-btns';const sv=document.createElement('button');sv.className='btn';sv.textContent=canShareFiles()?'Share picture':'Save picture';const cnm=`Hedgerow trail camera, ${(CAM_NAME[sh.id]||'night').toLowerCase()}.png`;camReady(cv,cnm,{top:1});sv.onclick=()=>camSave(cv,cnm,{top:1});row.appendChild(sv);
     box.appendChild(row);list.appendChild(box);}
   if(save.cam){save.cam.seen=1;delete save.cam.first;}if(added)certCheck();persist();$('camS').hidden=false;}
 
@@ -7337,7 +7353,7 @@ function drawParcelLawn(c){const P=S.parcel;if(!P)return;const x=X(P.u),y=lerp(L
 function parcelTap(x,y){const P=S.parcel;if(!P)return false;const px=X(P.u),py=lerp(L.gTop,L.gBot,P.v);if(Math.abs(x-px)>26*SC||y<py-44*SC||y>py+10*SC)return false;
   S.parcel=null;const A=advState();A.xmas=1;const g=save.mode==='garden';if(g)earn(25,px,py-30*SC);
   const d=decoS();d.own=d.own||{};let extra='';if(!decoOwn('xtree')){d.own.xtree=1;extra=' and a Christmas tree for the lawn';}if(!decoUV('xtree')){decoPlace('xtree');}
-  $('xmasWhat').textContent=g?`Inside: 25 acorns${extra}.`:`Inside: a Christmas card${extra}.`;drawXmasCard($('xmasCv'),CURG?CURG.name:'the garden');$('xmasS').hidden=false;nwBurst(6,1047,2637,140);persist();return true;}
+  $('xmasWhat').textContent=g?`Inside: 25 acorns${extra}.`:`Inside: a Christmas card${extra}.`;{const xc=$('xmasCv');drawXmasCard(xc,CURG?CURG.name:'the garden');xc.__file=null;camReady(xc,'Hedgerow Christmas card.png');}$('xmasS').hidden=false;nwBurst(6,1047,2637,140);persist();return true;}
 function drawXmasCard(cv,name){const W0=900,H0=1200,c=cv.getContext('2d');cv.width=W0;cv.height=H0;c.setTransform(1,0,0,1,0,0);
   const g=c.createLinearGradient(0,0,0,H0);g.addColorStop(0,'#1f2c4a');g.addColorStop(.62,'#3a4a6a');g.addColorStop(.62,'#eef2f6');g.addColorStop(1,'#d6dfe8');c.fillStyle=g;c.fillRect(0,0,W0,H0);
   const R=mulberry32(25);c.fillStyle='#fff';for(let i=0;i<160;i++){c.globalAlpha=.4+R()*.6;c.beginPath();c.arc(R()*W0,R()*H0*.62,1+R()*3.5,0,TAU);c.fill();}c.globalAlpha=1;
@@ -7631,9 +7647,14 @@ function flyPicker(){const box=$('flyBirds');if(!box)return;const h=flyS();box.i
     const t=document.createElement('span');t.textContent=open?flyName(id):`At ${need}`;b.append(cv,t);
     b.setAttribute('aria-label',open?`Fly as the ${flyLow(id)}`:`${flyName(id)}: reach ${need} to fly as this bird`);
     b.onclick=()=>{if(!open){toast('Bird flight',`Fly past ${need} things and you can fly as the ${flyLow(id)}`);return;}if(FLY.st==='fly'||FLY.st==='fall')return;h.bird=id;persist();flyPicker();flyStart(false);};box.appendChild(b);}}
-function flySize(){const cv=$('flyCv'),w=Math.max(240,Math.round(cv.clientWidth||320)),h=Math.round(clamp(w*1.2,w*.8,(innerHeight||700)-390));
-  cv.style.height=h+'px';
-  Object.assign(FLY,{cv,c:cv.getContext('2d'),w,h,u:h/430,gy:h-38*(h/430),fx0:w*.28});flyRes(FLY.rq||flyRmax());}
+function flySize(){const cv=$('flyCv'),ov=$('flyS'),card=cv.parentElement,w=Math.max(240,Math.round(cv.clientWidth||320));
+  // room for the picture: the screen, less everything else on the card (and the row of buttons that appears when a flight ends)
+  const cs=getComputedStyle(ov),avail=(ov.clientHeight||innerHeight||700)-parseFloat(cs.paddingTop||0)-parseFloat(cs.paddingBottom||0);
+  const resv=$('flyGo').hidden?(innerHeight<520?0:56):0,hmin=Math.round(Math.min(innerHeight<620?150:200,w*.8)),others=card.scrollHeight-cv.offsetHeight+resv,room=Math.floor(avail-others-6);
+  let h=Math.round(Math.max(hmin,Math.min(w*1.2,room)));cv.style.height=h+'px';
+  // and check: if the card still runs over, take the difference off the picture
+  const over=card.scrollHeight+resv-avail;if(over>0){h=Math.max(hmin,h-Math.ceil(over)-2);cv.style.height=h+'px';}
+  Object.assign(FLY,{ih:innerHeight,cv,c:cv.getContext('2d'),w,h,u:h/430,gy:h-38*(h/430),fx0:Math.min(w*.28,h*.5)});flyRes(FLY.rq||flyRmax());}
 // how sharp the picture is: as sharp as the screen allows (up to 2x). A phone that can't keep up gets a softer picture a step at a time,
 // and starts there next time, a step sharper again in case it was only busy
 const flyRmax=()=>Math.min(2,window.devicePixelRatio||1);
@@ -7747,14 +7768,15 @@ function flyCol(prev){const F=FLY,u=F.u,sc=F.score,gap=Math.max(88,138-sc*1.4)*u
   const col={x:prev?prev.x+(176+rand(0,36))*u:F.w+70*u,cy,gap,bk,tk,B,T,passed:false,acorn:!!prev&&Math.random()<.28,got:false,bird:null};
   if(B.p&&Math.random()<.4){const id=pick(F.kit.birds);col.bird={id,dx:B.p[0],y:B.p[1],dir:Math.random()<.5?1:-1,off:0};}
   return col;}
-function openFly(from){if(!$('flyS').hidden)return;FLY.from=from||'';FLY.faults=0;FLY.rq=flyR0();$('flyS').hidden=false;flySize();flyStart(true);flyPicker();
+function openFly(from){if(!$('flyS').hidden)return;FLY.from=from||'';FLY.faults=0;FLY.rq=flyR0();$('flyS').hidden=false;$('flyGo').hidden=true;$('flyShare').hidden=true;$('flySub').textContent=flyHow(flyS());flyPicker();flySize();flyStart(true);
   if(!FLY.on)flyRun();AU.init();AU.unlock();}
-function flyClose(){FLY.on=false;cancelAnimationFrame(FLY.raf);flyPay();$('flyS').hidden=true;persist();certSoon(600);}
+function flyClose(){if(FLY.st==='fly'||FLY.st==='fall'){try{flyOver();}catch(e){}}FLY.on=false;cancelAnimationFrame(FLY.raf);flyPay();$('flyS').hidden=true;persist();certSoon(600);}
 function flyStart(first){flyPay();const h=flyS();
-  Object.assign(FLY,{st:'ready',score:0,t:0,st0:0,acorns:0,newBest:false,best0:h.best,dawn:0,vy:0,rot:0,flapT:0,fx:[],scroll:0,kit:flyKit(),bird:h.bird,got:[]});FLY.y=FLY.h*.42;
+  Object.assign(FLY,{st:'ready',score:0,t:0,st0:0,acorns:0,newBest:false,best0:h.best,dawn:0,vy:0,rot:0,flapT:0,fx:[],scroll:0,kit:flyKit(),bird:h.bird,got:[],file:null});FLY.y=FLY.h*.42;
   FLY.cols=[flyCol(null)];while(FLY.cols.length<4)FLY.cols.push(flyCol(FLY.cols[FLY.cols.length-1]));
   if(!FLY.stars.length)for(let i=0;i<40;i++)FLY.stars.push({x:Math.random(),y:Math.random()*.4,s:.4+Math.random()*1.1,ph:Math.random()*TAU});
-  $('flyGo').hidden=true;$('flyShare').hidden=true;$('flySub').textContent=h.best?`Your best is ${h.best}. Tap to fly. Don’t touch anything!`:`Tap to make your ${flyLow(h.bird)} fly up. Fly through the gaps in the garden without touching anything.`;}
+  $('flyGo').hidden=true;$('flyShare').hidden=true;$('flySub').textContent=flyHow(h);}
+const flyHow=h=>h.best?`Your best is ${h.best}. Tap to fly. Don’t touch anything!`:`Tap to make your ${flyLow(h.bird)} fly up. Fly through the gaps in the garden without touching anything.`;
 function flyBell(n,v){if(!AU.live())return;const F=[784,880,1047,1175,1319,1568,1760,2093,2349,2637,3136,3520],f=F[((n%F.length)+F.length)%F.length],t=AU.ac.currentTime+.01;AU.note(t,f,f*.998,1,v||.04,0,{type:'sine',dest:AU.out});AU.note(t,f*2,f*2,.4,(v||.04)*.3,0,{type:'sine',dest:AU.out});}
 function flyTap(){const F=FLY,u=F.u;if(F.st==='over'){if(F.t-F.st0>.9)flyStart(false);return;}if(F.st==='fall')return;
   if(F.st==='ready'){F.st='fly';F.st0=F.t;$('flySub').textContent='Tap, tap, tap to keep flying.';}
@@ -7851,7 +7873,8 @@ function flyDraw(){const F=FLY,c=F.c,oc=c,w=F.w,h=F.h,u=F.u,T=F.t,dn=F.dawn,r=F.
   if(F.st!=='ready'){c.font=`700 ${44*u}px ${HANDF}`;c.textAlign='center';c.lineWidth=5*u;c.strokeStyle='rgba(15,20,40,0.55)';c.strokeText(String(F.score),w/2,70*u);c.fillStyle='#fbf6e8';c.fillText(String(F.score),w/2,70*u);}
   else{c.textAlign='center';c.font=`700 ${26*u}px ${HANDF}`;c.lineWidth=4*u;c.strokeStyle='rgba(15,20,40,0.55)';c.strokeText('Tap to fly!',w/2,F.h*.27);c.fillStyle='#fbf6e8';c.fillText('Tap to fly!',w/2,F.h*.27);
     const tx=F.fx0+44*u,ty=F.y+30*u,p=(T*1.6)%1;c.globalAlpha=.8*(1-p);c.strokeStyle='#fbf6e8';c.lineWidth=2*u;c.beginPath();c.arc(tx,ty,(5+p*12)*u,0,TAU);c.stroke();c.globalAlpha=.85;c.fillStyle='#fbf6e8';c.beginPath();c.arc(tx,ty,5*u,0,TAU);c.fill();c.globalAlpha=1;}
-  if(F.st==='over'&&F.t-F.st0>.35)flyPanel(c,clamp((F.t-F.st0-.35)/.3,0,1));}
+  if(F.st==='over'&&F.t-F.st0>.35)flyPanel(c,clamp((F.t-F.st0-.35)/.3,0,1));
+  if(F.st==='over'&&!F.file&&F.t-F.st0>.75)F.file=picFile(branded(F.cv),'Hedgerow bird flight.png');}
 // the result card, on paper like the rest of Hedgerow
 function flyPanel(c,a){const F=FLY,w=F.w,u=F.u,h=F.hs||{best:0,dayN:0},got=F.got||[],nx=flyNext(h.best);c.save();c.globalAlpha=a;c.fillStyle='rgba(10,14,26,0.35)';c.fillRect(0,0,w,F.h);
   const pw=Math.min(w*.86,330*u),ph=(got.length?212:nx?150:126)*u+(save.mode==='garden'&&h.dayN>=FLY_DAY?22*u:0),px=(w-pw)/2,py=F.h*.14+(1-a)*20*u;c.fillStyle='#f3ecd8';rr(c,px,py,pw,ph,14*u);c.fill();c.strokeStyle='rgba(39,48,74,0.25)';c.lineWidth=1.5*u;rr(c,px+6*u,py+6*u,pw-12*u,ph-12*u,10*u);c.stroke();
@@ -7868,8 +7891,8 @@ function flyBirdDraw(c,id,x,y,u,pose,T,rot){const sp=BYID[id]||BYID.robin,lk=fly
   c.save();c.translate(x,y);c.rotate(rot||0);drawBird(c,{sp,col:lk.col,marks:lk.marks,noUnder:lk.noUnder,x:-2*k,y:lift,facing:1,k,blink:0,pose:P});c.restore();}
 {const cv=$('flyCv');cv.addEventListener('pointerdown',e=>{e.preventDefault();flyTap();});cv.addEventListener('contextmenu',e=>e.preventDefault());}
 $('flyGo').onclick=()=>{flyStart(false);if(!FLY.on&&!$('flyS').hidden)flyRun();};
-$('flyShare').onclick=()=>{if(FLY.st!=='over')return;flyDraw();sharePic(branded(FLY.cv),'Hedgerow bird flight.png','My Hedgerow bird flight');};$('flyDone').onclick=()=>flyClose();
-addEventListener('resize',()=>{if(!FLY.on)return;clearTimeout(FLY.rsT);FLY.rsT=setTimeout(()=>{if(!FLY.on||Math.abs(($('flyCv').clientWidth||0)-FLY.w)<2)return;flySize();flyStart(false);},250);});
+$('flyShare').onclick=()=>{if(FLY.st!=='over')return;if(!FLY.file){flyDraw();FLY.file=picFile(branded(FLY.cv),'Hedgerow bird flight.png');}sharePic(FLY.file,'My Hedgerow bird flight');};$('flyDone').onclick=()=>flyClose();
+addEventListener('resize',()=>{if(!FLY.on)return;clearTimeout(FLY.rsT);FLY.rsT=setTimeout(()=>{if(!FLY.on||(Math.abs(($('flyCv').clientWidth||0)-FLY.w)<2&&Math.abs(innerHeight-(FLY.ih||innerHeight))<60))return;if(FLY.st==='fly'||FLY.st==='fall'){try{flyOver();}catch(e){}}flySize();flyStart(false);},250);});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&FLY.on){if(FLY.st==='fly'){FLY.st='fall';FLY.st0=FLY.t;}flyPay();persist();}});
 $('menuFly').onclick=()=>{closeMenu();openFly('menu');};
 $('menuSnow').onclick=()=>{closeMenu();setTimeout(buildSnowman,350);};
@@ -8091,7 +8114,7 @@ window.HEDGEROW={p26:p26Test(),village:()=>village,pond:{feed:()=>feedFish(),fis
   slug:()=>{const B=vegArr();if(!B.some(Boolean))B[0]=newVeg('lettuce',.5);S.slugs=S.slugs||[];S.slugs.push({kind:Math.random()<.5?'snail':'slug',x:VG.x0+20*SC,y:VG.yf+4*SC,i:B.findIndex(Boolean),dir:1,t:0,state:'crawl'});return S.slugs.length;},
   mouse:()=>{S.mouseCool=0;S.mouse=null;const n=E.night;E.night=1;for(let i=0;i<400&&!S.mouse;i++)updMouse(.5);E.night=n;return !!S.mouse;},strike:()=>{S.wxKey='storm';S.lastHit=-1e9;strikeGarden();S.flash=1;return save.dmg;},storm:()=>{S.wxKey='storm';S.wxHold=S.T+600;S.boltT=0;},
   cubs:()=>{S.foxCool=0;S.fox=null;const n=E.night;E.night=1;for(let i=0;i<600&&!S.fox;i++)updFox(.5);E.night=n;if(S.fox&&!(S.fox.cubs||[]).length){S.fox.cubs=[];foxCubs(S.fox);}return S.fox&&(S.fox.cubs||[]).length;},
-  veg:()=>vegArr(),grow:h=>{for(const p of vegArr())if(p)p.age+=h;},frogs:()=>{S.frogs=[];for(let i=0;i<10;i++){const a=rand(.3,2.8);S.frogs.push({x:PD.cx+Math.cos(a)*(PD.rx+4*SC),y:PD.cy+Math.sin(a)*(PD.ry+3*SC),dir:1,t:0,hop:0,stay:60});if(S.frogs.length>=2)break;}},drag:()=>{S.drag=[{x:PD.cx,y:PD.cy-40*SC,tx:PD.cx,ty:PD.cy-40*SC,t:0,hov:2,dir:1}];}},fn:{openHome,openLog,openFlowerCard,potXY,foodScore,plantFrac,pressFlower,closeCard,closeLog,openShop},sow:{bed:(i,id)=>{plantSlot=i;sow(id);},veg:(i,id)=>{vegSlot=i;sowVeg(id);},skip:p=>{SOW.sc=SOW.need;SOW.dig=SOW.digS=1;SOW.heap=SOW.heapS=1;sowPhase(p);},state:()=>({on:SOW.on,phase:SOW.phase,dig:SOW.dig,heap:SOW.heap,cov:SOW.cov,wet:SOW.wet,need:SOW.need,H:SOW.H,R:SOW.R,u:SOW.u,planted:SOW.planted,pack:SOW.sRest}),bedArr:()=>bedArr(),vegArr:()=>vegArr()},sky:{scope:d=>openScope(d),at:h=>{if(SPEEDS[S.speed].live)S.tOff=h-realHours();S.time=h;},moon:()=>Object.assign({},E.moon,moonNow()),bodies:ms=>skyBodies(ms),page:p=>goPage(p)},enter:i=>enterGarden(village.gardens[i]),snowNow:v=>{S.snow=v;},cat:()=>{S.catCool=0;catStart();},G,seen:()=>save.seen,identify:(id)=>{const b=S.birds.find(b=>b.sp.id===id);identify(id,b||null,0,0);},squirrel:()=>{S.sqCool=0;sqStart();return S.sq&&S.sq.target;},gale:()=>galeHit(),knock:k=>k==='roof'?blowRoof():knockDown(k),bugs:()=>S.bugs.map(b=>b.kind+':'+b.state),moths:()=>S.moths.length,bed:()=>bedArr(),water:()=>waterBed(),grow:h=>{for(const pl of bedArr())if(pl)pl.age+=h;},thirst:()=>{for(const pl of bedArr())if(pl)pl.w=.05;},pan:p=>{camT=pageCam(p);cam=camT;},cam:()=>({cam,camMax,NWW,W,SW,WX0}),S,ST,setSeason,save:()=>save,owned,fledge:()=>fledge(save.nest),setTime:h=>{S.time=h;},setWeather:k=>{if(WX[k]){S.wxKey=k;S.wxHold=S.T+600;}},spawn:id=>spawnBird(BYID[id],0),hawk:spawnHawk,refill,nw:{ringDay,openAdv,advDo,advState,advWaiting,camOvernight,openCam,ybRoll,yb,shore:()=>S.shore,mudGeo,updShore,xmasPlace,parcelTap,camXY,advRect,MAG,save:()=>save,village:()=>village,shoreMag,shoreMagEnd,updMigSky,nwUpdate,updSleigh,openLog,nwSeasonOn,checkUpdate,errAdd,drawPortrait,drawSketch,drawAdvIcon,camScene}};
+  veg:()=>vegArr(),grow:h=>{for(const p of vegArr())if(p)p.age+=h;},frogs:()=>{S.frogs=[];for(let i=0;i<10;i++){const a=rand(.3,2.8);S.frogs.push({x:PD.cx+Math.cos(a)*(PD.rx+4*SC),y:PD.cy+Math.sin(a)*(PD.ry+3*SC),dir:1,t:0,hop:0,stay:60});if(S.frogs.length>=2)break;}},drag:()=>{S.drag=[{x:PD.cx,y:PD.cy-40*SC,tx:PD.cx,ty:PD.cy-40*SC,t:0,hov:2,dir:1}];}},fn:{openHome,openLog,openFlowerCard,potXY,foodScore,plantFrac,pressFlower,closeCard,closeLog,openShop},sow:{bed:(i,id)=>{plantSlot=i;sow(id);},veg:(i,id)=>{vegSlot=i;sowVeg(id);},skip:p=>{SOW.sc=SOW.need;SOW.dig=SOW.digS=1;SOW.heap=SOW.heapS=1;sowPhase(p);},state:()=>({on:SOW.on,phase:SOW.phase,dig:SOW.dig,heap:SOW.heap,cov:SOW.cov,wet:SOW.wet,need:SOW.need,H:SOW.H,R:SOW.R,u:SOW.u,planted:SOW.planted,pack:SOW.sRest}),bedArr:()=>bedArr(),vegArr:()=>vegArr()},sky:{scope:d=>openScope(d),at:h=>{if(SPEEDS[S.speed].live)S.tOff=h-realHours();S.time=h;},moon:()=>Object.assign({},E.moon,moonNow()),bodies:ms=>skyBodies(ms),page:p=>goPage(p)},enter:()=>enterGarden(),snowNow:v=>{S.snow=v;},cat:()=>{S.catCool=0;catStart();},G,seen:()=>save.seen,identify:(id)=>{const b=S.birds.find(b=>b.sp.id===id);identify(id,b||null,0,0);},squirrel:()=>{S.sqCool=0;sqStart();return S.sq&&S.sq.target;},gale:()=>galeHit(),knock:k=>k==='roof'?blowRoof():knockDown(k),bugs:()=>S.bugs.map(b=>b.kind+':'+b.state),moths:()=>S.moths.length,bed:()=>bedArr(),water:()=>waterBed(),grow:h=>{for(const pl of bedArr())if(pl)pl.age+=h;},thirst:()=>{for(const pl of bedArr())if(pl)pl.w=.05;},pan:p=>{camT=pageCam(p);cam=camT;},cam:()=>({cam,camMax,NWW,W,SW,WX0}),S,ST,setSeason,save:()=>save,owned,fledge:()=>fledge(save.nest),setTime:h=>{S.time=h;},setWeather:k=>{if(WX[k]){S.wxKey=k;S.wxHold=S.T+600;}},spawn:id=>spawnBird(BYID[id],0),hawk:spawnHawk,refill,nw:{ringDay,openAdv,advDo,advState,advWaiting,camOvernight,openCam,ybRoll,yb,shore:()=>S.shore,mudGeo,updShore,xmasPlace,parcelTap,camXY,advRect,MAG,save:()=>save,village:()=>village,shoreMag,shoreMagEnd,updMigSky,nwUpdate,updSleigh,openLog,nwSeasonOn,checkUpdate,errAdd,drawPortrait,drawSketch,drawAdvIcon,camScene}};
 })();
 </script>
 </body>
