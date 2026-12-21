@@ -1,2 +1,49 @@
-# Hedgerow-EWT
-Hedgerow EWT
+# Hedgerow: Essex Wildlife Trust edition
+
+A calm garden wildlife game for iPhone, Android and the web, made for Essex Wildlife Trust. The garden sits on the cliffs above Old Leigh, looking out over the Thames Estuary.
+
+**Demo:** https://peppa-cmd.github.io/Hedgerow-EWT/
+
+This is a private demo for the Trust. The page asks search engines not to list it (`<meta name="robots" content="noindex,nofollow">` in `index.html`). Remove that line when the game goes public.
+
+## How it differs from the family version
+
+- **One garden on each device.** There's no village map, no family village, no shared gardens, gifts or family album, and no village robin or garden show.
+- **No fairy.** The fairy, her nights, the fairy door and her notes are gone. The gnome and Mrs Gnome stay.
+- **Bird flight replaces Fairy flight.** You fly a robin through your own garden at dawn. Each time your best passes another ten, another bird unlocks: blue tit (10), blackbird (20), goldfinch (30), wren (40), great tit (50), chaffinch (60), bullfinch (70) and long-tailed tit (80). Choose your bird in the row under the game.
+- **Nothing is sent anywhere.** The keeper's tools and the problem reports that went to GitHub have been removed. Problems are only written to the browser console.
+- **Saves are kept apart.** This edition stores everything under `hedgerow-ewt.` in the browser, so it never mixes with the family version on the same website.
+
+## What's new
+
+- **Title screen**, with the Trust's logo. On the first visit you name your garden and pick Grow a garden or Free play. After that it's one tap back in.
+- **About page**, from the title screen or the menu. It has three tabs: the Trust (with links to Two Tree Island, Belfairs, membership and donations), tips to try in your own garden, and the game (copyright, credits and privacy).
+- **Sharing.** Photos from the camera, trail camera pictures, certificates, the Christmas card and Bird flight results can be shared to social media through the phone's share sheet. On a computer they're saved as files instead. Every shared picture carries the Trust's logo, small, in a corner.
+- **A check for grown-ups.** A simple sum must be answered before a picture is shared or a link leaves the game. Once answered, it isn't asked again for ten minutes.
+- **Hedgehogs on Bonfire Night.** The Bonfire Night message now asks players to check bonfires for hedgehogs.
+- **Install it like an app.** `manifest.webmanifest` lets Android phones install the game as an app. On iPhone, use Share, then Add to Home Screen.
+- **Link preview.** `share.png` is the picture that shows when the link is posted on social media.
+
+## The logo
+
+`ewt-logo.png` is a plain stand-in that just spells out the Trust's name. To use the Trust's own logo, replace that file with their artwork (a wide PNG with a clear background works best). The title screen, menu, About page and every shared picture all use this one file.
+
+`share.png` also shows the logo. Make it again once the real logo is in place.
+
+## Player numbers
+
+The game can count each time it's opened: one anonymous count, with no cookies and nothing stored on the device. It's switched off. To switch it on, set `COUNTER` (next to `BUILD` in `index.html`) to the count address of a privacy-friendly counter, such as GoatCounter's. When `COUNTER` is set, the privacy note on the About page adds a line saying that visits are counted.
+
+## Privacy, in short
+
+There are no accounts, adverts or chat. Gardens are saved only on the device. On Live pace, the game asks Open-Meteo for the current weather in Leigh-on-Sea; nothing about the player goes with that request. Shared pictures go only where the player sends them.
+
+## Releasing
+
+Change `BUILD` in `index.html` with every release (the date and time is fine). Phones compare it with the copy on the website to decide whether to update. A release that keeps the old `BUILD` never reaches phones that already have the game open.
+
+## Copyright
+
+Hedgerow © 2026 Zuton Innovation. All rights reserved. Made for Essex Wildlife Trust. The Essex Wildlife Trust name and logo belong to the Trust.
+
+The journal's handwriting is [Caveat](https://github.com/googlefonts/caveat) by Impallari Type, embedded under the SIL Open Font License (see `LICENSE-Caveat-OFL.txt`). Live weather data comes from [Open-Meteo.com](https://open-meteo.com/) under the Creative Commons Attribution 4.0 licence.
