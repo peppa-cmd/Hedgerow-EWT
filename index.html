@@ -237,7 +237,6 @@ svg{display:block}
 .ov-card .sub.note{font-style:italic;color:var(--pen)}
 .ov-card .sub.lettxt{text-align:left;white-space:pre-line;font-style:normal;font-size:22px;line-height:1.3;padding:4px 6px}
 .actcv{width:100%;border-radius:14px;touch-action:none;display:block;box-shadow:inset 0 0 0 1px rgba(39,48,74,.2)}
-#flyCv{background:#1b2540;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .chips button{height:34px;padding:0 14px;border-radius:17px;border:1.5px solid rgba(39,48,74,.32);font:700 18px/1 var(--hand);color:var(--pen);background:transparent}
 .chips button[aria-pressed=true]{background:var(--pen);color:#f3ecd8;border-color:var(--pen)}
@@ -436,9 +435,6 @@ input{-webkit-user-select:text;user-select:text}
 .gate input:focus{border-color:var(--pen)}
 .gate #gateQ{font-size:26px;color:var(--pen)}
 .gate #gateErr{color:var(--rpen)}
-.fbirds,#flyS .ov-card>*{flex-shrink:0}
-#flySub{min-height:2.5em;display:flex;align-items:center;justify-content:center}
-@media (max-width:370px){#flySub{min-height:3.75em}}
 .fbirds{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:2px 2px 4px;scrollbar-width:none}
 .fbirds::-webkit-scrollbar{display:none}
 .fbird{flex:none;width:66px;display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 2px 5px;border-radius:12px;border:1.5px solid rgba(39,48,74,.18);background:rgba(255,255,255,.35);color:var(--pen)}
@@ -447,11 +443,28 @@ input{-webkit-user-select:text;user-select:text}
 .fbird[aria-pressed=true]{border-color:var(--pen);background:rgba(255,255,255,.8)}
 .fbird.locked{opacity:.75}
 .fbird.locked span{color:var(--pencil);font-weight:400}
-@media (max-height:520px){
-  #flyS .ov-card{max-width:min(760px,100%);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 10px;padding:10px 12px}
-  #flyS .ov-card h2{display:none}#flyS #flySub,#flyS #flyCv{grid-column:1/-1}#flyS #flySub{font-size:16px;min-height:0}
-  #flyS .ov-btns{flex-wrap:nowrap;gap:6px}#flyS .ov-btns .btn{height:40px;padding:0 14px;font-size:18px}
-  .fbird{width:54px}.fbird canvas{width:34px;height:34px}.fbird span{font-size:12px}}
+#flyS{padding:0;background:#1b2540;overscroll-behavior:none}
+#flyS .ov-card{position:absolute;inset:0;width:auto;max-width:none;max-height:none;display:block;padding:0;border-radius:0;box-shadow:none;background:#1b2540;overflow:hidden}
+#flyS .ov-card h2{display:none}
+#flyCv{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:0;box-shadow:none;background:#1b2540;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.flyDock{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:34px calc(env(safe-area-inset-right,0px) + 14px) calc(var(--safe-b) + 14px) calc(env(safe-area-inset-left,0px) + 14px);background:linear-gradient(180deg,rgba(10,14,26,0),rgba(10,14,26,.5) 34px,rgba(10,14,26,.72));pointer-events:none;transition:opacity .25s,visibility .25s}
+.flyDock>*{pointer-events:auto}
+#flyS #flySub{pointer-events:none;margin:0;max-width:560px;color:#fbf6e8;text-shadow:0 1px 3px rgba(0,0,0,.55);font-size:19px;line-height:1.25}
+#flyS.playing .flyDock{opacity:0;visibility:hidden}
+#flyS .flyDock .btn{background:rgba(20,26,46,.5);color:#f3ecd8;border-color:rgba(243,236,216,.6)}
+#flyS .flyDock .btn.gold2{background:#f3ecd8;color:var(--pen);border-color:#f3ecd8}
+.flyX{position:absolute;z-index:3;top:calc(var(--safe-t) + 10px);right:calc(env(safe-area-inset-right,0px) + 10px);width:44px;height:44px;border-radius:22px;background:rgba(243,236,216,.92);box-shadow:0 2px 8px rgba(0,0,0,.35);display:grid;place-items:center;touch-action:manipulation}
+.flyX svg{width:16px;height:16px;stroke:var(--pen);stroke-width:2.4;fill:none;stroke-linecap:round}
+.flyP{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,14,26,.5)}
+.flyP[hidden]{display:none}
+.flyPc{width:100%;max-width:340px;text-align:center;background-color:var(--paper);background-image:var(--tex),linear-gradient(180deg,#f0eadb,#e5ddc4);color:var(--pen);border-radius:18px;padding:20px 18px 18px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.flyPc h3{font:700 32px/1.1 var(--hand);margin:0 0 6px}
+.flyPc p{font:400 19px/1.25 var(--hand);margin:0 0 14px;color:var(--pencil)}
+@media (max-height:520px){.flyDock{padding-top:22px;gap:4px}#flyS #flySub{font-size:16px}#flyS .flyDock .btn{height:40px;padding:0 14px;font-size:18px}}
+.flyDock .fbirds{max-width:100%}
+#flyS .flyDock .fbird{background:rgba(243,236,216,.88);border-color:rgba(243,236,216,.4)}
+#flyS .flyDock .fbird[aria-pressed=true]{background:#f3ecd8;border-color:#f3ecd8;box-shadow:0 0 0 2px var(--pen) inset}
+@media (max-height:520px){.fbird{width:54px}.fbird canvas{width:34px;height:34px}.fbird span{font-size:12px}}
 </style>
 </head>
 <body class="pre">
@@ -504,7 +517,7 @@ input{-webkit-user-select:text;user-select:text}
 <div id="advS" class="overlay" hidden role="dialog" aria-label="Advent calendar"><div class="ov-card show act adv"><h2>Advent calendar</h2><p class="sub small" id="advName"></p><p class="sub" id="advSub"></p><div class="advgrid" id="advGrid"></div><div class="advopen" id="advOpen" hidden><canvas id="advCv" width="240" height="240"></canvas><div><b id="advT"></b><p id="advTx"></p></div></div><div class="ov-btns"><button class="btn" id="advClose">Close the calendar</button></div></div></div>
 <div id="camS" class="overlay" hidden role="dialog" aria-label="Trail camera"><div class="ov-card show act wide"><h2>Trail camera</h2><p class="sub" id="camSub"></p><div id="camList" class="camlist"></div><div class="ov-btns"><button class="btn" id="camClose">Done</button></div></div></div>
 <div id="xmasS" class="overlay" hidden role="dialog" aria-label="A present from the gnome"><div class="ov-card"><canvas id="xmasCv" width="900" height="1200" aria-label="A Christmas card from the gnome"></canvas><p class="xmaswhat" id="xmasWhat"></p><div class="ov-btns"><button class="btn gold" id="xmasSave">Share picture</button><button class="btn" id="xmasClose">Lovely</button></div></div></div>
-<div id="flyS" class="overlay" hidden role="dialog" aria-label="Bird flight"><div class="ov-card show act"><h2>Bird flight</h2><p class="sub" id="flySub"></p><canvas id="flyCv" class="actcv" aria-label="A garden bird flying through your garden at dawn. Tap to make it fly up."></canvas><div class="fbirds" id="flyBirds" role="group" aria-label="Choose a bird"></div><div class="ov-btns"><button class="btn gold2" id="flyGo" hidden>Fly again</button><button class="btn" id="flyShare" hidden>Share</button><button class="btn" id="flyDone">Back to the garden</button></div></div></div>
+<div id="flyS" class="overlay" hidden role="dialog" aria-label="Bird flight"><div class="ov-card show act"><h2>Bird flight</h2><canvas id="flyCv" class="actcv" aria-label="A garden bird flying through your garden at dawn. Tap to make it fly up."></canvas><div class="flyDock"><p class="sub" id="flySub"></p><div class="fbirds" id="flyBirds" role="group" aria-label="Choose a bird"></div><div class="ov-btns"><button class="btn gold2" id="flyGo" hidden>Fly again</button><button class="btn" id="flyShare" hidden>Share</button><button class="btn" id="flyDone">Back to the garden</button></div></div><button class="flyX" id="flyX" aria-label="Back to the garden"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3 3 13"/></svg></button><div class="flyP" id="flyP" hidden><div class="flyPc" role="alertdialog" aria-labelledby="flyPh" aria-describedby="flyPt"><h3 id="flyPh">Paused</h3><p id="flyPt">It’ll wait in the air until you tap again.</p><div class="ov-btns"><button class="btn gold2" id="flyOn">Keep flying</button><button class="btn" id="flyOff">Back to the garden</button></div></div></div></div></div>
 <div id="lookS" class="overlay" hidden role="dialog" aria-label="Through the telescope"><div class="ov-card show act"><h2 id="lookTitle"></h2><canvas id="lookCv" class="actcv" width="640" height="440"></canvas><p class="sub" id="lookText"></p><p class="sub small" id="lookNote"></p><div class="ov-btns"><button class="btn gold2" id="lookOk">Lovely</button></div></div></div>
 <div id="letS" class="overlay" hidden role="dialog" aria-label="A letter"><div class="ov-card show act letter"><h2 id="letTitle"></h2><p class="sub note lettxt" id="letText"></p><p class="sub small" id="letFrom"></p><div class="ov-btns"><button class="btn gold2" id="letOk">Lovely</button></div></div></div>
 <div id="certS" class="overlay" hidden role="dialog" aria-label="Certificate"><div class="ov-card"><canvas id="certCv" width="900" height="1200" aria-label="Certificate"></canvas><div class="ov-btns"><button class="btn gold" id="certSave">Share picture</button><button class="btn" id="certClose">Close</button></div></div></div>
@@ -5509,16 +5522,20 @@ function glowTap(x,y){for(const g of glowSpots())if(Math.hypot(x-g.x,y-g.y)<11*S
 /* ---------- the birdbath's ice, by the clock like the pond's: after a thaw it can't freeze solid for ten hours, and a skin creeps over it in a frost */
 function bathIceF(){const t=+save.bathT;return t?clamp((Date.now()-t)/ICE_SHUT,0,1):1;}
 function bathSkin(){if(SEASON!=='winter'||!save.bathT||!(S.frost>.5||S.snow>.5))return 0;const f=bathIceF();return f>=1?0:f;}
-/* ---------- the real weather in Leigh-on-Sea, on Live pace (open-meteo.com: free, no key). If it can't be reached the weather is made up as before, and the Problems tab hears about it */
-const LWX={at:0,busy:0,key:null,desc:'',temp:null,wind:0,err:null,ok:0,told:0,manual:0};
+/* ---------- the real weather in Leigh-on-Sea, on Live pace (open-meteo.com: free, no key). If it can't be reached the weather is made up as before, and the Problems tab hears about it only if it lasts */
+const LWX={at:0,busy:0,key:null,desc:'',temp:null,wind:0,err:null,ok:0,told:0,manual:0,fail0:0,fails:0};
 const WMO={0:'Clear sky',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Freezing fog',51:'Light drizzle',53:'Drizzle',55:'Heavy drizzle',56:'Freezing drizzle',57:'Freezing drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow grains',80:'Light showers',81:'Showers',82:'Heavy showers',85:'Snow showers',86:'Heavy snow showers',95:'Thunderstorm',96:'Thunderstorm with hail',99:'Thunderstorm with hail'};
 function wmoKey(code,cloud,wind){if(code>=95)return'storm';if((code>=71&&code<=77)||code===85||code===86)return'snow';if(code>=80&&code<=82)return'showers';if(code>=61&&code<=67)return'rain';if(code>=51&&code<=57)return cloud<85?'showers':'rain';if(code===45||code===48)return'mist';
   const base=code<=1||(code===2&&cloud<50)?'clear':'cloudy';return wind>=22?'windy':base;}
 async function liveWxFetch(force){if(LWX.busy||document.hidden)return;if(!force&&(!SPEEDS[S.speed].live||Date.now()-LWX.at<(LWX.err?5:30)*6e4))return;LWX.busy=1;
   try{const r=await tfetch('https://api.open-meteo.com/v1/forecast?latitude=51.545&longitude=0.65&current=weather_code,cloud_cover,wind_speed_10m,temperature_2m&wind_speed_unit=mph&timezone=Europe%2FLondon',{cache:'no-store'},15000);
     if(!r.ok)throw new Error('the weather service said '+r.status);let j=null;try{j=await r.json();}catch(e){}const cu=j&&j.current;if(!cu||typeof cu.weather_code!=='number')throw new Error('the weather service sent something unexpected');
-    LWX.key=wmoKey(cu.weather_code,+cu.cloud_cover||0,+cu.wind_speed_10m||0);LWX.desc=WMO[cu.weather_code]||'Weather';LWX.temp=Math.round(+cu.temperature_2m||0);LWX.wind=Math.round(+cu.wind_speed_10m||0);LWX.err=null;LWX.ok=Date.now();liveWxApply();}
-  catch(e){LWX.err=String(e&&e.message||e||'no connection').slice(0,120);if(!LWX.told){LWX.told=1;errAdd('Live weather couldn’t be fetched: '+LWX.err,'weather');}}
+    LWX.key=wmoKey(cu.weather_code,+cu.cloud_cover||0,+cu.wind_speed_10m||0);LWX.desc=WMO[cu.weather_code]||'Weather';LWX.temp=Math.round(+cu.temperature_2m||0);LWX.wind=Math.round(+cu.wind_speed_10m||0);LWX.err=null;LWX.fail0=0;LWX.fails=0;LWX.ok=Date.now();liveWxApply();}
+  // the service down for a while, a slow answer or no signal isn't something to fix, so it's only reported if it's still happening after two hours
+  // of trying. An answer the game couldn't use (the service has changed, or the question was wrong) is reported at once
+  catch(e){const m=String(e&&e.message||e||'no connection').slice(0,120),passing=/said (5\d\d|408|429)|abort|network|fetch|load failed|timed? ?out|connection/i.test(m);
+    LWX.err=m;if(!LWX.fail0)LWX.fail0=Date.now();LWX.fails=(LWX.fails|0)+1;
+    if(!LWX.told&&navigator.onLine!==false&&(!passing||(LWX.fails>=4&&Date.now()-LWX.fail0>72e5))){LWX.told=1;errAdd('Live weather couldn’t be fetched'+(passing?' for over two hours':'')+': '+m,'weather');}}
   finally{LWX.at=Date.now();LWX.busy=0;}}
 function liveWxApply(){if(!SPEEDS[S.speed].live||!LWX.key||LWX.err)return;if(SEASON!==realSeason()||S.T<(LWX.manual||0))return;let k=LWX.key;if(k==='snow'&&!SN.snowOK)k='rain';if(!WX[k])return;
   if(S.wxKey!==k){S.wxKey=k;updateHud();}S.wxHold=S.T+120;S.nextWx=Math.max(S.nextWx,120);}
@@ -6174,7 +6191,7 @@ $('sowOk').onclick=()=>{sowClose();certSoon(900);};$('sowCancel').onclick=()=>{s
 function errAdd(m,w){try{m=String(m||'');if(!m||/ResizeObserver|^Script error/i.test(m))return;console.warn('[Hedgerow]',m,w||'');}catch(e){}}
 window.__hedgeErr=errAdd;for(const a of window.__hedgeEarly||[])errAdd(...a);window.__hedgeEarly=[];
 /* new versions: look when the app is opened, every half hour, and at midnight; reload when nothing is in the middle of happening */
-const BUILD='2026-12-22.1300';
+const BUILD='2026-12-22.2140';
 // the address of a privacy-friendly visit counter, when the Trust has one (see countOpen). Empty: nothing is counted or sent
 const COUNTER='';
 const UPD={last:0,busy:0,ready:null};
@@ -8423,7 +8440,7 @@ function badgerVoice(b,dt){if(!started)return;const pan=panOf(b.x),vol=inView(b.
 function p26Update(dt){
   if(started&&!save.flyTold&&!document.hidden){S.flyTT=(S.flyTT||0)+dt;if(S.flyTT>7){save.flyTold=1;persist();toast('Something new','Bird flight! Choose it in the menu, then tap to help a robin fly through your garden');}}}
 // for testing in a desktop browser: render a call offline and measure it
-function p26Test(){return{where:id=>{const q=decoXY(id);return q&&{x:q.x-cam,y:q.y};},openDeco,AU,F26,FLY,fungi:()=>fungiToday(),fungusXY,forceFungi:ids=>{fungiToday();S.fg=ids.map((id,i)=>({id,u:.12+i*.22,v:fixV(.12+i*.22,.86),seed:i+1}));},fly:{tap:flyTap,frame:flyFrame,col:flyCol},place:(id,u,v)=>{decoS()[id]={u,v};},spawn:{owl:()=>{S.owlCool=0;S.owl=null;for(let i=0;i<600&&!S.owl;i++)updOwl(.5);for(let i=0;i<20;i++)updOwl(.2);return S.owl&&S.owl.state;},hog:()=>{S.hogCool=0;S.hog=null;for(let i=0;i<600&&!S.hog;i++)updHog(.5);if(S.hog){S.hog.x=cam+W*.3;S.hog.life=200;}return !!S.hog;},badger:()=>{S.badgerCool=0;S.badger=null;for(let i=0;i<900&&!S.badger;i++)updBadger(.5);return !!S.badger;},fox:()=>{S.foxCool=0;S.fox=null;for(let i=0;i<900&&!S.fox;i++)updFox(.5);return !!S.fox;}},render:async(id,sec)=>{const sr=22050,oc=new OfflineAudioContext(1,Math.round(sr*(sec||6)),sr),g=oc.createGain();g.connect(oc.destination);
+function p26Test(){return{where:id=>{const q=decoXY(id);return q&&{x:q.x-cam,y:q.y};},openDeco,AU,F26,FLY,fungi:()=>fungiToday(),fungusXY,forceFungi:ids=>{fungiToday();S.fg=ids.map((id,i)=>({id,u:.12+i*.22,v:fixV(.12+i*.22,.86),seed:i+1}));},fly:{tap:flyTap,frame:flyFrame,col:flyCol,bottom:flyBottom,top:flyTop},place:(id,u,v)=>{decoS()[id]={u,v};},spawn:{owl:()=>{S.owlCool=0;S.owl=null;for(let i=0;i<600&&!S.owl;i++)updOwl(.5);for(let i=0;i<20;i++)updOwl(.2);return S.owl&&S.owl.state;},hog:()=>{S.hogCool=0;S.hog=null;for(let i=0;i<600&&!S.hog;i++)updHog(.5);if(S.hog){S.hog.x=cam+W*.3;S.hog.life=200;}return !!S.hog;},badger:()=>{S.badgerCool=0;S.badger=null;for(let i=0;i<900&&!S.badger;i++)updBadger(.5);return !!S.badger;},fox:()=>{S.foxCool=0;S.fox=null;for(let i=0;i<900&&!S.fox;i++)updFox(.5);return !!S.fox;}},render:async(id,sec)=>{const sr=22050,oc=new OfflineAudioContext(1,Math.round(sr*(sec||6)),sr),g=oc.createGain();g.connect(oc.destination);
   const len=sr*4,nb=oc.createBuffer(1,len,sr),d=nb.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
   const sh={ac:oc,noise:nb,bus:g,solo:g,farBus:g,live:()=>true,note:AU.note,vox:AU.vox,nz:AU.nz};const dur=AU.song.call(sh,id,0,1);
   const buf=await oc.startRendering(),x=buf.getChannelData(0);let pk=0,ss=0,n=0,win=Math.round(sr*.05),best=0;
@@ -8560,7 +8577,7 @@ function p26Icon(c,id,k){if(id==='toadring'){drawToadRing(c,30*k,40*k,1.05*k);re
    flowers from your bed stand up from the lawn, with toadstools, hedge posts, ivy and lanterns in between. Touch anything, or the grass,
    and down you go. Birds from your journal perch on things and flit off as you come. An acorn now and then in a gap (up to 25 a day in
    Grow a garden), and the sun comes up if you fly far enough. You start as a robin, and every ten on your best brings another bird to fly */
-const FLY={on:false,raf:0,lid:0,acc:0,faults:0,rq:0,pf:{n:0,t:0,cool:0},acPend:0,board:[],hs:null,gs:{},cv:null,c:null,mcv:null,mk:'',r:1,w:0,h:0,u:1,gy:0,fx0:0,st:'ready',y:0,vy:0,rot:0,flapT:0,cols:[],scroll:0,score:0,t:0,st0:0,acorns:0,best0:0,newBest:false,fx:[],kit:null,dawn:0,last:0,from:'',stars:[],glows:[],birds:[],bird:'robin',looks:{},got:[]};
+const FLY={on:false,top:0,hold:false,fs:0,raf:0,lid:0,acc:0,faults:0,rq:0,pf:{n:0,t:0,cool:0},acPend:0,board:[],hs:null,gs:{},cv:null,c:null,mcv:null,mk:'',r:1,w:0,h:0,u:1,gy:0,fx0:0,st:'ready',y:0,vy:0,rot:0,flapT:0,cols:[],scroll:0,score:0,t:0,st0:0,acorns:0,best0:0,newBest:false,fx:[],kit:null,dawn:0,last:0,from:'',stars:[],glows:[],birds:[],bird:'robin',looks:{},got:[]};
 const FLY_DAY=25,FCOL=[['#f45a48','#d22e26','#8a1a16',1],['#f45a48','#d22e26','#8a1a16',1],['#f5a04a','#dd7424','#8a4214',1],['#b998e0','#8a62c0','#4a2a78',0],['#e2c08a','#b88a4e','#6a4a26',0],['#f6f1e6','#ddd3bf','#9a8f7a',0]];
 // what each decoration takes up, in its own units: half its width and its height
 const FBOX={hotel:[17,58],hive:[17,48],scope:[15,46],toadhouse:[19,50],staddle:[19,40],mushlights:[17,24],mushlog:[27,22],logs:[25,38],wild:[30,32],toadring:[30,16],xtree:[18,66],pumpkins:[24,22],bucket:[20,22],deckchair:[30,58],pinwheel:[10,48],scarecrow:[20,64]};
@@ -8581,17 +8598,32 @@ function flyPicker(){const box=$('flyBirds');if(!box)return;const h=flyS();box.i
     const t=document.createElement('span');t.textContent=open?flyName(id):`At ${need}`;b.append(cv,t);
     b.setAttribute('aria-label',open?`Fly as the ${flyLow(id)}`:`${flyName(id)}: reach ${need} to fly as this bird`);
     b.onclick=()=>{if(!open){toast('Bird flight',`Fly past ${need} things and you can fly as the ${flyLow(id)}`);return;}if(FLY.st==='fly'||FLY.st==='fall')return;h.bird=id;persist();flyPicker();flyStart(false);};box.appendChild(b);}}
-function flySize(){const cv=$('flyCv'),ov=$('flyS'),card=cv.parentElement,w=Math.max(240,Math.round(cv.clientWidth||320));
-  // room for the picture: the screen, less everything else on the card (and the row of buttons that appears when a flight ends)
-  const cs=getComputedStyle(ov),avail=(ov.clientHeight||innerHeight||700)-parseFloat(cs.paddingTop||0)-parseFloat(cs.paddingBottom||0);
-  const resv=$('flyGo').hidden?(innerHeight<520?0:56):0,hmin=Math.round(Math.min(innerHeight<620?150:200,w*.8)),others=card.scrollHeight-cv.offsetHeight+resv,room=Math.floor(avail-others-6);
-  let h=Math.round(Math.max(hmin,Math.min(w*1.2,room)));cv.style.height=h+'px';
-  // and check: if the card still runs over, take the difference off the picture
-  const over=card.scrollHeight+resv-avail;if(over>0){h=Math.max(hmin,h-Math.ceil(over)-2);cv.style.height=h+'px';}
-  Object.assign(FLY,{ih:innerHeight,cv,c:cv.getContext('2d'),w,h,u:h/430,gy:h-38*(h/430),fx0:Math.min(w*.28,h*.5)});flyRes(FLY.rq||flyRmax());}
-// how sharp the picture is: as sharp as the screen allows (up to 2x). A phone that can't keep up gets a softer picture a step at a time,
+// the flight fills the screen. Play starts below the phone's clock and camera, where the cross sits. Things are sized to the width on a phone held
+// upright, so the bird sees as far ahead as it always has, and to the height when it's on its side
+function flySize(){const cv=$('flyCv'),ov=$('flyS'),w=Math.max(240,Math.round(ov.clientWidth||innerWidth||320)),h=Math.max(240,Math.round(ov.clientHeight||innerHeight||600));
+  const top=clamp((($('flyX').offsetTop)||10)-10,0,h*.2),u=Math.min((h-top)/430,w/340);cv.style.width=w+'px';cv.style.height=h+'px';
+  Object.assign(FLY,{ih:innerHeight,cv,c:cv.getContext('2d'),w,h,u,top,gy:h-38*u,fx0:Math.min(w*.28,h*.5)});flyRes(FLY.rq||flyRmax());}
+// the words and buttons at the foot of the screen go while she's in the air; the cross stays, and pauses
+function flyMode(){const F=FLY;$('flyS').classList.toggle('playing',F.st==='fly'||F.st==='fall');$('flyX').setAttribute('aria-label',F.st==='fly'?'Pause':'Back to the garden');}
+// where the browser allows it (Android phones, computers), its own bars go too. An iPhone keeps Safari's; added to the Home Screen there are none
+function flyFull(on){const d=document,el=d.documentElement;try{if(on){if(d.fullscreenElement||!d.fullscreenEnabled||!el.requestFullscreen)return;if(navigator.standalone||matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches)return;
+    FLY.fs=1;const p=el.requestFullscreen({navigationUI:'hide'});if(p&&p.catch)p.catch(()=>{FLY.fs=0;});}
+  else if(FLY.fs){FLY.fs=0;if(d.fullscreenElement&&d.exitFullscreen){const p=d.exitFullscreen();if(p&&p.catch)p.catch(()=>{});}}}catch(e){FLY.fs=0;}}
+// the screen changed shape (the phone turned, or full screen came or went): a flight in the air ends there and counts, and the picture is made again
+// to fit, with the result card still up if there was one. A small change in the air (a toolbar) waits until it's landed
+function flyRefit(){const F=FLY,ov=$('flyS');if(!F.on||ov.hidden)return;const w=ov.clientWidth,h=ov.clientHeight;if(Math.abs(w-F.w)<2&&Math.abs(h-F.h)<2)return;
+  if(F.st==='fly'&&!F.hold&&Math.abs(w-F.w)<2&&Math.abs(h-F.h)<60)return;
+  if(F.st==='fly'||F.st==='fall'){try{flyOver();}catch(e){}}
+  const sub=$('flySub').textContent,k=F.st==='over'?{score:F.score,newBest:F.newBest,acorns:F.acorns,hs:F.hs,got:F.got,best0:F.best0}:null;
+  flySize();flyStart(false);$('flySub').textContent=sub;
+  if(k){Object.assign(F,k);F.st='over';F.st0=F.t-1;F.y=F.gy-5*F.u;F.rot=Math.PI*.45;$('flyGo').hidden=false;$('flyShare').hidden=false;flyMode();}}
+function flyRefitSoon(){const ov=$('flyS');if(Math.abs(ov.clientWidth-FLY.w)>=2||Math.abs(ov.clientHeight-FLY.h)>=2){clearTimeout(FLY.rsT);FLY.rsT=setTimeout(flyRefit,60);}}
+// held in the air after a pause: the same nudge as at the start
+function flyHoldDraw(c){if(!$('flyP').hidden)return;const F=FLY,u=F.u,w=F.w,p=(performance.now()/625)%1,tx=F.fx0+44*u,ty=F.y+30*u;c.save();c.textAlign='center';c.font=`700 ${26*u}px ${HANDF}`;c.lineWidth=4*u;c.strokeStyle='rgba(15,20,40,0.55)';c.strokeText('Tap to carry on',w/2,F.h*.27);c.fillStyle='#fbf6e8';c.fillText('Tap to carry on',w/2,F.h*.27);
+  c.globalAlpha=.8*(1-p);c.strokeStyle='#fbf6e8';c.lineWidth=2*u;c.beginPath();c.arc(tx,ty,(5+p*12)*u,0,TAU);c.stroke();c.globalAlpha=.85;c.fillStyle='#fbf6e8';c.beginPath();c.arc(tx,ty,5*u,0,TAU);c.fill();c.restore();}
+// how sharp the picture is: as sharp as the screen allows (up to 2x, and no more than about 2.4 million dots for a big screen). A phone that can't keep up gets a softer picture a step at a time,
 // and starts there next time, a step sharper again in case it was only busy
-const flyRmax=()=>Math.min(2,window.devicePixelRatio||1);
+const flyRmax=()=>Math.min(2,window.devicePixelRatio||1,FLY.w&&FLY.h?Math.max(1,Math.sqrt(2.4e6/(FLY.w*FLY.h))):2);
 function flyR0(){let v=NaN;try{v=parseFloat(localStorage.getItem(SKEY+'flyR'));}catch(e){}const m=flyRmax();return v>0?Math.min(m,Math.max(1,v+.25)):m;}
 function flyRes(r){const F=FLY,cv=F.cv;r=Math.max(1,Math.min(flyRmax(),r));F.r=r;cv.width=Math.round(F.w*r);cv.height=Math.round(F.h*r);}
 function flyTune(real){const F=FLY,P=F.pf;if(F.st!=='fly'||!real){P.n=0;P.t=0;return;}P.n++;P.t+=real;if(P.n<90)return;
@@ -8696,24 +8728,28 @@ function flyTop(k,yt){const F=FLY,u=F.u;
         c.fillStyle='#c8302a';for(let i=0;i<9;i++){c.beginPath();c.arc((R()-.5)*30*u,yt-R()*18*u-3*u,1.5*u,0,TAU);c.fill();}if(S.snow>.2){c.fillStyle=`rgba(246,248,251,${S.snow})`;ell(c,0,yt-24*u,14*u,3*u,0);c.fill();}}
       else for(let i=0;i<34;i++){const x=(R()-.5)*42*u,y=yt-R()*26*u-2*u;c.fillStyle=leaves[i%leaves.length];ell(c,x,y,4.4*u,2.6*u,R()*3);c.fill();}
       if(SEASON==='autumn'){c.fillStyle='#b07a34';for(const q of[[-8,-6],[5,-3],[12,-9]]){ell(c,q[0]*u,yt+q[1]*u,1.6*u,2*u,0);c.fill();}}},r:[R4(-6*u,0,6*u,yt-22*u),R4(-20*u,yt-26*u,20*u,yt-2*u)]};}
-function flyCol(prev){const F=FLY,u=F.u,sc=F.score,gap=Math.max(88,138-sc*1.4)*u,lo=50*u,hi=F.gy-42*u;let cy=rand(lo+gap/2,hi-gap/2);
+// on a tall screen the gaps stay in the lower part, so things on the ground are no taller than a garden's would be and the feeders hang on longer chains.
+// A toadstool or a pile of pots never stands that tall
+const FLY_SHORT=new Set(['toad','pots']);
+function flyCol(prev){const F=FLY,u=F.u,sc=F.score,gap=Math.max(88,138-sc*1.4)*u,lo=Math.max(F.top+50*u,F.gy-320*u-gap),hi=F.gy-42*u;let cy=rand(lo+gap/2,hi-gap/2);
   if(prev){const md=(100+Math.min(sc,30)*2.4)*u;cy=clamp(cy,prev.cy-md,prev.cy+md);}
-  const bk=flyPick(F.kit.B,prev&&prev.bk),tk=flyPick(F.kit.T,prev&&prev.tk),B=flyBottom(bk,cy+gap/2),T=flyTop(tk,cy-gap/2);
+  const bk=flyPick(F.gy-cy-gap/2>250*u?F.kit.B.filter(q=>!FLY_SHORT.has(q[0])):F.kit.B,prev&&prev.bk),tk=flyPick(F.kit.T,prev&&prev.tk),B=flyBottom(bk,cy+gap/2),T=flyTop(tk,cy-gap/2);
   const col={x:prev?prev.x+(176+rand(0,36))*u:F.w+70*u,cy,gap,bk,tk,B,T,passed:false,acorn:!!prev&&Math.random()<.28,got:false,bird:null};
   if(B.p&&Math.random()<.4){const id=pick(F.kit.birds);col.bird={id,dx:B.p[0],y:B.p[1],dir:Math.random()<.5?1:-1,off:0};}
   return col;}
-function openFly(from){if(!$('flyS').hidden)return;FLY.from=from||'';FLY.faults=0;FLY.rq=flyR0();$('flyS').hidden=false;$('flyGo').hidden=true;$('flyShare').hidden=true;$('flySub').textContent=flyHow(flyS());flyPicker();flySize();flyStart(true);
+function openFly(from){if(!$('flyS').hidden)return;FLY.from=from||'';FLY.faults=0;FLY.rq=flyR0();$('flyS').hidden=false;flyFull(true);$('flyGo').hidden=true;$('flyShare').hidden=true;$('flySub').textContent=flyHow(flyS());flyPicker();flySize();flyStart(true);
   if(!FLY.on)flyRun();AU.init();AU.unlock();}
-function flyClose(){if(FLY.st==='fly'||FLY.st==='fall'){try{flyOver();}catch(e){}}FLY.on=false;cancelAnimationFrame(FLY.raf);flyPay();$('flyS').hidden=true;persist();certSoon(600);}
+function flyClose(){if(FLY.st==='fly'||FLY.st==='fall'){try{flyOver();}catch(e){}}FLY.on=false;FLY.hold=false;cancelAnimationFrame(FLY.raf);clearTimeout(FLY.rsT);flyPay();$('flyP').hidden=true;$('flyS').classList.remove('playing');$('flyS').hidden=true;flyFull(false);persist();certSoon(600);}
 function flyStart(first){flyPay();const h=flyS();
   Object.assign(FLY,{st:'ready',score:0,t:0,st0:0,acorns:0,newBest:false,best0:h.best,dawn:0,vy:0,rot:0,flapT:0,fx:[],scroll:0,kit:flyKit(),bird:h.bird,got:[],file:null});FLY.y=FLY.h*.42;
   FLY.cols=[flyCol(null)];while(FLY.cols.length<4)FLY.cols.push(flyCol(FLY.cols[FLY.cols.length-1]));
   if(!FLY.stars.length)for(let i=0;i<40;i++)FLY.stars.push({x:Math.random(),y:Math.random()*.4,s:.4+Math.random()*1.1,ph:Math.random()*TAU});
-  $('flyGo').hidden=true;$('flyShare').hidden=true;$('flySub').textContent=flyHow(h);}
+  FLY.hold=false;$('flyP').hidden=true;$('flyGo').hidden=true;$('flyShare').hidden=true;$('flySub').textContent=flyHow(h);flyMode();}
 const flyHow=h=>h.best?`Your best is ${h.best}. Tap to fly. Don’t touch anything!`:`Tap to make your ${flyLow(h.bird)} fly up. Fly through the gaps in the garden without touching anything.`;
 function flyBell(n,v){if(!AU.live())return;const F=[784,880,1047,1175,1319,1568,1760,2093,2349,2637,3136,3520],f=F[((n%F.length)+F.length)%F.length],t=AU.ac.currentTime+.01;AU.note(t,f,f*.998,1,v||.04,0,{type:'sine',dest:AU.out});AU.note(t,f*2,f*2,.4,(v||.04)*.3,0,{type:'sine',dest:AU.out});}
 function flyTap(){const F=FLY,u=F.u;if(F.st==='over'){if(F.t-F.st0>.9)flyStart(false);return;}if(F.st==='fall')return;
-  if(F.st==='ready'){F.st='fly';F.st0=F.t;$('flySub').textContent='Tap, tap, tap to keep flying.';}
+  if(F.hold){if(!$('flyP').hidden)return;F.hold=false;}
+  if(F.st==='ready'){F.st='fly';F.st0=F.t;$('flySub').textContent='Tap, tap, tap to keep flying.';flyMode();}
   F.vy=-330*u;F.flapT=.35;AU.burst(.06,900,.8,.03,0);}
 // one loop at a time: the physics run in fixed steps of 1/120s whatever the screen's frame rate, then one picture is drawn.
 // Back from a pause she carries on where she was; a frame that took too long is caught up, up to a tenth of a second
@@ -8721,6 +8757,7 @@ const FSTEP=1/120;
 function flyRun(){cancelAnimationFrame(FLY.raf);FLY.on=true;FLY.last=0;FLY.acc=0;const id=++FLY.lid;
   const go=()=>{if(!FLY.on||FLY.lid!==id)return;FLY.raf=requestAnimationFrame(go);flyTick();};FLY.raf=requestAnimationFrame(go);}
 function flyTick(){const F=FLY,now=performance.now();let real=F.last?(now-F.last)/1000:0;F.last=now;if(!(real>=0)||real>.25)real=0;
+  if(F.hold){F.acc=0;F.pf.n=0;F.pf.t=0;if(!$('flyP').hidden){if(F.heldDrawn)return;F.heldDrawn=1;}else F.heldDrawn=0;try{flyDraw();}catch(e){flyFault(e);}return;}
   F.acc=Math.min(F.acc+real,.1);
   try{let n=0;while(F.acc>=FSTEP&&n<12){flyFrame(FSTEP);F.acc-=FSTEP;n++;}flyTune(real);flyDraw();}catch(e){flyFault(e);}}
 // something went wrong: it goes to the keeper's Problems list and a fresh flight starts, rather than the picture freezing. If it keeps happening, the flight closes
@@ -8732,7 +8769,7 @@ function flyFrame(dt){const F=FLY,u=F.u;F.t+=dt;F.flapT=Math.max(0,F.flapT-dt);
   F.dawn+=(clamp(F.score/40,0,1)-F.dawn)*Math.min(1,dt*.8);
   if(F.st==='ready'){F.y=F.h*.42+Math.sin(F.t*3)*6*u;F.rot=0;}
   else if(F.st==='fly'||F.st==='fall'){F.vy=Math.min(F.vy+1250*u*dt,470*u);F.y+=F.vy*dt;
-    if(F.st==='fly'){F.rot=lerp(F.rot,clamp(F.vy/(520*u),-.45,.8),Math.min(1,dt*9));if(F.y<22*u){F.y=22*u;F.vy=Math.max(F.vy,0);}
+    if(F.st==='fly'){F.rot=lerp(F.rot,clamp(F.vy/(520*u),-.45,.8),Math.min(1,dt*9));if(F.y<F.top+22*u){F.y=F.top+22*u;F.vy=Math.max(F.vy,0);}
       const sp=(118+Math.min(F.score,40)*1.1)*u*dt;F.scroll+=sp;for(const C of F.cols){C.x-=sp;
         if(!C.passed&&C.x+8*u<F.fx0){C.passed=true;const was=F.score;F.score++;flyBell(F.score,.035);if(C.tk==='chimes')chimeSound(0,.04,3);
           for(const m of[10,25,50,75,100])if(was<m&&F.score>=m){F.fx.push({k:'txt',s:m===50?'Good morning!':m===100?'A hundred!':`${m}!`,x:F.w/2,y:F.h*.3,vx:0,vy:-10*u,l:1.4,d:.5});for(let j=0;j<5;j++)setTimeout(()=>flyBell(4+j,.04),j*100);}
@@ -8752,7 +8789,7 @@ function flyOver(){const F=FLY,h=flyS();F.st='over';F.st0=F.t;h.games=(h.games|0
   if(save.mode==='garden'&&F.score>=10){const n=Math.min(Math.floor(F.score/10),FLY_DAY-h.day.n);if(n>0){h.day.n+=n;F.acorns+=n;earn(n);}}
   if(F.score>=5)jobHit('fly');flyPay();stOf();persist();if(F.newBest||F.got.length)for(let j=0;j<5;j++)setTimeout(()=>flyBell(5+j,.045),j*110);
   F.hs={best:h.best,dayN:h.day.n};$('flyGo').hidden=false;$('flyShare').hidden=false;flyPicker();
-  $('flySub').textContent=F.got.length?`You can fly as the ${flyLow(F.got[F.got.length-1])} now. Choose a bird below.`:F.newBest?'A new best!':'Tap Fly again, or the garden, to have another go.';}
+  $('flySub').textContent=F.got.length?`You can fly as the ${flyLow(F.got[F.got.length-1])} now. Choose a bird below.`:F.newBest?'A new best!':'Tap Fly again, or the garden, to have another go.';flyMode();flyRefitSoon();}
 // a light's soft glow, made once per colour. Colours are rounded and the store is emptied now and then, so it can't grow without end
 function flyGlow(col){const F=FLY;let s=F.gs[col];if(s)return s;const q=col.split(',').map(v=>Math.min(255,Math.round(+v/17)*17)).join(',');
   F.gq=F.gq||{};s=F.gq[q];if(!s){if(Object.keys(F.gq).length>40)F.gq={};s=document.createElement('canvas');s.width=s.height=64;const x=s.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);
@@ -8786,7 +8823,7 @@ function flyDraw(){const F=FLY,c=F.c,oc=c,w=F.w,h=F.h,u=F.u,T=F.t,dn=F.dawn,r=F.
   c.fillStyle=`rgba(255,214,140,${(.5*(1-dn)).toFixed(3)})`;for(let i=0;i<18;i++){const L=w+60*u,lx=((i*97*u-cam*.2)%L+L)%L-30*u;c.fillRect(lx,F.gy-(98+hash(i)*8)*u,1.6*u,1.6*u);}
   {const span=1400*u,cx=((900*u-cam*.12)%span+span)%span-100*u,cy=far(cx+cam*.12);c.fillStyle=rgb(mix([58,62,92],[120,134,150],dn));c.fillRect(cx-14*u,cy-26*u,9*u,28*u);c.fillRect(cx+6*u,cy-19*u,8*u,21*u);c.fillRect(cx-6*u,cy-9*u,13*u,11*u);}
   c.fillStyle=rgb(mix([70,76,110],[132,150,140],dn));c.beginPath();c.moveTo(0,h);for(let x=0;x<=w+8;x+=8)c.lineTo(x,far(x+cam*.12));c.lineTo(w,h);c.fill();
-  {const sx=w*.8,sy=lerp(F.gy-100*u,h*.13,dn),sr=15*u,g=c.createRadialGradient(sx,sy,sr*.6,sx,sy,sr*4.2);g.addColorStop(0,`rgba(255,236,180,${(.55-.2*dn).toFixed(3)})`);g.addColorStop(1,'rgba(255,236,180,0)');c.fillStyle=g;c.fillRect(sx-sr*4.2,sy-sr*4.2,sr*8.4,sr*8.4);
+  {const sx=w*.8,sy=lerp(F.gy-100*u,Math.max(h*.13,F.top+54+22*u),dn),sr=15*u,g=c.createRadialGradient(sx,sy,sr*.6,sx,sy,sr*4.2);g.addColorStop(0,`rgba(255,236,180,${(.55-.2*dn).toFixed(3)})`);g.addColorStop(1,'rgba(255,236,180,0)');c.fillStyle=g;c.fillRect(sx-sr*4.2,sy-sr*4.2,sr*8.4,sr*8.4);
     c.fillStyle=rgb(mix([255,168,96],[255,246,214],dn));c.beginPath();c.arc(sx,sy,sr,0,TAU);c.fill();}
   for(const s of F.stars){const a=(.25+.25*Math.sin(T*1.3+s.ph))*Math.max(0,1-dn*2.5);c.fillStyle=`rgba(255,255,240,${a.toFixed(3)})`;const sx=((s.x*w-F.scroll*.02)%w+w)%w;c.fillRect(sx,s.y*h,s.s*u,s.s*u);}
   const sky=c.createLinearGradient(0,0,0,F.gy);sky.addColorStop(0,rgb(mix([62,78,132],[104,158,214],dn)));sky.addColorStop(.6,rgb(mix([176,132,160],[164,204,234],dn)));sky.addColorStop(1,rgb(mix([250,180,128],[226,236,238],dn)));c.fillStyle=sky;c.fillRect(0,0,w,h);
@@ -8804,9 +8841,10 @@ function flyDraw(){const F=FLY,c=F.c,oc=c,w=F.w,h=F.h,u=F.u,T=F.t,dn=F.dawn,r=F.
     c.globalAlpha=Math.max(0,q.l);c.globalCompositeOperation='lighter';c.fillStyle=q.k==='star'?'rgba(255,240,190,0.9)':'rgba(255,236,170,0.6)';c.beginPath();c.arc(q.x,q.y,(q.k==='star'?1.6:1)*u,0,TAU);c.fill();c.globalCompositeOperation='source-over';}c.restore();
   flyBirdDraw(c,F.bird,F.fx0,F.y,u,F.st==='fall'||F.st==='over'?'tumble':F.flapT>0||F.st==='ready'?'flap':'glide',T,F.rot);
   // the score, or how to play
-  if(F.st!=='ready'){c.font=`700 ${44*u}px ${HANDF}`;c.textAlign='center';c.lineWidth=5*u;c.strokeStyle='rgba(15,20,40,0.55)';c.strokeText(String(F.score),w/2,70*u);c.fillStyle='#fbf6e8';c.fillText(String(F.score),w/2,70*u);}
+  if(F.st!=='ready'){c.font=`700 ${44*u}px ${HANDF}`;c.textAlign='center';c.lineWidth=5*u;c.strokeStyle='rgba(15,20,40,0.55)';c.strokeText(String(F.score),w/2,F.top+70*u);c.fillStyle='#fbf6e8';c.fillText(String(F.score),w/2,F.top+70*u);}
   else{c.textAlign='center';c.font=`700 ${26*u}px ${HANDF}`;c.lineWidth=4*u;c.strokeStyle='rgba(15,20,40,0.55)';c.strokeText('Tap to fly!',w/2,F.h*.27);c.fillStyle='#fbf6e8';c.fillText('Tap to fly!',w/2,F.h*.27);
     const tx=F.fx0+44*u,ty=F.y+30*u,p=(T*1.6)%1;c.globalAlpha=.8*(1-p);c.strokeStyle='#fbf6e8';c.lineWidth=2*u;c.beginPath();c.arc(tx,ty,(5+p*12)*u,0,TAU);c.stroke();c.globalAlpha=.85;c.fillStyle='#fbf6e8';c.beginPath();c.arc(tx,ty,5*u,0,TAU);c.fill();c.globalAlpha=1;}
+  if(F.hold&&F.st==='fly')flyHoldDraw(c);
   if(F.st==='over'&&F.t-F.st0>.35)flyPanel(c,clamp((F.t-F.st0-.35)/.3,0,1));
   if(F.st==='over'&&!F.file&&F.t-F.st0>.75)F.file=picFile(branded(F.cv),'Hedgerow bird flight.png');}
 // the result card, on paper like the rest of Hedgerow
@@ -8826,8 +8864,15 @@ function flyBirdDraw(c,id,x,y,u,pose,T,rot){const sp=BYID[id]||BYID.robin,lk=fly
 {const cv=$('flyCv');cv.addEventListener('pointerdown',e=>{e.preventDefault();flyTap();});cv.addEventListener('contextmenu',e=>e.preventDefault());}
 $('flyGo').onclick=()=>{flyStart(false);if(!FLY.on&&!$('flyS').hidden)flyRun();};
 $('flyShare').onclick=()=>{if(FLY.st!=='over')return;if(!FLY.file){flyDraw();FLY.file=picFile(branded(FLY.cv),'Hedgerow bird flight.png');}sharePic(FLY.file,'My Hedgerow bird flight');};$('flyDone').onclick=()=>flyClose();
-addEventListener('resize',()=>{if(!FLY.on)return;clearTimeout(FLY.rsT);FLY.rsT=setTimeout(()=>{if(!FLY.on||(Math.abs(($('flyCv').clientWidth||0)-FLY.w)<2&&Math.abs(innerHeight-(FLY.ih||innerHeight))<60))return;if(FLY.st==='fly'||FLY.st==='fall'){try{flyOver();}catch(e){}}flySize();flyStart(false);},250);});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&FLY.on){if(FLY.st==='fly'){FLY.st='fall';FLY.st0=FLY.t;}flyPay();persist();}});
+addEventListener('resize',()=>{if(!FLY.on)return;clearTimeout(FLY.rsT);FLY.rsT=setTimeout(flyRefit,250);});
+// away from the app mid-flight: the bird waits in the air until you're back and tap
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&FLY.on){if(FLY.st==='fly')FLY.hold=true;flyPay();persist();}});
+// the cross at the top: in the air it pauses and asks; otherwise it's back to the garden. Escape does the same on a computer
+function flyPause(){const F=FLY;if(F.st!=='fly')return;F.hold=true;F.heldDrawn=0;$('flyPt').textContent=`Your ${flyLow(F.bird)} will wait in the air until you tap again.`;$('flyP').hidden=false;setTimeout(()=>{try{$('flyOn').focus({preventScroll:true});}catch(e){}},30);}
+$('flyX').onclick=()=>{if(FLY.st==='fly')flyPause();else flyClose();};
+$('flyOn').onclick=()=>{$('flyP').hidden=true;FLY.heldDrawn=0;};
+$('flyOff').onclick=()=>flyClose();
+addEventListener('keydown',e=>{if(e.key!=='Escape'||!FLY.on||$('flyS').hidden)return;e.preventDefault();if(!$('flyP').hidden)$('flyOn').click();else $('flyX').click();});
 $('menuFly').onclick=()=>{closeMenu();openFly('menu');};
 $('menuSnow').onclick=()=>{closeMenu();setTimeout(buildSnowman,350);};
 /* ---------- wild fungi, true to the season: fairy ring champignons, shaggy inkcaps, puffballs and parrot waxcaps on the lawn; sulphur tuft, candlesnuff,

@@ -10,7 +10,7 @@ This is a private demo for the Trust. The page asks search engines not to list i
 
 - **One garden on each device.** There's no village map, no family village, no shared gardens, gifts or family album, and no village robin or garden show.
 - **No fairy.** The fairy, her nights, the fairy door and her notes are gone. The gnome and Mrs Gnome stay.
-- **Bird flight replaces Fairy flight.** You fly a robin through your own garden at dawn. Each time your best passes another ten, another bird unlocks: blue tit (10), blackbird (20), goldfinch (30), wren (40), great tit (50), chaffinch (60), bullfinch (70) and long-tailed tit (80). Choose your bird in the row under the game.
+- **Bird flight replaces Fairy flight.** You fly a robin through your own garden at dawn. Each time your best passes another ten, another bird unlocks: blue tit (10), blackbird (20), goldfinch (30), wren (40), great tit (50), chaffinch (60), bullfinch (70) and long-tailed tit (80). Choose your bird in the row under the game. The flight fills the whole screen (on Android phones and computers the browser's own bars go too). The cross in the corner pauses mid-flight, with a choice of carrying on or going back to the garden, and the bird waits in the air if you switch apps.
 - **Nothing is sent anywhere.** The keeper's tools and the problem reports that went to GitHub have been removed. Problems are only written to the browser console.
 - **Saves are kept apart.** This edition stores everything under `hedgerow-ewt.` in the browser, so it never mixes with the family version on the same website.
 
