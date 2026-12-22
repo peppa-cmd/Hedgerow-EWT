@@ -38,6 +38,12 @@ This is a private demo for the Trust. The page asks search engines not to list i
 
 The game can count each time it's opened: one anonymous count, with no cookies and nothing stored on the device. It's switched off. To switch it on, set `COUNTER` (next to `BUILD` in `index.html`) to the count address of a privacy-friendly counter, such as GoatCounter's. When `COUNTER` is set, the privacy note on the About page adds a line saying that visits are counted.
 
+## Running smoothly
+
+The garden is drawn on two canvases: the far view (sky, estuary and the Kent shore) on one at the back, and the garden on one in front, so the browser lays them together instead of the game copying the far view in every frame. The game runs at full speed only while you're touching the screen or the view is moving, and at a slower resting pace otherwise.
+
+If frames keep arriving late while it should be running at full speed, the game lowers the resolution it draws at, one step at a time (twice the screen's resolution, then 1.6, 1.3 and 1), and turns off the frosted-glass blur behind the buttons. It remembers the step on that device, and tries one step higher again after three weeks. The setting is kept in the browser's storage on the device, like the garden itself.
+
 ## Privacy, in short
 
 There are no accounts, adverts or chat. Gardens are saved only on the device. On Live pace, the game asks Open-Meteo for the current weather in Leigh-on-Sea; nothing about the player goes with that request. Shared pictures go only where the player sends them.
